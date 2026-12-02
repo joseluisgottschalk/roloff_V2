@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Roloff · Propostas de layout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1ec;--card:#fff;--ink:#1f1a16;--muted:#6f665e;--line:#e3ddd5;--acc:#b5652f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Inter Tight',system-ui,sans-serif}
+.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+header{padding:56px 0 32px}
+h1{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.03em;margin:10px 0 14px}
+h2{font-size:28px;letter-spacing:-.02em;margin:0}
+.k{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.lead{color:var(--muted);max-width:66ch;font-size:17px}
+.opts{display:grid;gap:28px;padding-bottom:40px}
+.opt{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1.45fr 1fr}
+.shot{position:relative;background:#ddd;aspect-ratio:16/10;overflow:hidden;border-right:1px solid var(--line)}
+.shot iframe{position:absolute;top:0;left:0;width:1440px;height:900px;border:0;transform-origin:0 0;pointer-events:none}
+.shot a{position:absolute;inset:0}
+.txt{padding:32px;display:flex;flex-direction:column;gap:14px}
+.txt p{margin:0;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--bg)}
+ul{margin:0;padding-left:18px;color:#4a423b}
+li{margin:4px 0}
+.sw{display:flex;gap:6px}
+.sw i{width:28px;height:28px;border-radius:50%;border:1px solid rgba(0,0,0,.1)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.btn{display:inline-flex;padding:12px 18px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+.btn--o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+section{padding:40px 0 70px}
+.ba{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.cmp{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#ddd;user-select:none;touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .after{clip-path:inset(0 0 0 50%)}
+.cmp .bar{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.4)}
+.cmp .bar::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:16px;color:#333}
+.cmp span{position:absolute;bottom:10px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:rgba(0,0,0,.55);color:#fff;padding:4px 8px;border-radius:6px}
+.cmp .l{left:10px}.cmp .r{right:10px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.notes div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.notes b{display:block;margin-bottom:6px}
+.notes p{margin:0;color:var(--muted);font-size:15px}
+.orig{display:flex;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:22px}
+.orig img{width:180px;border-radius:8px;border:1px solid var(--line)}
+@media (max-width:900px){.opt{grid-template-columns:1fr}.shot{border-right:0;border-bottom:1px solid var(--line)}.ba,.notes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <span class="k">Roloff Móveis · Redesign</span>
+  <h1>3 propostas de layout para escolher</h1>
+  <p class="lead">Todas mantêm a estrutura do site atual — Quem Somos, Localização, Contato, as 7 linhas de produtos (Jardim & Piscina, Demolição, Rústico, Escovado, Junco, Palha, Artesanato), as Novidades, redes sociais e o endereço — e usam as mesmas <b>154 fotos</b> do site, agora tratadas. Clique em uma proposta para navegar por ela; nas fotos de produto, clique para abrir a ficha ampliada.</p>
+</header>
+
+<div class="wrap opts">
+  <article class="opt">
+    <div class="shot"><iframe src="layouts/a-serra.html" loading="lazy" title="Prévia proposta A" tabindex="-1"></iframe><a href="layouts/a-serra.html" aria-label="Abrir proposta A"></a></div>
+    <div class="txt">
+      <span class="tag">Proposta A</span>
+      <h2>Serra — editorial e acolhedor</h2>
+      <p>Fundo creme, tipografia serifada elegante e fotos grandes. Passa a sensação de “revista de decoração” e valoriza o clima de Gramado.</p>
+      <ul><li>Hero em tela cheia com fotos de ambiente se alternando</li><li>Linhas de produtos em mosaico de fotos</li><li>Catálogo com abas por categoria + “ver mais”</li><li>Seção de visita com mapa sobre foto escurecida</li></ul>
+      <div class="sw"><i style="background:#f6f1ea"></i><i style="background:#8a5a32"></i><i style="background:#2b211a"></i><i style="background:#e8c9a2"></i></div>
+      <div class="acts"><a class="btn" href="layouts/a-serra.html">Abrir proposta A</a></div>
+    </div>
+  </article>
+
+  <article class="opt">
+    <div class="shot"><iframe src="layouts/b-vitrine.html" loading="lazy" title="Prévia proposta B" tabindex="-1"></iframe><a href="layouts/b-vitrine.html" aria-label="Abrir proposta B"></a></div>
+    <div class="txt">
+      <span class="tag">Proposta B</span>
+      <h2>Vitrine — catálogo moderno</h2>
+      <p>Branco, limpo, com cara de loja online atual. Mantém a coluna lateral “Produtos” do site original e foca em achar a peça rápido.</p>
+      <ul><li>Busca de produtos no topo (ex.: “cristaleira”)</li><li>Menu lateral com contagem de peças por linha</li><li>Botão flutuante “Ligar” sempre visível no celular</li><li>Quem Somos, mapa e contato em blocos tipo cartão</li></ul>
+      <div class="sw"><i style="background:#ffffff"></i><i style="background:#f5f3f0"></i><i style="background:#c2572b"></i><i style="background:#2f4a3a"></i><i style="background:#1d1a17"></i></div>
+      <div class="acts"><a class="btn" href="layouts/b-vitrine.html">Abrir proposta B</a></div>
+    </div>
+  </article>
+
+  <article class="opt">
+    <div class="shot"><iframe src="layouts/c-galpao.html" loading="lazy" title="Prévia proposta C" tabindex="-1"></iframe><a href="layouts/c-galpao.html" aria-label="Abrir proposta C"></a></div>
+    <div class="txt">
+      <span class="tag">Proposta C</span>
+      <h2>Galpão — rústico escuro</h2>
+      <p>Tons de madeira escura e âmbar, mais próximo da identidade atual. Usa a placa de madeira original como logo e deixa as fotos “brilharem” no fundo escuro.</p>
+      <ul><li>Hero em tela cheia com efeito de zoom lento</li><li>Barra de categorias fixa (como a do site atual)</li><li>Cada linha de produtos vira um carrossel horizontal</li><li>Mapa em modo escuro integrado ao visual</li></ul>
+      <div class="sw"><i style="background:#17110d"></i><i style="background:#2a2019"></i><i style="background:#e0a458"></i><i style="background:#f3e9dc"></i></div>
+      <div class="acts"><a class="btn" href="layouts/c-galpao.html">Abrir proposta C</a></div>
+    </div>
+  </article>
+</div>
+
+<section class="wrap">
+  <span class="k">Melhorias nas imagens</span>
+  <h2 style="font-size:clamp(28px,3.4vw,40px);margin-top:8px">Mesmas fotos, mais vida</h2>
+  <p class="lead">Baixei as fotos na maior resolução disponível no servidor (800 px, contra 190 px usados hoje na home) e apliquei em todas: ajuste automático de níveis (pretos e brancos), leve reforço de cor e nitidez. Arraste para comparar.</p>
+  <div class="ba">
+    <div class="cmp"><img src="img/antes/conjunto-rei-dormente.jpg" alt="Antes"><img class="after" src="img/produtos/conjunto-rei-dormente.jpg" alt="Depois"><div class="bar"></div><span class="l">Antes</span><span class="r">Depois</span><input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois"></div>
+    <div class="cmp"><img src="img/antes/conj-banco-almofada.jpg" alt="Antes"><img class="after" src="img/produtos/conj-banco-almofada.jpg" alt="Depois"><div class="bar"></div><span class="l">Antes</span><span class="r">Depois</span><input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois"></div>
+    <div class="cmp"><img src="img/antes/cristaleira-mineira.jpg" alt="Antes"><img class="after" src="img/produtos/cristaleira-mineira.jpg" alt="Depois"><div class="bar"></div><span class="l">Antes</span><span class="r">Depois</span><input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois"></div>
+  </div>
+  <div class="notes">
+    <div><b>Fotos de fundo branco</b><p>As peças de Junco e algumas cristaleiras foram fotografadas em estúdio: nos layouts elas aparecem inteiras, sem corte, sobre um fundo neutro.</p></div>
+    <div><b>Fotos de ambiente como destaque</b><p>As melhores fotos externas (deck com vista para a serra, jardim) viraram banners e capas das categorias.</p></div>
+    <div><b>Sugestão para a próxima etapa</b><p>Uma sessão de fotos nova do showroom e da fachada daria um hero ainda mais forte, e fotos com fundo branco poderiam ser recortadas.</p></div>
+  </div>
+</section>
+
+<script>
+function fit(){document.querySelectorAll('.shot').forEach(s=>{const f=s.querySelector('iframe');f.style.transform=`scale(${s.clientWidth/1440})`;});}
+addEventListener('resize',fit);fit();
+document.querySelectorAll('.cmp').forEach(c=>{const i=c.querySelector('input'),a=c.querySelector('.after'),b=c.querySelector('.bar');i.addEventListener('input',()=>{a.style.clipPath=`inset(0 0 0 ${i.value}%)`;b.style.left=i.value+'%';});});
+</script>
+</body>
+</html>

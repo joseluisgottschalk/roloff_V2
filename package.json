@@ -1,0 +1,9 @@
+{
+  "name": "roloff-redesign",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Propostas de redesign do site Roloff Móveis (Gramado/RS) — base de teste",
+  "scripts": {
+    "start": "node servidor.js"
+  }
+}

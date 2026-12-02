@@ -1,0 +1,7 @@
+# fotos originais baixadas do site atual (≈60 MB) — não precisam ir para o repositório
+originais/
+
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini

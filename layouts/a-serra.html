@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Roloff Móveis · Gramado</title>
+<meta name="description" content="Roloff Móveis — móveis rústicos, de demolição, junco, palha e jardim em Gramado, Serra Gaúcha. Showroom de 1.000 m² a 2 km do pedágio da EGR.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/common.css">
+<style>
+:root{
+  --cream:#f6f1ea;--paper:#fffdf9;--ink:#2b211a;--muted:#7a6a5c;--line:#e4d9cb;--wood:#8a5a32;--wood-d:#5e3a1e;--moss:#4f5b3a;
+  --rl-accent:var(--wood);--rl-surface:var(--paper);--rl-ink:var(--ink);--rl-tile:#efe7dc;--rl-font-head:'Cormorant Garamond',serif;--rl-radius:4px;--rl-btn-radius:2px;
+}
+body{background:var(--cream);color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif}
+.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.05;margin:0}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--wood);font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.04em;border-radius:2px;transition:background .3s}
+.btn:hover{background:var(--wood-d)}
+.btn--light{background:#fff;color:var(--ink)}
+.btn--light:hover{background:var(--cream)}
+.link{font-weight:600;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+
+/* topo */
+.top{background:var(--ink);color:#e9dccb;font-size:13px}
+.top .wrap{display:flex;justify-content:space-between;gap:16px;padding:8px 0;flex-wrap:wrap}
+.top a{text-decoration:none}
+header.nav{position:sticky;top:0;z-index:50;background:rgba(246,241,234,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+.brand{display:flex;flex-direction:column;line-height:1;text-decoration:none}
+.brand b{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;letter-spacing:.08em}
+.brand small{font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.menu{display:flex;gap:30px;align-items:center}
+.menu a{text-decoration:none;font-size:14px;font-weight:600}
+.menu a:not(.btn):hover{color:var(--wood)}
+.menu .btn{padding:11px 18px}
+.burger{display:none;background:none;border:0;font-size:26px;cursor:pointer;color:var(--ink)}
+.cats{border-top:1px solid var(--line)}
+.cats .wrap{display:flex;gap:28px;overflow-x:auto;scrollbar-width:none;height:48px;align-items:center}
+.cats a{white-space:nowrap;text-decoration:none;font-size:13px;letter-spacing:.06em;color:var(--muted);font-weight:600;position:relative}
+.cats a:hover,.cats a.on{color:var(--ink)}
+.cats a.on::after{content:"";position:absolute;left:0;right:0;bottom:-15px;height:2px;background:var(--wood)}
+
+/* hero */
+.hero{position:relative;height:min(88vh,820px);min-height:520px;color:#fff;overflow:hidden}
+.hero .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.hero .slide.on{opacity:1}
+.hero .slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 7s linear}
+.hero .slide.on img{transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(25,17,10,.78) 0%,rgba(25,17,10,.35) 55%,rgba(25,17,10,.1) 100%)}
+.hero .txt{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(48px,9vh,96px)}
+.hero h1{font-size:clamp(46px,7.4vw,104px);max-width:11ch;margin:18px 0 22px}
+.hero h1 em{font-style:italic;color:#e8c9a2}
+.hero p{max-width:46ch;font-size:18px;opacity:.9;margin:0 0 30px}
+.hero .eyebrow{color:#e8c9a2}
+.hero .acts{display:flex;gap:14px;flex-wrap:wrap}
+.dots{position:absolute;z-index:3;right:clamp(16px,4vw,48px);bottom:clamp(48px,9vh,96px);display:flex;gap:8px}
+.dots button{width:34px;height:3px;border:0;background:rgba(255,255,255,.4);cursor:pointer;padding:0}
+.dots button.on{background:#fff}
+
+/* números */
+.facts{background:var(--paper);border-bottom:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.facts div{padding:30px 20px;border-left:1px solid var(--line)}
+.facts div:first-child{border-left:0;padding-left:0}
+.facts b{display:block;font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:600;line-height:1;color:var(--wood-d)}
+.facts span{font-size:13px;color:var(--muted)}
+
+section{padding:clamp(64px,10vw,120px) 0;scroll-margin-top:100px}
+#produtos{scroll-margin-top:60px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px;flex-wrap:wrap}
+.head h2{font-size:clamp(38px,5vw,64px);margin-top:12px}
+
+/* categorias em mosaico */
+.mosaic{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:150px;gap:14px}
+.mcat{position:relative;color:#fff;text-decoration:none;border-radius:3px;overflow:hidden}
+.mcat .ph{position:absolute;inset:0}
+.mcat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(20,13,8,.78))}
+.mcat div{position:absolute;z-index:2;left:22px;right:22px;bottom:20px}
+.mcat h3{font-size:32px}
+.mcat p{margin:4px 0 0;font-size:13px;opacity:.85;max-width:34ch}
+.mcat:nth-child(1){grid-column:span 7;grid-row:span 3}
+.mcat:nth-child(2){grid-column:span 5;grid-row:span 2}
+.mcat:nth-child(3){grid-column:span 5;grid-row:span 2}
+.mcat:nth-child(4){grid-column:span 3;grid-row:span 2}
+.mcat:nth-child(5){grid-column:span 4;grid-row:span 2}
+.mcat:nth-child(6){grid-column:span 4;grid-row:span 2}
+.mcat:nth-child(7){grid-column:span 4;grid-row:span 2}
+.mcat:nth-child(5) .ph img,.mcat:nth-child(7) .ph img{object-position:center 60%}
+
+/* produtos */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 28px}
+.card{text-decoration:none;display:block}
+.card .ph{aspect-ratio:4/3;border-radius:3px}
+.card h3{font-size:24px;margin-top:16px}
+.card span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:transparent;padding:9px 16px;border-radius:999px;font:600 13px Manrope,sans-serif;color:var(--muted);cursor:pointer}
+.tabs button.on,.tabs button:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.more{text-align:center;margin-top:48px}
+
+/* sobre */
+.about{background:var(--paper)}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,100px);align-items:center}
+.about .pics{position:relative;aspect-ratio:4/5}
+.about .pics .ph{position:absolute;border-radius:3px}
+.about .pics .ph:first-child{inset:0 18% 14% 0}
+.about .pics .ph:last-child{inset:48% 0 0 40%;border:10px solid var(--paper)}
+.about h2{font-size:clamp(38px,4.6vw,58px);margin:14px 0 24px}
+.about p{color:#54473b;margin:0 0 16px}
+.about .sign{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:26px;color:var(--wood);margin-top:24px}
+
+/* visite */
+.visit{position:relative;color:#fff;padding:0}
+.visit .bg{position:absolute;inset:0}
+.visit .bg img{width:100%;height:100%;object-fit:cover}
+.visit .bg::after{content:"";position:absolute;inset:0;background:rgba(30,20,12,.72)}
+.visit .wrap{position:relative;display:grid;grid-template-columns:1fr 1.1fr;gap:48px;padding:clamp(64px,9vw,110px) 0;align-items:center}
+.visit h2{font-size:clamp(38px,5vw,60px);margin:14px 0 20px}
+.visit .eyebrow{color:#e8c9a2}
+.visit dl{display:grid;gap:18px;margin:28px 0 32px}
+.visit dt{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#e8c9a2;font-weight:700}
+.visit dd{margin:4px 0 0;font-size:17px}
+.map{border:0;width:100%;aspect-ratio:4/3;border-radius:3px;filter:grayscale(.3) sepia(.15)}
+
+/* contato */
+.contact .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(40px,7vw,90px)}
+.contact h2{font-size:clamp(38px,5vw,60px);margin:14px 0 20px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:6px;font-size:13px;font-weight:600}
+input,textarea{font:inherit;padding:14px 16px;border:1px solid var(--line);background:var(--paper);border-radius:2px;color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--wood)}
+label.full{grid-column:1/-1}
+textarea{min-height:140px;resize:vertical}
+.social{display:flex;gap:12px;margin-top:28px}
+.social a{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;text-decoration:none}
+.social a:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.social svg{width:18px;height:18px}
+
+footer{background:var(--ink);color:#cbbba8;font-size:14px;padding:56px 0 28px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer h4{color:#fff;font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:500;margin:0 0 14px}
+footer a{text-decoration:none;display:block;padding:3px 0}
+footer a:hover{color:#fff}
+footer .legal{grid-column:1/-1;border-top:1px solid #3e3127;padding-top:22px;margin-top:20px;font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.logoimg{width:200px;margin-bottom:16px}
+
+@media (max-width:960px){
+  .menu{display:none}
+  .menu.open{display:flex;position:absolute;top:76px;left:0;right:0;flex-direction:column;background:var(--cream);padding:20px 16px;border-bottom:1px solid var(--line);align-items:flex-start}
+  .burger{display:block}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .mosaic{grid-auto-rows:120px}
+  .mcat:nth-child(n){grid-column:span 6;grid-row:span 2}
+  .mcat:nth-child(1){grid-column:span 12}
+  .about .wrap,.visit .wrap,.contact .wrap{grid-template-columns:1fr}
+  .facts .wrap{grid-template-columns:repeat(2,1fr)}
+  .facts div:nth-child(3){border-left:0;padding-left:0}
+  footer .wrap{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .mcat:nth-child(n){grid-column:span 12}
+  .top .wrap span:last-child{display:none}
+  form{grid-template-columns:1fr}
+  .facts b{font-size:32px}
+}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap"><span>Aberto todos os dias · 9h às 18h</span><span><a href="tel:+555432983232">(54) 3298-3232</a> · Gramado (RS)</span></div></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><b>ROLOFF</b><small>Móveis · Gramado</small></a>
+    <nav class="menu" id="menu">
+      <a href="#produtos">Produtos</a>
+      <a href="#quem-somos">Quem Somos</a>
+      <a href="#localizacao">Localização</a>
+      <a href="#contato">Contato</a>
+      <a class="btn" href="tel:+555432983232">Ligar agora</a>
+    </nav>
+    <button class="burger" aria-label="Abrir menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+  </div>
+  <div class="cats"><div class="wrap" id="catbar"></div></div>
+</header>
+
+<section class="hero" id="inicio" style="padding:0">
+  <div id="slides"></div>
+  <div class="wrap txt">
+    <span class="eyebrow">Gramado · Serra Gaúcha</span>
+    <h1>Móveis com a alma da <em>madeira</em></h1>
+    <p>Rústicos, de demolição, junco, palha e peças para jardim — num showroom de 1.000 m² cercado pela natureza.</p>
+    <div class="acts"><a class="btn btn--light" href="#produtos">Ver produtos</a><a class="btn" style="background:transparent;box-shadow:inset 0 0 0 1.5px #fff" href="#localizacao">Como chegar</a></div>
+  </div>
+  <div class="dots" id="dots"></div>
+</section>
+
+<div class="facts"><div class="wrap">
+  <div><b>1.000 m²</b><span>de showroom em meio à natureza</span></div>
+  <div><b>7</b><span>linhas de produtos</span></div>
+  <div><b>Família</b><span>atendimento próximo e flexível</span></div>
+  <div><b>Todos os dias</b><span>das 9h às 18h</span></div>
+</div></div>
+
+<section id="linhas">
+  <div class="wrap">
+    <div class="head" data-reveal><div><span class="eyebrow">Nossas linhas</span><h2>Encontre o seu estilo</h2></div><p style="max-width:40ch;color:var(--muted);margin:0">Do jardim à sala de jantar: peças feitas para durar e para envelhecer bem.</p></div>
+    <div class="mosaic" id="mosaic"></div>
+  </div>
+</section>
+
+<section id="produtos" style="padding-top:0">
+  <div class="wrap">
+    <div class="head" data-reveal><div><span class="eyebrow">Catálogo</span><h2 id="ptitle">Novidades Roloff</h2></div><div class="tabs" id="tabs"></div></div>
+    <div class="grid" id="grid" data-grupo></div>
+    <div class="more"><button class="btn" id="more" style="border:0;cursor:pointer">Ver mais peças</button></div>
+  </div>
+</section>
+
+<section class="about" id="quem-somos">
+  <div class="wrap">
+    <div class="pics" data-reveal>
+      <div class="ph"><img src="../img/produtos/banco-de-peroba-3-lugares.jpg" alt="Banco de peroba no jardim do showroom" loading="lazy"></div>
+      <div class="ph"><img src="../img/produtos/thumb/conj-banco-mosaico.jpg" alt="Conjunto de bancos mosaico" loading="lazy"></div>
+    </div>
+    <div data-reveal>
+      <span class="eyebrow">Quem somos</span>
+      <h2>Uma empresa de família, uma referência na Serra</h2>
+      <div id="sobre"></div>
+      <p class="sign">Entre e fique à vontade.</p>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="localizacao">
+  <div class="bg"><img src="../img/produtos/conjunto-rei-dormente.jpg" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <div data-reveal>
+      <span class="eyebrow">Localização</span>
+      <h2>Venha conhecer o showroom</h2>
+      <dl>
+        <div><dt>Endereço</dt><dd>Rodovia RS-235, km 25 — Linha Araripe<br>Gramado (RS) · CEP 95670-000 · Caixa Postal 407</dd></div>
+        <div><dt>Como chegar</dt><dd>A 2 km do pedágio da EGR, entre Gramado e Nova Petrópolis.</dd></div>
+        <div><dt>Horário</dt><dd>Todos os dias, das 9h às 18h</dd></div>
+      </dl>
+      <a class="btn btn--light" id="maplink" target="_blank" rel="noopener">Abrir no Google Maps</a>
+    </div>
+    <iframe class="map" id="map" title="Mapa Roloff Móveis" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</section>
+
+<section class="contact" id="contato">
+  <div class="wrap">
+    <div data-reveal>
+      <span class="eyebrow">Contato</span>
+      <h2>Vamos conversar sobre o seu projeto</h2>
+      <p style="color:var(--muted)">Peças sob medida, cozinhas, mesas de demolição: conte o que você imagina e respondemos rapidinho.</p>
+      <p><a class="link" href="tel:+555432983232">(54) 3298-3232</a><br><a class="link" href="mailto:moveis@roloff.com.br">moveis@roloff.com.br</a></p>
+      <div class="social">
+        <a href="https://www.instagram.com/roloffmoveis" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="https://www.facebook.com/moveisroloff/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z"/></svg></a>
+      </div>
+    </div>
+    <form data-reveal onsubmit="event.preventDefault();location.href='mailto:moveis@roloff.com.br?subject='+encodeURIComponent('Contato pelo site — '+this.nome.value)+'&body='+encodeURIComponent(this.msg.value+'\n\n'+this.nome.value+' · '+this.tel.value+' · '+this.email.value)">
+      <label>Seu nome<input name="nome" required autocomplete="name"></label>
+      <label>Seu telefone<input name="tel" type="tel" autocomplete="tel"></label>
+      <label class="full">Seu e-mail<input name="email" type="email" required autocomplete="email"></label>
+      <label class="full">Mensagem<textarea name="msg" required></textarea></label>
+      <div><button class="btn" style="border:0;cursor:pointer">Enviar mensagem</button></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><img class="logoimg" src="../img/logo.png" alt="Roloff Móveis"><p>Rodovia RS-235, km 25 — Linha Araripe<br>Gramado (RS) · CEP 95670-000<br>A 2 km do pedágio da EGR.</p></div>
+    <div><h4>Produtos</h4><div id="fcats"></div></div>
+    <div><h4>Institucional</h4><a href="#quem-somos">Quem Somos</a><a href="#localizacao">Localização</a><a href="#contato">Contato</a><a href="https://www.instagram.com/roloffmoveis" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/moveisroloff/" target="_blank" rel="noopener">Facebook</a></div>
+    <div class="legal"><span>Todos os direitos reservados © Roloff Móveis</span><span>(54) 3298-3232 · moveis@roloff.com.br</span></div>
+  </div>
+</footer>
+
+<script src="../produtos.js"></script>
+<script src="../assets/common.js"></script>
+<script>
+const R = ROLOFF, $ = s => document.querySelector(s);
+const card = p => `<a class="card" href="#" data-produto="${p.f}" data-reveal>
+  <div class="ph${p.alto?' alto':''}"><img src="${R.img(p.f)}" alt="${R.esc(p.t)}" loading="lazy"></div>
+  <span>${R.catNome(p.cat)}</span><h3>${R.esc(p.t)}</h3></a>`;
+
+// hero
+const hs = ['conjunto-rei-dormente','conj-paris','banco-de-peroba-3-lugares','chaise-dupla'];
+$('#slides').innerHTML = hs.map((f,i)=>`<div class="slide${i?'':' on'}"><img src="${R.img(f,true)}" alt=""${i?' loading="lazy"':''}></div>`).join('');
+$('#dots').innerHTML = hs.map((f,i)=>`<button aria-label="Foto ${i+1}" class="${i?'':'on'}"></button>`).join('');
+let cur = 0; const go = i => { const s=document.querySelectorAll('.slide'), d=document.querySelectorAll('.dots button'); s[cur].classList.remove('on'); d[cur].classList.remove('on'); cur=(i+s.length)%s.length; s[cur].classList.add('on'); d[cur].classList.add('on'); };
+document.querySelectorAll('.dots button').forEach((b,i)=>b.onclick=()=>go(i));
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) setInterval(()=>go(cur+1), 6000);
+
+// categorias
+$('#catbar').innerHTML = R.CATS.map(c=>`<a href="#produtos" data-cat="${c.id}">${c.nome}</a>`).join('');
+$('#fcats').innerHTML = R.CATS.map(c=>`<a href="#produtos" data-cat="${c.id}">${c.nome}</a>`).join('');
+$('#mosaic').innerHTML = R.CATS.map(c=>{const p=R.porSlug[c.capa];return `<a class="mcat" href="#produtos" data-cat="${c.id}" data-reveal>
+  <div class="ph"><img src="${R.img(c.capa,true)}" alt="" loading="lazy"></div><div><h3>${c.nome}</h3><p>${c.desc}</p></div></a>`}).join('');
+$('#tabs').innerHTML = `<button data-tab="" class="on">Novidades</button>` + R.CATS.map(c=>`<button data-tab="${c.id}">${c.nome}</button>`).join('');
+
+let atual = '', limite = 9;
+function render(){
+  const lista = atual ? R.doCat(atual) : R.NOVIDADES.map(f=>R.porSlug[f]);
+  $('#ptitle').textContent = atual ? R.catNome(atual) : 'Novidades Roloff';
+  $('#grid').innerHTML = lista.slice(0,limite).map(card).join('');
+  $('#more').style.display = lista.length>limite ? '' : 'none';
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===atual));
+  document.querySelectorAll('#catbar a').forEach(a=>a.classList.toggle('on',a.dataset.cat===atual));
+  R.observa($('#grid'));
+}
+function setCat(c){ atual=c; limite=9; render(); }
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-tab]'); if(t){ setCat(t.dataset.tab); }
+  const c=e.target.closest('[data-cat]'); if(c){ setCat(c.dataset.cat); document.getElementById('menu').classList.remove('open'); }
+  if(e.target.closest('.menu a')) document.getElementById('menu').classList.remove('open');
+});
+$('#more').onclick=()=>{ limite+=9; render(); };
+render();
+
+$('#sobre').innerHTML = R.SOBRE.slice(0,3).map(t=>`<p>${t}</p>`).join('');
+$('#map').src = R.LOJA.mapa; $('#maplink').href = R.LOJA.mapaLink;
+</script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Roloff Móveis · Catálogo</title>
+<meta name="description" content="Catálogo Roloff Móveis — Jardim & Piscina, Demolição, Rústico, Escovado, Junco, Palha e Artesanato. Gramado (RS).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/common.css">
+<style>
+:root{
+  --bg:#ffffff;--soft:#f5f3f0;--ink:#1d1a17;--muted:#6f6760;--line:#e8e3dd;--accent:#c2572b;--accent-d:#9c4320;--green:#2f4a3a;
+  --rl-accent:var(--accent);--rl-surface:#fff;--rl-ink:var(--ink);--rl-tile:#f3efea;--rl-font-head:'Inter Tight',sans-serif;--rl-head-weight:700;--rl-radius:18px;
+}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Inter Tight',system-ui,sans-serif}
+.wrap{width:min(1360px,100% - 32px);margin-inline:auto}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.05}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:14px;border:0;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:var(--accent);transform:translateY(-1px)}
+.btn--acc{background:var(--accent)}
+.btn--acc:hover{background:var(--accent-d)}
+.btn--out{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn--out:hover{background:var(--soft);color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--soft);font-size:12px;font-weight:600;color:var(--muted)}
+.pill i{width:7px;height:7px;border-radius:50%;background:#3aa36b;display:inline-block}
+
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:22px;letter-spacing:-.03em}
+.logo span{width:34px;height:34px;border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:17px}
+.logo small{font-weight:500;color:var(--muted);font-size:13px;letter-spacing:0}
+.search{flex:1;max-width:460px;margin-left:auto;position:relative}
+.search input{width:100%;font:inherit;padding:11px 16px 11px 42px;border-radius:999px;border:1px solid var(--line);background:var(--soft)}
+.search input:focus{outline:none;border-color:var(--ink);background:#fff}
+.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:17px;color:var(--muted)}
+.hnav{display:flex;gap:22px;align-items:center}
+.hnav a:not(.btn){text-decoration:none;font-weight:600;font-size:14px;color:var(--muted)}
+.hnav a:not(.btn):hover{color:var(--ink)}
+
+/* hero dividido */
+.hero{padding:28px 0 0}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:28px;align-items:stretch}
+.hero .l{background:var(--soft);border-radius:28px;padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.hero h1{font-size:clamp(40px,5.2vw,78px);font-weight:800;margin:18px 0 18px}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--muted);font-size:17px;max-width:42ch;margin:0}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap}
+.hstats{display:flex;gap:28px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}
+.hstats b{display:block;font-size:26px;font-weight:800}
+.hstats span{font-size:13px;color:var(--muted)}
+.collage{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr;gap:14px;min-height:560px}
+.collage .ph{border-radius:24px}
+.collage .ph:first-child{grid-row:span 2}
+.collage .ph:first-child img{object-position:40% 85%}
+section,.box{scroll-margin-top:90px}
+.collage .tag{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.92);border-radius:999px;padding:7px 14px;font-weight:600;font-size:13px}
+
+/* layout catálogo com barra lateral (mantém a coluna "Produtos" do site original) */
+.shop{padding:64px 0}
+.shop .wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;align-items:start}
+aside{position:sticky;top:96px}
+aside h4{margin:0 0 12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.side{display:grid;gap:2px}
+.side button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;font:600 15px 'Inter Tight',sans-serif;padding:11px 14px;border-radius:12px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.side button small{color:var(--muted);font-weight:500;font-size:12px;background:var(--soft);padding:2px 8px;border-radius:999px}
+.side button:hover{background:var(--soft)}
+.side button.on{background:var(--ink);color:#fff}
+.side button.on small{background:rgba(255,255,255,.15);color:#fff}
+.help{margin-top:26px;background:var(--green);color:#fff;border-radius:20px;padding:22px}
+.help p{margin:6px 0 16px;opacity:.85;font-size:14px}
+.help .btn{background:#fff;color:var(--ink);width:100%;justify-content:center}
+.bar{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.bar h2{font-size:clamp(28px,3vw,40px);font-weight:800}
+.bar p{margin:6px 0 0;color:var(--muted)}
+.chips{display:none;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:18px}
+.chips button{flex:none;font:600 14px 'Inter Tight',sans-serif;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.card{text-decoration:none;display:block;border-radius:20px;padding:10px;transition:background .25s}
+.card:hover{background:var(--soft)}
+.card .ph{aspect-ratio:1;border-radius:14px}
+.card .ph em{position:absolute;top:10px;left:10px;font-style:normal;background:#fff;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;color:var(--muted)}
+.card h3{font-size:16px;font-weight:600;margin:12px 4px 2px;letter-spacing:-.01em;line-height:1.3}
+.card p{margin:0 4px 4px;font-size:13px;color:var(--accent);font-weight:600}
+.empty{padding:60px;text-align:center;color:var(--muted);grid-column:1/-1}
+.more{display:flex;justify-content:center;margin-top:34px}
+
+/* faixa de categorias */
+.strip{background:var(--soft);padding:72px 0}
+.strip h2{font-size:clamp(30px,3.4vw,46px);font-weight:800;margin-bottom:26px}
+.cats{display:grid;grid-template-columns:repeat(7,1fr);gap:14px}
+.cat{text-decoration:none;text-align:center;cursor:pointer;border:0;background:none;font:inherit;color:inherit;padding:0}
+.cat .ph{aspect-ratio:3/4;border-radius:20px;margin-bottom:12px}
+.cat b{font-size:15px}
+
+/* sobre / local / contato em cards */
+.info{padding:80px 0}
+.info .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:22px}
+.box{border-radius:28px;padding:clamp(26px,3.4vw,46px);background:var(--soft)}
+.box h2{font-size:clamp(28px,3vw,42px);font-weight:800;margin:14px 0 16px}
+.box p{color:#4f4842}
+.box--dark{background:var(--ink);color:#fff}
+.box--dark p{color:#cfc7bf}
+.box--img{padding:0;overflow:hidden;position:relative;min-height:340px}
+.box--img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.box--map{padding:0;overflow:hidden;min-height:360px}
+.box--map iframe{width:100%;height:100%;min-height:360px;border:0;display:block}
+.kv{display:grid;gap:14px;margin:22px 0 26px}
+.kv div{display:flex;gap:14px}
+.kv svg{flex:none;width:20px;height:20px;margin-top:3px;color:var(--accent)}
+.kv b{display:block}
+form{display:grid;gap:12px;margin-top:20px}
+form .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input,textarea{width:100%;font:inherit;padding:13px 16px;border-radius:14px;border:1px solid #3a342f;background:#2a2622;color:#fff}
+input::placeholder,textarea::placeholder{color:#9b918a}
+input:focus,textarea:focus{outline:none;border-color:var(--accent)}
+textarea{min-height:110px;resize:vertical}
+
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer nav{display:flex;gap:18px}
+footer a{text-decoration:none}
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:8px;padding:14px 18px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;box-shadow:0 10px 30px rgba(194,87,43,.4)}
+.fab svg{width:18px;height:18px}
+
+@media (max-width:1100px){.cats{grid-template-columns:repeat(4,1fr)}.hnav a:not(.btn){display:none}}
+@media (max-width:900px){
+  .hero .wrap,.info .wrap{grid-template-columns:1fr}
+  .collage{min-height:380px}
+  .shop .wrap{grid-template-columns:minmax(0,1fr)}
+  aside{display:none}
+  .chips{display:flex}
+  .search{display:none}
+}
+@media (max-width:560px){
+  .cats{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:repeat(2,1fr);gap:8px}
+  .card{padding:4px}
+  .card h3{font-size:14px}
+  .collage{grid-template-columns:1fr 1fr;grid-template-rows:200px 130px;min-height:0}
+  .collage .ph:first-child{grid-column:span 2;grid-row:auto}
+  form .two{grid-template-columns:1fr}
+  .logo small{display:none}
+  .fab span{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#"><span>R</span>Roloff <small>Móveis · Gramado</small></a>
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar: mesa, cristaleira, balanço…" aria-label="Buscar produtos"></label>
+    <nav class="hnav">
+      <a href="#sobre">Quem Somos</a><a href="#local">Localização</a><a href="#contato">Contato</a>
+      <a class="btn" href="tel:+555432983232">(54) 3298-3232</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="l">
+      <div>
+        <span class="pill"><i></i> Showroom aberto hoje · 9h às 18h</span>
+        <h1>Móveis de madeira feitos para <span>a Serra</span>.</h1>
+        <p>Jardim & Piscina, Demolição, Rústico, Escovado, Junco, Palha e Artesanato — tudo à pronta entrega no nosso showroom em Gramado.</p>
+      </div>
+      <div class="acts"><a class="btn btn--acc" href="#catalogo">Explorar catálogo</a><a class="btn btn--out" href="#local">Como chegar</a></div>
+      <div class="hstats"><div><b>1.000 m²</b><span>de showroom</span></div><div><b id="nprod">150+</b><span>peças no catálogo</span></div><div><b>2 km</b><span>do pedágio da EGR</span></div></div>
+    </div>
+    <div class="collage" data-grupo>
+      <a class="ph" href="#" data-produto="conjunto-rei-dormente"><img src="../img/produtos/conjunto-rei-dormente.jpg" alt="Conjunto Rei dormente"><span class="tag">Rústico · Conjunto Rei</span></a>
+      <a class="ph" href="#" data-produto="conj-paris"><img src="../img/produtos/thumb/conj-paris.jpg" alt="Conjunto Paris"><span class="tag">Jardim & Piscina</span></a>
+      <a class="ph" href="#" data-produto="conj-banco-almofada"><img src="../img/produtos/thumb/conj-banco-almofada.jpg" alt="Conjunto banco almofada"><span class="tag">Demolição</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="shop" id="catalogo">
+  <div class="wrap">
+    <aside>
+      <h4>Produtos</h4>
+      <div class="side" id="side"></div>
+      <div class="help"><b>Precisa de algo sob medida?</b><p>Fazemos cozinhas, mesas e peças especiais em madeira de demolição.</p><a class="btn" href="#contato">Pedir orçamento</a></div>
+    </aside>
+    <div>
+      <div class="chips" id="chips"></div>
+      <div class="bar"><div><h2 id="ttl">Novidades</h2><p id="sub"></p></div></div>
+      <div class="grid" id="grid" data-grupo></div>
+      <div class="more"><button class="btn btn--out" id="more">Carregar mais</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="wrap">
+    <h2>Compre por estilo</h2>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<section class="info">
+  <div class="wrap">
+    <div class="box" id="sobre">
+      <span class="pill">Quem somos</span>
+      <h2>Empresa de família, referência em qualidade</h2>
+      <div id="sobretxt"></div>
+    </div>
+    <div class="box box--img"><img src="../img/produtos/banco-de-peroba-3-lugares.jpg" alt="Banco de peroba no jardim, com vista para a serra" loading="lazy"></div>
+    <div class="box box--map" id="local"><iframe id="map" title="Mapa Roloff Móveis" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    <div class="box">
+      <span class="pill">Localização</span>
+      <h2>Visite o showroom</h2>
+      <div class="kv">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>Rodovia RS-235, km 25 — Linha Araripe</b>Gramado (RS) · CEP 95670-000 · Caixa Postal 407</div></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M13 5l7 7-7 7"/></svg><div><b>A 2 km do pedágio da EGR</b>no caminho entre Gramado e Nova Petrópolis</div></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Todos os dias</b>das 9h às 18h</div></div>
+      </div>
+      <a class="btn" id="maplink" target="_blank" rel="noopener">Traçar rota</a>
+    </div>
+    <div class="box box--dark" id="contato" style="grid-column:1/-1">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px">
+        <div>
+          <span class="pill" style="background:#2a2622;color:#cfc7bf">Contato</span>
+          <h2>Fale com a Roloff</h2>
+          <p>Telefone <a href="tel:+555432983232" style="color:#fff;font-weight:700">(54) 3298-3232</a><br>E-mail <a href="mailto:moveis@roloff.com.br" style="color:#fff;font-weight:700">moveis@roloff.com.br</a></p>
+          <p style="display:flex;gap:16px"><a href="https://www.instagram.com/roloffmoveis" target="_blank" rel="noopener" style="color:#fff">Instagram ↗</a><a href="https://www.facebook.com/moveisroloff/" target="_blank" rel="noopener" style="color:#fff">Facebook ↗</a></p>
+        </div>
+        <form onsubmit="event.preventDefault();location.href='mailto:moveis@roloff.com.br?subject='+encodeURIComponent('Contato pelo site — '+this.nome.value)+'&body='+encodeURIComponent(this.msg.value+'\n\n'+this.nome.value+' · '+this.tel.value+' · '+this.email.value)">
+          <div class="two"><input name="nome" placeholder="Seu nome" required aria-label="Seu nome"><input name="tel" type="tel" placeholder="Seu telefone" aria-label="Seu telefone"></div>
+          <input name="email" type="email" placeholder="Seu e-mail" required aria-label="Seu e-mail">
+          <textarea name="msg" placeholder="Mensagem" required aria-label="Mensagem"></textarea>
+          <div><button class="btn btn--acc">Enviar mensagem</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Todos os direitos reservados © Roloff Móveis · Gramado (RS)</span><nav><a href="#sobre">Quem Somos</a><a href="#local">Localização</a><a href="#contato">Contato</a></nav></div></footer>
+
+<a class="fab" href="tel:+555432983232" aria-label="Ligar para a Roloff"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Ligar</span></a>
+
+<script src="../produtos.js"></script>
+<script src="../assets/common.js"></script>
+<script>
+const R = ROLOFF, $ = s => document.querySelector(s);
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+let atual = '', busca = '', limite = 12;
+$('#nprod').textContent = R.PRODUTOS.length;
+const btns = [{id:'',nome:'Novidades',n:R.NOVIDADES.length},...R.CATS.map(c=>({id:c.id,nome:c.nome,n:R.doCat(c.id).length}))];
+$('#side').innerHTML = btns.map(b=>`<button data-c="${b.id}">${b.nome}<small>${b.n}</small></button>`).join('');
+$('#chips').innerHTML = btns.map(b=>`<button data-c="${b.id}">${b.nome}</button>`).join('');
+$('#cats').innerHTML = R.CATS.map(c=>`<button class="cat" data-c="${c.id}" data-reveal><div class="ph"><img src="${R.img(c.capa)}" alt="" loading="lazy"></div><b>${c.nome}</b></button>`).join('');
+
+function lista(){
+  if (busca) { const q = norm(busca); return R.PRODUTOS.filter(p=>norm(p.t+' '+R.catNome(p.cat)).includes(q)); }
+  return atual ? R.doCat(atual) : R.NOVIDADES.map(f=>R.porSlug[f]);
+}
+function render(){
+  const l = lista();
+  $('#ttl').textContent = busca ? `Resultados para “${busca}”` : (atual ? R.catNome(atual) : 'Novidades');
+  $('#sub').textContent = busca ? `${l.length} peça(s) encontrada(s)` : (atual ? R.CATS.find(c=>c.id===atual).desc : 'As peças mais recentes do nosso showroom.');
+  $('#grid').innerHTML = l.length ? l.slice(0,limite).map(p=>`<a class="card" href="#" data-produto="${p.f}">
+    <div class="ph${p.alto?' alto':''}"><img src="${R.img(p.f)}" alt="${R.esc(p.t)}" loading="lazy">${busca||!atual?`<em>${R.catNome(p.cat)}</em>`:''}</div>
+    <h3>${R.esc(p.t)}</h3><p>Consultar valor</p></a>`).join('') : `<div class="empty">Nenhuma peça encontrada. Tente outra palavra ou <a href="#contato">fale com a gente</a>.</div>`;
+  $('#more').style.display = l.length>limite ? '' : 'none';
+  document.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on', !busca && b.dataset.c===atual && !b.classList.contains('cat')));
+}
+document.addEventListener('click',e=>{
+  const b = e.target.closest('[data-c]'); if(!b) return;
+  atual = b.dataset.c; busca = ''; $('#q').value=''; limite = 12; render();
+  if (b.classList.contains('cat')) document.getElementById('catalogo').scrollIntoView({behavior:'smooth'});
+});
+let tm; $('#q').addEventListener('input',e=>{ clearTimeout(tm); tm=setTimeout(()=>{ busca=e.target.value.trim(); limite=12; render(); if(busca) document.getElementById('catalogo').scrollIntoView({behavior:'smooth'}); },220); });
+$('#more').onclick=()=>{ limite+=12; render(); };
+render();
+$('#sobretxt').innerHTML = R.SOBRE.slice(0,3).map(t=>`<p>${t}</p>`).join('');
+$('#map').src = R.LOJA.mapa; $('#maplink').href = R.LOJA.mapaLink;
+</script>
+</body>
+</html>
