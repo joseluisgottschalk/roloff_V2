@@ -64,7 +64,6 @@ servidor.js                servidor local simples
 
 ## Pendências antes de virar o site oficial
 
-- **Formulário de contato**: hoje abre o e-mail do visitante (`mailto:`). Ligar a um serviço de envio (ex.: Formspree).
 - **Nomes das peças**: preencher os `nomes.txt`.
-- **WhatsApp**: incluir o número, se houver.
+- **Contato**: todos os botões de contato e o formulário abrem o WhatsApp (+55 54 9176-7566). O número fica na constante `WHATSAPP` do `index.html`.
 - Remover `noindex` e `robots.txt`.
