@@ -1,57 +1,70 @@
-# Roloff Móveis — propostas de redesign
+# Roloff Móveis — site (versão de teste)
 
-Base de teste com **3 propostas de layout** para o site [roloff.com.br](http://www.roloff.com.br/).
-Todas mantêm a estrutura do site atual (Quem Somos, Localização, Contato, 7 linhas de produtos, Novidades, redes sociais e endereço) e usam as mesmas 154 fotos de produtos, tratadas.
+Site da [Roloff Móveis](http://www.roloff.com.br/) no layout escolhido pelo cliente (proposta **C — Galpão**: rústico escuro, logo de madeira original).
 
-| Proposta | Estilo | Arquivo |
-|---|---|---|
-| **A — Serra** | Editorial, creme, tipografia serifada, hero com fotos alternando | [`layouts/a-serra.html`](layouts/a-serra.html) |
-| **B — Vitrine** | Catálogo moderno, branco, busca de produtos e menu lateral | [`layouts/b-vitrine.html`](layouts/b-vitrine.html) |
-| **C — Galpão** | Rústico escuro, logo de madeira original, carrosséis por linha | [`layouts/c-galpao.html`](layouts/c-galpao.html) |
+- **`index.html`** — o site.
+- **`propostas.html`** — as 3 propostas de layout originais (A, B e C), mantidas para consulta.
 
-A página inicial ([`index.html`](index.html)) apresenta as três propostas lado a lado e mostra o antes/depois do tratamento das fotos.
+> ⚠️ Ambiente de **teste**: as páginas têm `noindex` e há um `robots.txt` bloqueando buscadores, para não competir com o site oficial. Remova os dois na versão final.
 
-> ⚠️ Ambiente de **teste**: as páginas têm `noindex` para não aparecerem no Google nem competirem com o site oficial.
+## Abas de produtos = pastas de fotos
+
+As abas do site são geradas a partir das pastas em `Roloff_Imagens` (ao lado desta pasta):
+
+```
+Roloff_Imagens/
+  Balanços/                      → aba "Balanços"
+  Conjuntos bancos de jardim/    → aba "Conjuntos bancos de jardim"
+  Conjuntos mesa com bancos/     → aba "Conjuntos mesa com bancos"
+  Espreguiçadeira/               → aba "Espreguiçadeira"
+```
+
+Para **adicionar fotos ou criar uma aba nova**, coloque as fotos na pasta (ou crie uma pasta nova) e rode, dentro da pasta `roloff`:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File ferramentas\gerar-catalogo.ps1
+```
+
+O script redimensiona as fotos (1600 px + miniatura de 800 px), aplica um ajuste leve de cor e nitidez, grava em `img/catalogo/` e reescreve o `catalogo.js`. Depois é só fazer commit e push.
+
+**Nomes das peças:** por padrão cada foto vira "Modelo 01", "Modelo 02"… Para dar nomes, crie um `nomes.txt` dentro da pasta da aba:
+
+```
+WhatsApp Image 2026-12-05 at 10.55.57.jpeg = Balanço Pergolado com Floreira
+```
+
+**Textos e fotos de destaque** (descrição de cada aba, capa, fotos do topo e do "Quem somos") ficam no início do `<script>` do `index.html`, nas constantes `TEXTOS`, `CAPAS`, `HERO` e `SOBRE`.
 
 ## Ver localmente
 
-Precisa só do [Node.js](https://nodejs.org/) (sem dependências):
+Precisa só do [Node.js](https://nodejs.org/):
 
 ```bash
 npm start
-# ou
-node servidor.js
 ```
 
 Abra http://localhost:5173.
 
 ## Publicar no GitHub Pages
 
-1. Crie um repositório no GitHub (ex.: `roloff-redesign`) e envie esta pasta.
-2. No repositório: **Settings → Pages → Build and deployment**
-   - *Source*: **Deploy from a branch**
-   - *Branch*: **main** / pasta **/(root)** → **Save**
-3. Em 1–2 minutos o site fica em `https://SEU-USUARIO.github.io/roloff-redesign/`.
-
-O arquivo `.nojekyll` faz o GitHub servir os arquivos como estão, sem processamento.
+Repositório **público** → **Settings → Pages** → *Deploy from a branch* → **main** / **(root)** → **Save**.
+Em 1–2 minutos o site fica em `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`.
 
 ## Estrutura
 
 ```
-index.html            página de escolha das propostas
-layouts/              as 3 propostas (A, B, C)
-assets/common.js      dados da loja, categorias e ficha ampliada de produto (lightbox)
-assets/common.css     estilos compartilhados (lightbox, fotos, animações)
-produtos.js           catálogo: 154 produtos (categoria, nome, arquivo da foto)
-img/produtos/         fotos tratadas (até 800 px) e miniaturas em thumb/ (640 px)
-img/antes/            3 fotos originais para a comparação antes/depois
-img/logo.png          placa de madeira original do logo
-servidor.js           servidor local simples (Node, sem dependências)
+index.html                 site (proposta C)
+catalogo.js                abas e fotos (gerado pelo script)
+img/catalogo/<aba>/        fotos tratadas (+ thumb/)
+img/logo.png               placa de madeira do logo
+ferramentas/gerar-catalogo.ps1   gera o catálogo a partir das pastas
+propostas.html, layouts/, assets/, produtos.js, img/produtos/, img/antes/   propostas antigas (A, B, C)
+servidor.js                servidor local simples
 ```
 
 ## Pendências antes de virar o site oficial
 
-- **Formulário de contato**: hoje abre o programa de e-mail do visitante (`mailto:`). Para produção, ligar a um serviço de envio (ex.: Formspree, backend próprio).
-- **WhatsApp**: incluir o número, se houver, nos botões de contato.
-- **Fotos novas** do showroom e da fachada deixariam a primeira tela ainda mais forte.
-- Remover o `noindex` das páginas na versão final.
+- **Formulário de contato**: hoje abre o e-mail do visitante (`mailto:`). Ligar a um serviço de envio (ex.: Formspree).
+- **Nomes das peças**: preencher os `nomes.txt`.
+- **WhatsApp**: incluir o número, se houver.
+- Remover `noindex` e `robots.txt`.
