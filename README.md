@@ -33,6 +33,14 @@ O script redimensiona as fotos (1600 px + miniatura de 800 px), aplica um ajuste
 WhatsApp Image 2026-12-05 at 10.55.57.jpeg = Balanço Pergolado com Floreira
 ```
 
+**Banner do topo** (três fotos; no celular aparece só a do meio): editado no painel, na tela Banner. Dá para enviar uma foto nova ou escolher uma do catálogo. Fotos enviadas são tratadas automaticamente pelo `sharp` (instalado com `npm install`):
+- correção da rotação;
+- no máximo 1800 px, sem ampliar;
+- leve ajuste de contraste, cor e nitidez;
+- JPG progressivo.
+
+Para o enquadramento, clique no ponto da foto que nunca pode ser cortado; o painel mostra a prévia de como a foto fica no computador e no celular. O mesmo ponto também guia o zoom de entrada do banner. Fotos com menos de 1200 px geram um aviso para enviar o arquivo original (o WhatsApp reduz a qualidade).
+
 **Ambientes** (Externo e Interno, com nome, título e descrição): cada linha pertence a um deles. Quando os dois têm peças, o site mostra a escolha Externo/Interno na barra de abas e separa "Nossas linhas" em dois blocos. Com um ambiente só, o site fica como antes.
 
 **Contato, Quem somos, ambientes e linhas** (nome, descrição, capa, ordem, visibilidade e ambiente de cada aba) são editados no **painel de administração** e ficam em `conteudo/site.json` → `conteudo.js`. As fotos do topo e do "Quem somos" continuam nas constantes `HERO` e `SOBRE` do `index.html`.
