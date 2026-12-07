@@ -105,7 +105,7 @@ Para redimensionar as fotos, instale o pacote opcional `sharp` (`npm install`). 
 
 - ✅ App **Roloff Site** criado no Meta for Developers (ID `2038557403504556`), caso de uso "Gerenciar mensagens e conteúdo no Instagram", sem portfólio empresarial.
 - ✅ @roloffmoveis convidado como **Testador do Instagram** (pendente até ser aceito no Instagram: Configurações → Apps e sites → Convites de testador).
-- ⏳ A tela que gera o token (configuração da API com login do Instagram) agora **exige um portfólio empresarial** (Meta Business Suite) ligado ao app. Falta criar ou escolher o portfólio da Roloff.
+- ⏳ A tela que gera o token (configuração da API com login do Instagram) agora **exige um portfólio empresarial** (Meta Business Suite) ligado ao app. Falta criar ou escolher o portfólio da Roloff. A primeira tentativa (portfólio "Roloff Móveis") foi recusada porque a conta do Facebook era nova demais; a Meta pede para tentar de novo depois de uma hora.
 - ✅ Script de prova pronto: `npm run instagram:prova`, com o token em `instagram/.env` (fora do git).
 
 ## Fases
