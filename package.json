@@ -8,7 +8,8 @@
     "test": "node --test ferramentas/instagram-legenda.test.mjs admin/admin.test.mjs",
     "admin": "node --env-file-if-exists=admin/.env admin/servidor-admin.mjs",
     "admin:promover": "node --env-file-if-exists=admin/.env admin/servidor-admin.mjs promover",
-    "instagram": "node ferramentas/sync-instagram.mjs",
+    "instagram": "node --env-file-if-exists=instagram/.env ferramentas/sync-instagram.mjs",
+    "instagram:prova": "node --env-file-if-exists=instagram/.env ferramentas/instagram-prova.mjs",
     "instagram:exemplo": "node ferramentas/sync-instagram.mjs --arquivo instagram/exemplo-api.json"
   },
   "engines": {

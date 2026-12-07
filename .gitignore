@@ -9,3 +9,6 @@ desktop.ini
 # painel de administração: usuários (hash de senha), log e configuração local ficam só no servidor
 admin/dados/
 admin/.env
+
+# token do Instagram (só local; no GitHub fica em Settings → Secrets)
+instagram/.env
