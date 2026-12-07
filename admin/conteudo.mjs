@@ -24,7 +24,33 @@ const rasc = rel => path.join(RASCUNHO, rel);
 
 const lerFonte = async rel => lerJson(existsSync(rasc(rel)) ? rasc(rel) : P(rel), rel === AJUSTES ? {} : undefined);
 async function gravarRascunho(rel, dados) { await mkdir(path.dirname(rasc(rel)), { recursive: true }); await gravarJson(rasc(rel), dados); }
-export const pendentes = () => [SITE, AJUSTES].filter(rel => existsSync(rasc(rel)));
+// Fotos novas do banner ficam no rascunho até publicar; só as que o banner usa entram na publicação
+async function fotosPendentes() {
+  if (!existsSync(rasc(SITE))) return [];
+  const site = await lerJson(rasc(SITE));
+  return (site.banner || []).map(b => b.img).filter(img => existsSync(rasc(img)));
+}
+export const pendentes = async () => [...[SITE, AJUSTES].filter(rel => existsSync(rasc(rel))), ...await fotosPendentes()];
+// Caminho de um arquivo do site considerando o rascunho (para a pré-visualização e o painel)
+export const arquivoAtual = rel => existsSync(rasc(rel)) ? rasc(rel) : P(rel);
+const IMG_OK = /^img\/(hero|catalogo)\/[a-z0-9][a-z0-9\-]*(\/[a-z0-9][a-z0-9\-]*)?\.jpg$/;
+
+/* ---------- banner (três fotos do topo) ---------- */
+export async function salvarFotoRascunho(rel, dados) {
+  if (!IMG_OK.test(rel)) throw new Erro(400, 'Nome de arquivo inválido.');
+  await mkdir(path.dirname(rasc(rel)), { recursive: true });
+  await writeFile(rasc(rel), dados);
+}
+export function validarBanner(lista) {
+  if (!Array.isArray(lista) || lista.length !== 3) throw new Erro(400, 'O banner tem três fotos.');
+  return lista.map(b => {
+    const img = String(b?.img || '');
+    if (!IMG_OK.test(img) || !existsSync(arquivoAtual(img))) throw new Erro(400, 'Foto do banner não encontrada.');
+    const m = String(b.foco || '50% 50%').match(/^(\d{1,3}(?:\.\d+)?)% (\d{1,3}(?:\.\d+)?)%$/);
+    if (!m || +m[1] > 100 || +m[2] > 100) throw new Erro(400, 'Enquadramento inválido.');
+    return { img, foco: `${+m[1]}% ${+m[2]}%`, alt: texto(b.alt, 150) };
+  });
+}
 export const modoGitHub = () => !!(process.env.GITHUB_TOKEN && process.env.GITHUB_REPO);
 
 /* ---------- catálogo (abas vindas das pastas de fotos) ---------- */
@@ -143,7 +169,7 @@ export async function previa(arquivo) {
 /* ---------- publicação ---------- */
 export async function lerPublicacao() {
   const e = await lerJson(ARQ_ESTADO, {});
-  return { pendentes: pendentes(), ultima: e.ultima || null, destino: modoGitHub() ? 'github' : 'local' };
+  return { pendentes: await pendentes(), ultima: e.ultima || null, destino: modoGitHub() ? 'github' : 'local' };
 }
 
 export async function descartar() {
@@ -151,7 +177,7 @@ export async function descartar() {
 }
 
 export async function publicar(autor) {
-  const pend = pendentes();
+  const pend = await pendentes();
   if (!pend.length) throw new Erro(400, 'Não há alterações para publicar.');
   const msg = `Painel: alterações de conteúdo por ${autor.usuario}`;
   const gh = modoGitHub() ? github() : null;
@@ -164,6 +190,7 @@ export async function publicar(autor) {
     arquivos[SITE] = JSON.stringify(site, null, 2) + '\n';
     arquivos['conteudo.js'] = conteudoJs(site);
   }
+  for (const img of pend.filter(rel => rel.startsWith('img/'))) arquivos[img] = await readFile(rasc(img));   // binário
   if (pend.includes(AJUSTES)) {
     const aj = await lerFonte(AJUSTES);
     const ger = gerarInstagram(JSON.parse(await base('instagram/posts.json')), aj, JSON.parse(await base('instagram/categorias.json')));
@@ -174,7 +201,7 @@ export async function publicar(autor) {
 
   if (gh) await gh.commit(arquivos, msg);
   // grava também na pasta do site: a pré-visualização fica certa até a próxima instalação
-  for (const [rel, conteudo] of Object.entries(arquivos)) { await mkdir(path.dirname(P(rel)), { recursive: true }); await writeFile(P(rel), conteudo, 'utf8'); }
+  for (const [rel, conteudo] of Object.entries(arquivos)) { await mkdir(path.dirname(P(rel)), { recursive: true }); await writeFile(P(rel), conteudo); }
   let aviso = null;
   if (!gh) { try { await commitLocal(Object.keys(arquivos), msg); } catch (e) { aviso = `Arquivos gravados, mas o commit falhou (${e.message}). Faça o commit pelo GitHub Desktop.`; } }
 
@@ -203,7 +230,7 @@ function github() {
       const atual = await api('GET', `git/commits/${ref.object.sha}`);
       const tree = [];
       for (const [rel, conteudo] of Object.entries(arquivos)) {
-        const blob = await api('POST', 'git/blobs', { content: Buffer.from(conteudo, 'utf8').toString('base64'), encoding: 'base64' });
+        const blob = await api('POST', 'git/blobs', { content: (Buffer.isBuffer(conteudo) ? conteudo : Buffer.from(conteudo, 'utf8')).toString('base64'), encoding: 'base64' });
         tree.push({ path: rel, mode: '100644', type: 'blob', sha: blob.sha });
       }
       const arvore = await api('POST', 'git/trees', { base_tree: atual.tree.sha, tree });

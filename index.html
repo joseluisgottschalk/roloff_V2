@@ -347,8 +347,11 @@ const TEXTOS_PADRAO = {
   'espreguicadeira': 'Espreguiçadeiras para relaxar à beira da piscina ou no deck.'
 };
 const CAPAS_PADRAO = { 'balancos': 4, 'conjuntos-bancos-de-jardim': 16, 'conjuntos-mesa-com-bancos': 2, 'espreguicadeira': 1 };
-// Fotos do banner (esquerda, meio, direita): caminho de imagem ou [aba, número da foto]
-const HERO = ['img/hero/esquerda-balanco-pergolado.jpg', ['conjuntos-bancos-de-jardim', 16], 'img/hero/direita-aparador.jpg'];
+// Fotos do banner (esquerda, meio, direita) — editadas no painel (conteudo.js → SITE.banner); isto é só o padrão
+const HERO_PADRAO = [
+  { img: 'img/hero/esquerda-balanco-pergolado.jpg', foco: '50% 50%', alt: '' },
+  { img: 'img/catalogo/conjuntos-bancos-de-jardim/conjuntos-bancos-de-jardim-16.jpg', foco: '50% 50%', alt: '' },
+  { img: 'img/hero/direita-aparador.jpg', foco: '50% 50%', alt: '' }];
 const SOBRE = [['conjuntos-bancos-de-jardim', 11], ['balancos', 1]];
 
 const SITE = window.SITE || {}, CT = SITE.contato || {}, QS = SITE.quemSomos, LIN = SITE.linhas || [];
@@ -415,7 +418,8 @@ $('#burger').onclick = () => { const o = $('#nav').classList.toggle('open'); $('
 document.addEventListener('click', e => { if (e.target.closest('#nav a')) $('#nav').classList.remove('open'); });
 
 // hero, sobre, números
-$('#panes').innerHTML = HERO.map((h, i) => { const f = typeof h === 'string' ? null : foto(h[0], h[1]); const url = typeof h === 'string' ? h : f && src(f.c.id, f.it, true); return url ? `<div class="pane"><img src="${url}" alt=""${i ? '' : ' fetchpriority="high"'}></div>` : ''; }).join('');
+// o foco vale para o corte (object-position) e para o zoom de entrada (transform-origin), assim a parte importante nunca sai do quadro
+$('#panes').innerHTML = (SITE.banner || HERO_PADRAO).map((b, i) => `<div class="pane"><img src="${esc(b.img)}" alt="${esc(b.alt || '')}" style="object-position:${esc(b.foco)};transform-origin:${esc(b.foco)}"${i === 1 ? ' fetchpriority="high"' : ''}></div>`).join('');
 $('#stack').innerHTML = SOBRE.map(([c, n]) => { const f = foto(c, n); return f ? `<div class="ph"><img src="${src(f.c.id, f.it)}" alt="${esc(f.it.t)}" loading="lazy"></div>` : ''; }).join('');
 $('#n-pecas').textContent = total;
 

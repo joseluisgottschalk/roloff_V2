@@ -19,6 +19,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as A from './auth.mjs';
 import * as C from './conteudo.mjs';
+import * as I from './imagens.mjs';
 import { RAIZ } from '../ferramentas/instagram-publicar.mjs';
 
 const PASTA = path.dirname(fileURLToPath(import.meta.url));
@@ -46,6 +47,12 @@ async function corpo(req) {
   let tam = 0; const partes = [];
   for await (const p of req) { tam += p.length; if (tam > 200_000) throw new A.Erro(413, 'Conteúdo grande demais.'); partes.push(p); }
   try { return JSON.parse(Buffer.concat(partes).toString('utf8') || '{}'); } catch { throw new A.Erro(400, 'JSON inválido.'); }
+}
+
+async function lerBruto(req, max) {
+  let tam = 0; const partes = [];
+  for await (const p of req) { tam += p.length; if (tam > max) throw new A.Erro(413, `Arquivo grande demais (máximo ${Math.round(max / 1048576)} MB).`); partes.push(p); }
+  return Buffer.concat(partes);
 }
 
 // Proteção contra envio de formulário por outro site (além do SameSite=Strict)
@@ -91,6 +98,23 @@ const ROTAS = [
   ['PUT', /^\/api\/conteudo\/quem-somos$/, 'gerente', async ({ res, u, b }) => { const s = await C.salvarConteudo('quemSomos', C.validarQuemSomos(b)); await A.registrar(u, { nome: 'quem somos' }, 'editar', 'quem somos'); json(res, 200, { site: s }); }],
   ['PUT', /^\/api\/conteudo\/linhas$/, 'gerente', async ({ res, u, b }) => { const s = await C.salvarConteudo(null, { linhas: await C.validarLinhas(b.linhas), ambientes: C.validarAmbientes(b.ambientes) }); await A.registrar(u, { nome: 'linhas' }, 'editar', 'linhas'); json(res, 200, { site: s }); }],
 
+  ['PUT', /^\/api\/conteudo\/banner$/, 'gerente', async ({ res, u, b }) => { const s = await C.salvarConteudo('banner', C.validarBanner(b.banner)); await A.registrar(u, { nome: 'banner' }, 'editar', 'banner'); json(res, 200, { site: s }); }],
+  // foto nova: corpo é a imagem (não JSON); é tratada e fica no rascunho
+  ['POST', /^\/api\/banner\/foto$/, 'gerente', async ({ req, res, u }) => {
+    const ct = req.headers['content-type'] || '';
+    if (!/^image\//.test(ct)) throw new A.Erro(415, 'Envie uma imagem.');
+    const buf = await lerBruto(req, 20 * 1024 * 1024);
+    const r = await I.tratarFotoBanner(buf);
+    await C.salvarFotoRascunho(r.arquivo, r.dados);
+    await A.registrar(u, { nome: 'banner' }, 'enviar-foto', `${r.arquivo} (${r.w}×${r.h})`);
+    json(res, 201, { img: r.arquivo, foco: r.foco, w: r.w, h: r.h, aviso: r.aviso });
+  }, { bruto: true }],
+  ['POST', /^\/api\/banner\/foco$/, 'gerente', async ({ res, b }) => {
+    const img = String(b.img || '');
+    if (!/^img\/(hero|catalogo)\/[\w\-\/]+\.jpg$/.test(img) || img.includes('..')) throw new A.Erro(400, 'Foto inválida.');
+    json(res, 200, { foco: await I.sugerirFoco(C.arquivoAtual(img)) });
+  }],
+
   ['GET', /^\/api\/produtos$/, 'usuario', async ({ res }) => json(res, 200, await C.listarProdutos())],
   ['POST', /^\/api\/produtos\/([\w-]+)$/, 'lider', async ({ res, u, b, m }) => {
     const item = await C.decidirProduto(m[1], b);
@@ -114,7 +138,7 @@ async function api(req, res, caminho) {
   if (req.method !== 'GET' && !mesmaOrigem(req)) throw new A.Erro(403, 'Origem não permitida.');
   const rota = ROTAS.find(([met, re]) => met === req.method && re.test(caminho));
   if (!rota) throw new A.Erro(404, 'Rota não encontrada.');
-  const [, re, nivel, fn] = rota;
+  const [, re, nivel, fn, opcoes = {}] = rota;
   let u = null;
   if (nivel) {
     u = await A.lerSessao(lerCookie(req));
@@ -123,7 +147,7 @@ async function api(req, res, caminho) {
     if (u.trocarSenha && !livre) throw new A.Erro(403, 'Troque sua senha para continuar.');
     if (!A.temNivel(u, nivel)) throw new A.Erro(403, `Seu nível de acesso não permite esta ação (exige ${A.NOME_NIVEL[nivel]}).`);
   }
-  const b = req.method === 'GET' ? {} : await corpo(req);
+  const b = req.method === 'GET' || opcoes.bruto ? {} : await corpo(req);
   await fn({ req, res, u, b, m: caminho.match(re) });
 }
 
@@ -145,6 +169,10 @@ async function iniciar() {
         const gerado = await C.previa(rel);   // conteudo.js / instagram.js com os rascunhos ainda não publicados
         if (gerado !== null) { res.writeHead(200, { 'Content-Type': TIPOS['.js'], 'Cache-Control': 'no-store' }); return res.end(gerado); }
         if (rel.split(/[\\/]/).some(s => s.startsWith('.') || ['admin', 'node_modules', 'originais'].includes(s))) throw new A.Erro(404, 'Não encontrado.');
+        if (/^img\/hero\/[\w-]+\.jpg$/.test(rel)) {   // foto nova do banner ainda no rascunho
+          const f = C.arquivoAtual(rel);
+          return await estatico(res, path.dirname(f), path.basename(f));
+        }
         return await estatico(res, RAIZ, rel.endsWith('/') ? rel + 'index.html' : rel);
       }
       throw new A.Erro(404, 'Não encontrado.');

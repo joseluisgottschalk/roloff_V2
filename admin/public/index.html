@@ -99,6 +99,22 @@ main{padding:26px clamp(16px,3vw,40px) 60px;min-width:0}
 .amb-caixa{max-width:none;background:transparent}
 .amb-caixa .linha{background:var(--bg)}
 
+/* banner */
+.bn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.bn-slot{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:12px}
+.bn-slot h3{font-size:20px}
+.bn-previas{display:flex;gap:10px;align-items:end}
+.bn-previas figure{margin:0;display:grid;gap:4px;font-size:11px;color:var(--muted);text-align:center}
+.bn-quadro{height:190px;border-radius:6px;background:#0e0a07 center/cover no-repeat;box-shadow:inset 0 -60px 50px -20px rgba(23,17,13,.7)}
+.bn-foco{position:relative;display:block;width:100%;cursor:crosshair;border-radius:8px;overflow:hidden;background:#0e0a07;border:0;padding:0}
+.bn-foco img{display:block;width:100%;max-height:300px;object-fit:contain}
+.bn-foco i{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 2px rgba(0,0,0,.6),inset 0 0 0 2px rgba(0,0,0,.6);pointer-events:none}
+.bn-cat{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+.bn-cat button{flex:none;width:60px;aspect-ratio:3/4;padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;cursor:pointer;background:var(--card)}
+.bn-cat button:hover{border-color:var(--amber)}
+.bn-cat img{width:100%;height:100%;object-fit:cover}
+@media (max-width:1100px){.bn{grid-template-columns:1fr}}
+
 /* tabelas */
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
@@ -156,6 +172,7 @@ dialog form{display:grid;gap:14px}
     <button data-tela="produtos">Produtos <small id="n-pend"></small></button>
     <button data-tela="contato">Contato</button>
     <button data-tela="quem-somos">Quem somos</button>
+    <button data-tela="banner">Banner</button>
     <button data-tela="linhas">Ambientes e linhas</button>
     <button data-tela="publicar">Publicar <small id="n-pub"></small></button>
     <div class="sep" data-nivel="admin"></div>
@@ -350,6 +367,70 @@ TELAS['quem-somos'] = async main => {
   $('#f-qs').onsubmit = async e => { e.preventDefault(); try { await api('PUT', '/api/conteudo/quem-somos', Object.fromEntries(new FormData(e.target))); aviso($('#qs-msg'), 'Salvo. Vá em Publicar para enviar ao site.', 'ok'); atualizarContadores(); } catch (er) { aviso($('#qs-msg'), er.message); } };
 };
 
+/* ---------- banner ---------- */
+const BANNER_PADRAO = [
+  { img: 'img/hero/esquerda-balanco-pergolado.jpg', foco: '50% 50%', alt: '' },
+  { img: 'img/catalogo/conjuntos-bancos-de-jardim/conjuntos-bancos-de-jardim-16.jpg', foco: '50% 50%', alt: '' },
+  { img: 'img/hero/direita-aparador.jpg', foco: '50% 50%', alt: '' }];
+// proporções reais das colunas do banner (tela 1280×800) e do celular (375×812)
+const SLOTS = [
+  { nome: 'Esquerda', dica: 'Aparece em computador e tablet.', previas: [['Computador', 0.49]] },
+  { nome: 'Meio', dica: 'Coluna maior. É a única foto que aparece no celular.', previas: [['Computador', 0.61], ['Celular', 0.46]] },
+  { nome: 'Direita', dica: 'Aparece em computador e tablet.', previas: [['Computador', 0.49]] }];
+TELAS.banner = async main => {
+  const { site, catalogo } = await api('GET', '/api/conteudo');
+  const banner = (site.banner || BANNER_PADRAO).map(b => ({ ...b }));
+  const avisos = ['', '', ''], abertos = [false, false, false];
+  const d = dis('gerente');
+  const url = img => `/site/${img}`;
+  const desenhar = () => {
+    main.innerHTML = topo('Banner do topo', 'Três fotos lado a lado (no celular, só a do meio). Ao enviar uma foto, ela é tratada automaticamente: rotação, tamanho, contraste, cor e nitidez. Clique na foto para escolher o ponto que nunca pode ser cortado.') + soLeitura('gerente') +
+      `<div class="bn">${banner.map((b, i) => { const [x, y] = b.foco.split(' ');
+        return `<section class="bn-slot" data-i="${i}">
+          <div><h3>${SLOTS[i].nome}</h3><span class="dica">${SLOTS[i].dica}</span></div>
+          <div class="bn-previas">${SLOTS[i].previas.map(([rot, ar]) => `<figure><div class="bn-quadro" style="aspect-ratio:${ar};background-image:url('${url(b.img)}');background-position:${b.foco}"></div>${rot}</figure>`).join('')}</div>
+          <button type="button" class="bn-foco" data-foco${d} aria-label="Clique para escolher o ponto de foco"><img src="${url(b.img)}" alt=""><i style="left:${x};top:${y}"></i></button>
+          <span class="dica">Foco: ${esc(b.foco)} — clique na foto para mudar.</span>
+          ${avisos[i] ? `<p class="msg info">${esc(avisos[i])}</p>` : ''}
+          <label>Descrição da foto (para leitores de tela e Google)<input data-alt value="${esc(b.alt || '')}" maxlength="150" placeholder="Ex.: Balanço com pergolado em madeira maciça"${d}></label>
+          ${pode('gerente') ? `<div class="acoes">
+            <label class="btn btn--sec btn--sm" style="display:inline-flex;color:var(--ink)">Enviar foto<input type="file" accept="image/jpeg,image/png,image/webp" data-enviar hidden></label>
+            <button type="button" class="btn btn--sec btn--sm" data-abrir-cat>Escolher do catálogo</button>
+            <button type="button" class="btn btn--sec btn--sm" data-auto>Enquadramento automático</button></div>
+            <div class="bn-cat" data-cat${abertos[i] ? '' : ' hidden'}>${abertos[i] ? catalogo.flatMap(c => c.itens.map(it => `<button type="button" data-img="img/catalogo/${c.id}/${it.id}.jpg" title="${esc(it.t)}"><img src="/site/img/catalogo/${c.id}/thumb/${it.id}.jpg" alt="${esc(it.t)}" loading="lazy"></button>`)).join('') : ''}</div>` : ''}
+        </section>`; }).join('')}</div>
+      <p class="msg" id="bn-msg" hidden></p>
+      ${pode('gerente') ? '<div class="acoes" style="margin-top:16px"><button class="btn" id="bn-salvar">Salvar banner</button><a class="btn btn--sec" href="/site/index.html" target="_blank">Pré-visualizar o site ↗</a></div>' : ''}`;
+  };
+  desenhar();
+  const sugerir = async i => { try { banner[i].foco = (await api('POST', '/api/banner/foco', { img: banner[i].img })).foco; } catch (er) { toast(er.message, 'erro'); } };
+  main.addEventListener('input', e => { const a = e.target.closest('[data-alt]'); if (a) banner[+a.closest('[data-i]').dataset.i].alt = a.value; });
+  main.addEventListener('change', async e => {
+    const inp = e.target.closest('[data-enviar]'); if (!inp || !inp.files[0]) return;
+    const i = +inp.closest('[data-i]').dataset.i, f = inp.files[0];
+    toast('Tratando a foto…', 'info');
+    try {
+      const r = await fetch('/api/banner/foto', { method: 'POST', headers: { 'Content-Type': f.type || 'application/octet-stream' }, body: f, credentials: 'same-origin' });
+      const j = await r.json(); if (!r.ok) throw new Error(j.erro || `Erro ${r.status}`);
+      banner[i] = { ...banner[i], img: j.img, foco: j.foco }; avisos[i] = j.aviso || ''; desenhar();
+      toast('Foto tratada. Confira o enquadramento e salve.');
+    } catch (er) { toast(er.message, 'erro'); }
+  });
+  main.addEventListener('click', async e => {
+    const slot = e.target.closest('[data-i]'); if (!slot) return; const i = +slot.dataset.i;
+    const fc = e.target.closest('[data-foco]');
+    if (fc && !fc.disabled) { const r = fc.querySelector('img').getBoundingClientRect(); const cx = v => Math.max(0, Math.min(100, Math.round(v * 10) / 10));
+      banner[i].foco = `${cx((e.clientX - r.left) / r.width * 100)}% ${cx((e.clientY - r.top) / r.height * 100)}%`; desenhar(); return; }
+    if (e.target.closest('[data-abrir-cat]')) { abertos[i] = !abertos[i]; desenhar(); return; }
+    const esc_ = e.target.closest('[data-img]'); if (esc_) { banner[i].img = esc_.dataset.img; avisos[i] = ''; abertos[i] = false; await sugerir(i); desenhar(); return; }
+    if (e.target.closest('[data-auto]')) { await sugerir(i); desenhar(); toast('Enquadramento sugerido aplicado.'); }
+  });
+  main.addEventListener('click', async e => {
+    if (e.target.id !== 'bn-salvar') return;
+    try { await api('PUT', '/api/conteudo/banner', { banner }); aviso($('#bn-msg'), 'Salvo. Vá em Publicar para enviar ao site.', 'ok'); atualizarContadores(); } catch (er) { aviso($('#bn-msg'), er.message); }
+  });
+};
+
 /* ---------- linhas ---------- */
 TELAS.linhas = async main => {
   const [{ site, catalogo }, prods] = await Promise.all([api('GET', '/api/conteudo'), api('GET', '/api/produtos')]);
@@ -411,7 +492,7 @@ TELAS.publicar = async main => {
   const p = await api('GET', '/api/publicacao');
   main.innerHTML = topo('Publicar no site', 'As alterações ficam salvas aqui e só vão para o site quando você publica.') + soLeitura('gerente') +
     `<div class="caixa">
-      ${p.pendentes.length ? `<p><b>${p.pendentes.length}</b> ${p.pendentes.length === 1 ? 'arquivo alterado' : 'arquivos alterados'} desde a última publicação:</p><ul>${p.pendentes.map(a => `<li>${esc(NOME_ARQ[a] || a)} <span class="dica">${esc(a)}</span></li>`).join('')}</ul>` : '<p class="msg info">Nenhuma alteração esperando publicação.</p>'}
+      ${p.pendentes.length ? `<p><b>${p.pendentes.length}</b> ${p.pendentes.length === 1 ? 'arquivo alterado' : 'arquivos alterados'} desde a última publicação:</p><ul>${p.pendentes.map(a => `<li>${esc(NOME_ARQ[a] || (a.startsWith('img/') ? 'Foto nova do banner' : a))} <span class="dica">${esc(a)}</span></li>`).join('')}</ul>` : '<p class="msg info">Nenhuma alteração esperando publicação.</p>'}
       <p class="dica">${p.destino === 'github' ? 'Publica direto no GitHub: o site atualiza em cerca de 1 minuto, e o painel reinicia sozinho com a nova versão.' : 'Publicação local: cria um commit no computador do painel. Depois, clique em “Push origin” no GitHub Desktop.'}</p>
       ${p.ultima ? `<p class="dica">Última publicação: ${dataBR(p.ultima.em)} por ${esc(p.ultima.por)}.</p>` : ''}
       <p class="msg" id="pub-msg" hidden></p>
