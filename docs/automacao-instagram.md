@@ -101,6 +101,13 @@ Para redimensionar as fotos, instale o pacote opcional `sharp` (`npm install`). 
 3. Gerar o token no painel do app e guardar em **GitHub → Settings → Secrets** como `IG_TOKEN`. O token **nunca** vai para o site nem para o código.
 4. Criar um token do GitHub de escopo mínimo (só "Secrets: write" neste repositório) como `GH_PAT`, para a Action renovar o `IG_TOKEN` sozinha.
 
+### Andamento da Fase 0 (07/12/2026)
+
+- ✅ App **Roloff Site** criado no Meta for Developers (ID `2038557403504556`), caso de uso "Gerenciar mensagens e conteúdo no Instagram", sem portfólio empresarial.
+- ✅ @roloffmoveis convidado como **Testador do Instagram** (pendente até ser aceito no Instagram: Configurações → Apps e sites → Convites de testador).
+- ⏳ A tela que gera o token (configuração da API com login do Instagram) agora **exige um portfólio empresarial** (Meta Business Suite) ligado ao app. Falta criar ou escolher o portfólio da Roloff.
+- ✅ Script de prova pronto: `npm run instagram:prova`, com o token em `instagram/.env` (fora do git).
+
 ## Fases
 
 | Fase | Entrega | Esforço |
