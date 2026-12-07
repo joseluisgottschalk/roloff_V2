@@ -1,0 +1,32 @@
+{
+  "_comentario": "Amostra no mesmo formato da resposta de GET graph.instagram.com/me/media, montada com os 12 posts públicos mais recentes de @roloffmoveis (dez/2026). media_url fica vazio porque os links do Instagram expiram; com a API real eles vêm preenchidos.",
+  "data": [
+    { "id": "exemplo-01", "media_type": "VIDEO", "permalink": "https://www.instagram.com/reel/DfR-gSVqden/", "timestamp": "2026-11-03T12:00:00+0000", "media_url": null, "thumbnail_url": null,
+      "caption": "Tratador de pássaros 🐦 🪹" },
+    { "id": "exemplo-02", "media_type": "CAROUSEL_ALBUM", "permalink": "https://www.instagram.com/p/DbqUlfHli4o/", "timestamp": "2026-08-05T12:00:00+0000", "media_url": null,
+      "caption": "Mesa de Centro projetada maciça com madeira orgânica de Pinheiro Alemão. 🌲 \n\n- Borda Natural \n- Base flutuante \n- Acabamento em poliuretano \n\nMedidas 📐 \nLargura: 1.18mts \nProf maior: 0.77cm \nAlt: 0.36cm \n\nProjeto exclusivo e único.",
+      "children": { "data": [ { "id": "exemplo-02a", "media_type": "IMAGE", "media_url": null }, { "id": "exemplo-02b", "media_type": "IMAGE", "media_url": null } ] } },
+    { "id": "exemplo-03", "media_type": "VIDEO", "permalink": "https://www.instagram.com/reel/DayYprxq6nX/", "timestamp": "2026-07-14T12:00:00+0000", "media_url": null, "thumbnail_url": null,
+      "caption": "Mesa Cascata maciça em madeira de Pequi, acabamento em poliuretano. \n\nMedidas\nComprimento: 4.50mts \nLargura do tampo: 1.23mts \nLargura da base (bolacha): 1.35mts\nAltura: 0.80cm" },
+    { "id": "exemplo-04", "media_type": "IMAGE", "permalink": "https://www.instagram.com/p/DZcpN0bxWss/", "timestamp": "2026-06-11T12:00:00+0000", "media_url": null,
+      "caption": "Balanço Rústico com suporte em V e assento concha, oferecendo design anatômico e conforto. \n\nProjetado maciço em madeira de garapeira e acabamento todo em Stein. Feito para sofrer intempérie.\n\nMedidas:\nLargura 2.30mts \nProfundidade 1.06mts\nAltura 1.97mts" },
+    { "id": "exemplo-05", "media_type": "VIDEO", "permalink": "https://www.instagram.com/reel/DYpmvrpRmp2/", "timestamp": "2026-05-22T12:00:00+0000", "media_url": null, "thumbnail_url": null,
+      "caption": "A Carroça Pomerana é símbolo da sobrevivência e do modo de vida dos Pomeranos, tanto na antiga Pomerânia quanto nas colônias aqui no sul do Brasil.\n\nAinda conseguimos algumas unidades praticamente 100% originais e em pleno funcionamento, porém hoje direcionadas para decoração de ambientes e eventos. \n\nVocê teria uma dessas para decorar seu ambiente?" },
+    { "id": "exemplo-06", "media_type": "IMAGE", "permalink": "https://www.instagram.com/p/DYUgD1sKpaO/", "timestamp": "2026-05-14T12:00:00+0000", "media_url": null,
+      "caption": "Aparador projetado em madeira maciça com linha de 3 gavetas, sobre base e pés com recorte taça. \nAcabamento em poliuretano.\n\nMedidas\nComprimento: 1.50mts\nProfundidade: 0.45cm\nAltura: 0.80cm\n\nTambém projetamos sob medida 📐" },
+    { "id": "exemplo-07", "media_type": "IMAGE", "permalink": "https://www.instagram.com/p/DV3hfYFETtI/", "timestamp": "2026-03-14T12:00:00+0000", "media_url": null,
+      "caption": "Berço Rústico \n\n- Colchão sob medida com capa impermeável \n- Projetado maciço com madeira de Tauari \n- Base abaulada, projetada para balançar\n- Acabamento em Poliuretano \n \nMedidas: \n\nLargura: 78cm \nComprimento: 0.95cm \nAltura: 0.82cm" },
+    { "id": "exemplo-08", "media_type": "IMAGE", "permalink": "https://www.instagram.com/p/DU9A0SmkfMa/", "timestamp": "2026-02-19T12:00:00+0000", "media_url": null,
+      "caption": "Banco Rei com encosto recortado.\n\nProjetado maciço em madeira de garapeira com acabamento em Stein, total para intempérie.\n\nMedidas: \nLarg: 1.70mts \nProf: 0.66cm \nAlt: 0.95cm" },
+    { "id": "exemplo-09", "media_type": "IMAGE", "permalink": "https://www.instagram.com/p/DQt6nvZEXCz/", "timestamp": "2025-11-06T12:00:00+0000", "media_url": null,
+      "caption": "Poltrona com madeira maciça de Angelim revestida com Palha de Palmeira Real trançada. \n\nLargura: 0.67cm\nProfundidade: 0.52cm\nAltura: 0.79cm" },
+    { "id": "exemplo-10", "media_type": "VIDEO", "permalink": "https://www.instagram.com/reel/DNY8egQxtSk/", "timestamp": "2025-08-15T12:00:00+0000", "media_url": null, "thumbnail_url": null,
+      "caption": "Mesa Cascata maciça em madeira de Pequiá, projeto exclusivo e único. \nAcabamento em poliuretano! \n\nComprimento total: 3.50mts \nLargura do tampo: 1.20mts \nBorda: 0.11cm" },
+    { "id": "exemplo-11", "media_type": "CAROUSEL_ALBUM", "permalink": "https://www.instagram.com/p/DLYI433xhfd/", "timestamp": "2025-06-26T12:00:00+0000", "media_url": null,
+      "caption": "Lareira ecológica \n\nProjeto maciço com madeira de Angico (demolição) com rodízios flutuantes.\n\nQueimador duplo em aço inoxidável, revestido com lã de fibra de rocha, dando maior segurança e autonomia a queima.\n\nComprimento: 1.70mts\nLargura: 0.33cm \nAltura: 0.22cm",
+      "children": { "data": [ { "id": "exemplo-11a", "media_type": "IMAGE", "media_url": null }, { "id": "exemplo-11b", "media_type": "IMAGE", "media_url": null } ] } },
+    { "id": "exemplo-12", "media_type": "IMAGE", "permalink": "https://www.instagram.com/p/DKUb9nMteUD/", "timestamp": "2025-05-31T12:00:00+0000", "media_url": null,
+      "caption": "Louceiro Rústico projetado maciço com madeira reciclada/demolição. Acabamento em poliuretano. \n\nBase com apoio de 2 gavetas, 2 portas com prateleira no centro. \nParte superior com apoio central, 2 portas de vidro e prateleira interna. \n\nMedidas\n\nLargura do móvel: 1.05mts \nLargura do chapéu: 1.12mts \nProfundidade: 0.51cm \nAltura: 1.87mts \n\nTambém atendemos sob encomenda 📐" }
+  ],
+  "paging": {}
+}

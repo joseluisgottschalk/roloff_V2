@@ -1,0 +1,526 @@
+{
+  "atualizado": "2026-12-07T11:25:43.213Z",
+  "itens": [
+    {
+      "codigo": "DfR-gSVqden",
+      "idApi": "exemplo-01",
+      "link": "https://www.instagram.com/reel/DfR-gSVqden/",
+      "data": "2026-11-03T12:00:00+0000",
+      "tipo": "VIDEO",
+      "nome": "Tratador de pássaros",
+      "descricao": [],
+      "destaques": [],
+      "medidas": [],
+      "hashtags": [],
+      "abaSugerida": "decoracao",
+      "origemAba": "palavra",
+      "palavraChave": "tratador",
+      "ignorarPorHashtag": false,
+      "legenda": "Tratador de pássaros 🐦 🪹",
+      "fotos": [
+        {
+          "arquivo": null,
+          "video": true,
+          "ordem": 1
+        }
+      ],
+      "aba": "decoracao",
+      "nomeExibido": "Tratador de pássaros",
+      "vinculo": null,
+      "status": "conferir"
+    },
+    {
+      "codigo": "DbqUlfHli4o",
+      "idApi": "exemplo-02",
+      "link": "https://www.instagram.com/p/DbqUlfHli4o/",
+      "data": "2026-08-05T12:00:00+0000",
+      "tipo": "CAROUSEL_ALBUM",
+      "nome": "Mesa de Centro",
+      "descricao": [
+        "Mesa de Centro projetada maciça com madeira orgânica de Pinheiro Alemão.",
+        "Projeto exclusivo e único."
+      ],
+      "destaques": [
+        "Borda Natural",
+        "Base flutuante",
+        "Acabamento em poliuretano"
+      ],
+      "medidas": [
+        {
+          "rotulo": "Largura",
+          "valor": "1,18 m"
+        },
+        {
+          "rotulo": "Profundidade maior",
+          "valor": "77 cm"
+        },
+        {
+          "rotulo": "Altura",
+          "valor": "36 cm"
+        }
+      ],
+      "hashtags": [],
+      "abaSugerida": "mesas-de-madeira-organica",
+      "origemAba": "palavra",
+      "palavraChave": "mesa de centro",
+      "ignorarPorHashtag": false,
+      "legenda": "Mesa de Centro projetada maciça com madeira orgânica de Pinheiro Alemão. 🌲 \n\n- Borda Natural \n- Base flutuante \n- Acabamento em poliuretano \n\nMedidas 📐 \nLargura: 1.18mts \nProf maior: 0.77cm \nAlt: 0.36cm \n\nProjeto exclusivo e único.",
+      "fotos": [
+        {
+          "arquivo": null,
+          "video": false,
+          "ordem": 1
+        },
+        {
+          "arquivo": null,
+          "video": false,
+          "ordem": 2
+        }
+      ],
+      "aba": "mesas-de-madeira-organica",
+      "nomeExibido": "Mesa de Centro",
+      "vinculo": null,
+      "status": "conferir"
+    },
+    {
+      "codigo": "DayYprxq6nX",
+      "idApi": "exemplo-03",
+      "link": "https://www.instagram.com/reel/DayYprxq6nX/",
+      "data": "2026-07-14T12:00:00+0000",
+      "tipo": "VIDEO",
+      "nome": "Mesa Cascata",
+      "descricao": [
+        "Mesa Cascata maciça em madeira de Pequi, acabamento em poliuretano."
+      ],
+      "destaques": [],
+      "medidas": [
+        {
+          "rotulo": "Comprimento",
+          "valor": "4,50 m"
+        },
+        {
+          "rotulo": "Largura do tampo",
+          "valor": "1,23 m"
+        },
+        {
+          "rotulo": "Largura da base (bolacha)",
+          "valor": "1,35 m"
+        },
+        {
+          "rotulo": "Altura",
+          "valor": "80 cm"
+        }
+      ],
+      "hashtags": [],
+      "abaSugerida": "mesas-de-madeira-organica",
+      "origemAba": "palavra",
+      "palavraChave": "mesa cascata",
+      "ignorarPorHashtag": false,
+      "legenda": "Mesa Cascata maciça em madeira de Pequi, acabamento em poliuretano. \n\nMedidas\nComprimento: 4.50mts \nLargura do tampo: 1.23mts \nLargura da base (bolacha): 1.35mts\nAltura: 0.80cm",
+      "fotos": [
+        {
+          "arquivo": null,
+          "video": true,
+          "ordem": 1
+        }
+      ],
+      "aba": "mesas-de-madeira-organica",
+      "nomeExibido": "Mesa Cascata",
+      "vinculo": null,
+      "status": "conferir"
+    },
+    {
+      "codigo": "DZcpN0bxWss",
+      "idApi": "exemplo-04",
+      "link": "https://www.instagram.com/p/DZcpN0bxWss/",
+      "data": "2026-06-11T12:00:00+0000",
+      "tipo": "IMAGE",
+      "nome": "Balanço Rústico com suporte em V e assento concha",
+      "descricao": [
+        "Balanço Rústico com suporte em V e assento concha, oferecendo design anatômico e conforto.",
+        "Projetado maciço em madeira de garapeira e acabamento todo em Stein. Feito para sofrer intempérie."
+      ],
+      "destaques": [],
+      "medidas": [
+        {
+          "rotulo": "Largura",
+          "valor": "2,30 m"
+        },
+        {
+          "rotulo": "Profundidade",
+          "valor": "1,06 m"
+        },
+        {
+          "rotulo": "Altura",
+          "valor": "1,97 m"
+        }
+      ],
+      "hashtags": [],
+      "abaSugerida": "balancos",
+      "origemAba": "palavra",
+      "palavraChave": "balanco",
+      "ignorarPorHashtag": false,
+      "legenda": "Balanço Rústico com suporte em V e assento concha, oferecendo design anatômico e conforto. \n\nProjetado maciço em madeira de garapeira e acabamento todo em Stein. Feito para sofrer intempérie.\n\nMedidas:\nLargura 2.30mts \nProfundidade 1.06mts\nAltura 1.97mts",
+      "fotos": [
+        {
+          "arquivo": null,
+          "video": false,
+          "ordem": 1
+        }
+      ],
+      "aba": "balancos",
+      "nomeExibido": "Balanço Rústico com suporte em V e assento concha",
+      "vinculo": "balancos-03",
+      "status": "ok"
+    },
+    {
+      "codigo": "DYpmvrpRmp2",
+      "idApi": "exemplo-05",
+      "link": "https://www.instagram.com/reel/DYpmvrpRmp2/",
+      "data": "2026-05-22T12:00:00+0000",
+      "tipo": "VIDEO",
+      "nome": "Carroça Pomerana",
+      "descricao": [
+        "A Carroça Pomerana é símbolo da sobrevivência e do modo de vida dos Pomeranos, tanto na antiga Pomerânia quanto nas colônias aqui no sul do Brasil.",
+        "Ainda conseguimos algumas unidades praticamente 100% originais e em pleno funcionamento, porém hoje direcionadas para decoração de ambientes e eventos.",
+        "Você teria uma dessas para decorar seu ambiente?"
+      ],
+      "destaques": [],
+      "medidas": [],
+      "hashtags": [],
+      "abaSugerida": "decoracao",
+      "origemAba": "palavra",
+      "palavraChave": "carroca",
+      "ignorarPorHashtag": false,
+      "legenda": "A Carroça Pomerana é símbolo da sobrevivência e do modo de vida dos Pomeranos, tanto na antiga Pomerânia quanto nas colônias aqui no sul do Brasil.\n\nAinda conseguimos algumas unidades praticamente 100% originais e em pleno funcionamento, porém hoje direcionadas para decoração de ambientes e eventos. \n\nVocê teria uma dessas para decorar seu ambiente?",
+      "fotos": [
+        {
+          "arquivo": null,
+          "video": true,
+          "ordem": 1
+        }
+      ],
+      "aba": "decoracao",
+      "nomeExibido": "Carroça Pomerana",
+      "vinculo": null,
+      "status": "conferir"
+    },
+    {
+      "codigo": "DYUgD1sKpaO",
+      "idApi": "exemplo-06",
+      "link": "https://www.instagram.com/p/DYUgD1sKpaO/",
+      "data": "2026-05-14T12:00:00+0000",
+      "tipo": "IMAGE",
+      "nome": "Aparador",
+      "descricao": [
+        "Aparador projetado em madeira maciça com linha de 3 gavetas, sobre base e pés com recorte taça. Acabamento em poliuretano.",
+        "Também projetamos sob medida"
+      ],
+      "destaques": [],
+      "medidas": [
+        {
+          "rotulo": "Comprimento",
+          "valor": "1,50 m"
+        },
+        {
+          "rotulo": "Profundidade",
+          "valor": "45 cm"
+        },
+        {
+          "rotulo": "Altura",
+          "valor": "80 cm"
+        }
+      ],
+      "hashtags": [],
+      "abaSugerida": "aparadores-e-louceiros",
+      "origemAba": "palavra",
+      "palavraChave": "aparador",
+      "ignorarPorHashtag": false,
+      "legenda": "Aparador projetado em madeira maciça com linha de 3 gavetas, sobre base e pés com recorte taça. \nAcabamento em poliuretano.\n\nMedidas\nComprimento: 1.50mts\nProfundidade: 0.45cm\nAltura: 0.80cm\n\nTambém projetamos sob medida 📐",
+      "fotos": [
+        {
+          "arquivo": null,
+          "video": false,
+          "ordem": 1
+        }
+      ],
+      "aba": "aparadores-e-louceiros",
+      "nomeExibido": "Aparador",
+      "vinculo": null,
+      "status": "conferir"
+    },
+    {
+      "codigo": "DV3hfYFETtI",
+      "idApi": "exemplo-07",
+      "link": "https://www.instagram.com/p/DV3hfYFETtI/",
+      "data": "2026-03-14T12:00:00+0000",
+      "tipo": "IMAGE",
+      "nome": "Berço Rústico",
+      "descricao": [],
+      "destaques": [
+        "Colchão sob medida com capa impermeável",
+        "Projetado maciço com madeira de Tauari",
+        "Base abaulada, projetada para balançar",
+        "Acabamento em Poliuretano"
+      ],
+      "medidas": [
+        {
+          "rotulo": "Largura",
+          "valor": "78 cm"
+        },
+        {
+          "rotulo": "Comprimento",
+          "valor": "95 cm"
+        },
+        {
+          "rotulo": "Altura",
+          "valor": "82 cm"
+        }
+      ],
+      "hashtags": [],
+      "abaSugerida": null,
+      "origemAba": null,
+      "palavraChave": null,
+      "ignorarPorHashtag": false,
+      "legenda": "Berço Rústico \n\n- Colchão sob medida com capa impermeável \n- Projetado maciço com madeira de Tauari \n- Base abaulada, projetada para balançar\n- Acabamento em Poliuretano \n \nMedidas: \n\nLargura: 78cm \nComprimento: 0.95cm \nAltura: 0.82cm",
+      "fotos": [
+        {
+          "arquivo": null,
+          "video": false,
+          "ordem": 1
+        }
+      ],
+      "aba": null,
+      "nomeExibido": "Berço Rústico",
+      "vinculo": null,
+      "status": "a-categorizar"
+    },
+    {
+      "codigo": "DU9A0SmkfMa",
+      "idApi": "exemplo-08",
+      "link": "https://www.instagram.com/p/DU9A0SmkfMa/",
+      "data": "2026-02-19T12:00:00+0000",
+      "tipo": "IMAGE",
+      "nome": "Banco Rei com encosto recortado",
+      "descricao": [
+        "Projetado maciço em madeira de garapeira com acabamento em Stein, total para intempérie."
+      ],
+      "destaques": [],
+      "medidas": [
+        {
+          "rotulo": "Largura",
+          "valor": "1,70 m"
+        },
+        {
+          "rotulo": "Profundidade",
+          "valor": "66 cm"
+        },
+        {
+          "rotulo": "Altura",
+          "valor": "95 cm"
+        }
+      ],
+      "hashtags": [],
+      "abaSugerida": "conjuntos-bancos-de-jardim",
+      "origemAba": "palavra",
+      "palavraChave": "banco",
+      "ignorarPorHashtag": false,
+      "legenda": "Banco Rei com encosto recortado.\n\nProjetado maciço em madeira de garapeira com acabamento em Stein, total para intempérie.\n\nMedidas: \nLarg: 1.70mts \nProf: 0.66cm \nAlt: 0.95cm",
+      "fotos": [
+        {
+          "arquivo": null,
+          "video": false,
+          "ordem": 1
+        }
+      ],
+      "aba": "conjuntos-bancos-de-jardim",
+      "nomeExibido": "Banco Rei com encosto recortado",
+      "vinculo": "conjuntos-bancos-de-jardim-06",
+      "status": "ok"
+    },
+    {
+      "codigo": "DQt6nvZEXCz",
+      "idApi": "exemplo-09",
+      "link": "https://www.instagram.com/p/DQt6nvZEXCz/",
+      "data": "2025-11-06T12:00:00+0000",
+      "tipo": "IMAGE",
+      "nome": "Poltrona",
+      "descricao": [
+        "Poltrona com madeira maciça de Angelim revestida com Palha de Palmeira Real trançada."
+      ],
+      "destaques": [],
+      "medidas": [
+        {
+          "rotulo": "Largura",
+          "valor": "67 cm"
+        },
+        {
+          "rotulo": "Profundidade",
+          "valor": "52 cm"
+        },
+        {
+          "rotulo": "Altura",
+          "valor": "79 cm"
+        }
+      ],
+      "hashtags": [],
+      "abaSugerida": "poltronas-e-cadeiras",
+      "origemAba": "palavra",
+      "palavraChave": "poltrona",
+      "ignorarPorHashtag": false,
+      "legenda": "Poltrona com madeira maciça de Angelim revestida com Palha de Palmeira Real trançada. \n\nLargura: 0.67cm\nProfundidade: 0.52cm\nAltura: 0.79cm",
+      "fotos": [
+        {
+          "arquivo": null,
+          "video": false,
+          "ordem": 1
+        }
+      ],
+      "aba": "poltronas-e-cadeiras",
+      "nomeExibido": "Poltrona",
+      "vinculo": null,
+      "status": "conferir"
+    },
+    {
+      "codigo": "DNY8egQxtSk",
+      "idApi": "exemplo-10",
+      "link": "https://www.instagram.com/reel/DNY8egQxtSk/",
+      "data": "2025-08-15T12:00:00+0000",
+      "tipo": "VIDEO",
+      "nome": "Mesa Cascata",
+      "descricao": [
+        "Mesa Cascata maciça em madeira de Pequiá, projeto exclusivo e único. Acabamento em poliuretano!"
+      ],
+      "destaques": [],
+      "medidas": [
+        {
+          "rotulo": "Comprimento total",
+          "valor": "3,50 m"
+        },
+        {
+          "rotulo": "Largura do tampo",
+          "valor": "1,20 m"
+        },
+        {
+          "rotulo": "Borda",
+          "valor": "11 cm"
+        }
+      ],
+      "hashtags": [],
+      "abaSugerida": "mesas-de-madeira-organica",
+      "origemAba": "palavra",
+      "palavraChave": "mesa cascata",
+      "ignorarPorHashtag": false,
+      "legenda": "Mesa Cascata maciça em madeira de Pequiá, projeto exclusivo e único. \nAcabamento em poliuretano! \n\nComprimento total: 3.50mts \nLargura do tampo: 1.20mts \nBorda: 0.11cm",
+      "fotos": [
+        {
+          "arquivo": null,
+          "video": true,
+          "ordem": 1
+        }
+      ],
+      "aba": "mesas-de-madeira-organica",
+      "nomeExibido": "Mesa Cascata",
+      "vinculo": null,
+      "status": "conferir"
+    },
+    {
+      "codigo": "DLYI433xhfd",
+      "idApi": "exemplo-11",
+      "link": "https://www.instagram.com/p/DLYI433xhfd/",
+      "data": "2025-06-26T12:00:00+0000",
+      "tipo": "CAROUSEL_ALBUM",
+      "nome": "Lareira ecológica",
+      "descricao": [
+        "Projeto maciço com madeira de Angico (demolição) com rodízios flutuantes.",
+        "Queimador duplo em aço inoxidável, revestido com lã de fibra de rocha, dando maior segurança e autonomia a queima."
+      ],
+      "destaques": [],
+      "medidas": [
+        {
+          "rotulo": "Comprimento",
+          "valor": "1,70 m"
+        },
+        {
+          "rotulo": "Largura",
+          "valor": "33 cm"
+        },
+        {
+          "rotulo": "Altura",
+          "valor": "22 cm"
+        }
+      ],
+      "hashtags": [],
+      "abaSugerida": "decoracao",
+      "origemAba": "palavra",
+      "palavraChave": "lareira",
+      "ignorarPorHashtag": false,
+      "legenda": "Lareira ecológica \n\nProjeto maciço com madeira de Angico (demolição) com rodízios flutuantes.\n\nQueimador duplo em aço inoxidável, revestido com lã de fibra de rocha, dando maior segurança e autonomia a queima.\n\nComprimento: 1.70mts\nLargura: 0.33cm \nAltura: 0.22cm",
+      "fotos": [
+        {
+          "arquivo": null,
+          "video": false,
+          "ordem": 1
+        },
+        {
+          "arquivo": null,
+          "video": false,
+          "ordem": 2
+        }
+      ],
+      "aba": "decoracao",
+      "nomeExibido": "Lareira ecológica",
+      "vinculo": null,
+      "status": "conferir"
+    },
+    {
+      "codigo": "DKUb9nMteUD",
+      "idApi": "exemplo-12",
+      "link": "https://www.instagram.com/p/DKUb9nMteUD/",
+      "data": "2025-05-31T12:00:00+0000",
+      "tipo": "IMAGE",
+      "nome": "Louceiro Rústico",
+      "descricao": [
+        "Louceiro Rústico projetado maciço com madeira reciclada/demolição. Acabamento em poliuretano.",
+        "Base com apoio de 2 gavetas, 2 portas com prateleira no centro. Parte superior com apoio central, 2 portas de vidro e prateleira interna.",
+        "Também atendemos sob encomenda"
+      ],
+      "destaques": [],
+      "medidas": [
+        {
+          "rotulo": "Largura do móvel",
+          "valor": "1,05 m"
+        },
+        {
+          "rotulo": "Largura do chapéu",
+          "valor": "1,12 m"
+        },
+        {
+          "rotulo": "Profundidade",
+          "valor": "51 cm"
+        },
+        {
+          "rotulo": "Altura",
+          "valor": "1,87 m"
+        }
+      ],
+      "hashtags": [],
+      "abaSugerida": "aparadores-e-louceiros",
+      "origemAba": "palavra",
+      "palavraChave": "louceiro",
+      "ignorarPorHashtag": false,
+      "legenda": "Louceiro Rústico projetado maciço com madeira reciclada/demolição. Acabamento em poliuretano. \n\nBase com apoio de 2 gavetas, 2 portas com prateleira no centro. \nParte superior com apoio central, 2 portas de vidro e prateleira interna. \n\nMedidas\n\nLargura do móvel: 1.05mts \nLargura do chapéu: 1.12mts \nProfundidade: 0.51cm \nAltura: 1.87mts \n\nTambém atendemos sob encomenda 📐",
+      "fotos": [
+        {
+          "arquivo": null,
+          "video": false,
+          "ordem": 1
+        }
+      ],
+      "aba": "aparadores-e-louceiros",
+      "nomeExibido": "Louceiro Rústico",
+      "vinculo": null,
+      "status": "conferir"
+    }
+  ]
+}

@@ -1,9 +1,15 @@
 {
-  "name": "roloff-redesign",
-  "version": "0.1.0",
+  "name": "roloff-site",
+  "version": "0.2.0",
   "private": true,
-  "description": "Propostas de redesign do site Roloff Móveis (Gramado/RS) — base de teste",
+  "description": "Site Roloff Móveis (Gramado/RS) — versão de teste",
   "scripts": {
-    "start": "node servidor.js"
+    "start": "node servidor.js",
+    "test": "node --test ferramentas/instagram-legenda.test.mjs",
+    "instagram": "node ferramentas/sync-instagram.mjs",
+    "instagram:exemplo": "node ferramentas/sync-instagram.mjs --arquivo instagram/exemplo-api.json"
+  },
+  "optionalDependencies": {
+    "sharp": "^0.34.0"
   }
 }

@@ -52,20 +52,36 @@ Um tipo de peça novo vira uma aba nova sozinho: basta acrescentar a hashtag no 
 - **A ficha da peça ganha descrição, medidas e o link "Ver no Instagram".**
 - **Carrossel vira galeria:** um post com várias fotos vira uma peça com várias fotos na ficha ampliada.
 - **Reels:** entra a capa do vídeo, e a ficha ganha o botão "Ver vídeo" (link para o reel). A capa costuma ter qualidade menor; para peças importantes, vale pedir uma foto ao cliente.
-- **As fotos das pastas (`Roloff_Imagens`) continuam valendo.** O site junta as duas fontes. Para um post que mostra uma peça que já está no site, basta anotar no `instagram/vinculos.json` ("este post = Balanços modelo 03"). Assim a peça ganha nome e medidas sem aparecer duas vezes.
+- **As fotos das pastas (`Roloff_Imagens`) continuam valendo.** O site junta as duas fontes. Para um post que mostra uma peça que já está no site, basta anotar em `instagram/ajustes.json` → `"vincular"` ("este post = Balanços modelo 03"). Assim a peça ganha nome e medidas sem aparecer duas vezes.
   - Já identificados: o post do Balanço em V (jun/26) parece ser **Balanços · Modelo 03**, e o do Banco Rei (fev/26) parece ser **Conjuntos bancos de jardim · Modelo 06**.
 
 ## Arquivos novos no repositório
 
 ```
-.github/workflows/instagram.yml   agendamento diário + execução manual + renovação do token
-ferramentas/sync-instagram.mjs    busca posts, baixa e trata imagens, lê legendas, gera dados
-instagram/categorias.json         hashtag/palavra-chave → aba
-instagram/posts.json              posts já importados (aba, nome, medidas, fotos, link)
-instagram/vinculos.json           post ↔ peça que já existe no site
-instagram/ignorar.json            posts que não são produto
-img/instagram/                    fotos tratadas (+ thumb/)
+.github/workflows/instagram.yml        agendamento diário + execução manual + renovação do token   (Fase 3)
+ferramentas/sync-instagram.mjs         busca posts, baixa e trata imagens, gera dados e relatório  ✅ Fase 1
+ferramentas/instagram-legenda.mjs      lê nome, medidas e destaques da legenda; escolhe a aba       ✅ Fase 1
+ferramentas/instagram-legenda.test.mjs testes com as legendas reais (npm test)                      ✅ Fase 1
+instagram/categorias.json              abas: hashtags e palavras-chave                              ✅ Fase 1
+instagram/ajustes.json                 decisões manuais: ignorar, vincular, forçar aba, trocar nome ✅ Fase 1
+instagram/exemplo-api.json             amostra com os 12 posts públicos (formato da API)            ✅ Fase 1
+instagram/posts.json                   posts importados (gerado)
+instagram/relatorio.md                 resumo da execução, vira o texto do Pull Request (gerado)
+instagram.js                           dados para o site (gerado; o site passa a usar na Fase 2)
+img/instagram/                         fotos (+ thumb/)
 ```
+
+### Fase 1 — como rodar
+
+```powershell
+npm test                     # testes do leitor de legendas
+npm run instagram:exemplo    # sincroniza a amostra local (sem API, sem fotos)
+$env:IG_TOKEN = "..."; npm run instagram    # API real, depois da Fase 0
+```
+
+Para redimensionar as fotos, instale o pacote opcional `sharp` (`npm install`). Sem ele, as fotos são salvas no tamanho em que o Instagram entrega (até ~1440 px). Rodar de novo é seguro: posts já importados não são relidos (use `--reprocessar` para reler), mas as decisões do `ajustes.json` são reaplicadas e as fotos que faltam são baixadas de novo.
+
+**Resultado com a amostra:** dos 12 posts, 9 receberam aba por palavra-chave (a conferir), 2 foram vinculados a peças que já estão no site (Balanço em V → `balancos-03`, Banco Rei → `conjuntos-bancos-de-jardim-06`) e 1 ficou sem aba (Berço Rústico). As medidas foram padronizadas: "0.77cm", no costume da Roloff, vira "77 cm", e "1.18mts" vira "1,18 m".
 
 ## O que o cliente precisa fazer (uma vez, ~20 min)
 
@@ -85,7 +101,7 @@ img/instagram/                    fotos tratadas (+ thumb/)
 | Fase | Entrega | Esforço |
 |---|---|---|
 | **0. Prova** | App criado, token gerado, uma consulta real à API mostrando posts, legendas e links das imagens | 1–2 h + o cliente aceitar o convite |
-| **1. Sincronização** | Script que gera `posts.json` e as fotos, rodando manualmente; categorias por hashtag e palavra-chave | 4–6 h |
+| **1. Sincronização** ✅ | Script que gera `posts.json` e as fotos, rodando manualmente; categorias por hashtag e palavra-chave | feito em 07/12/2026 |
 | **2. Site** | Abas juntando as pastas e o Instagram; ficha com descrição, medidas, galeria e link | 3–4 h |
 | **3. Automação** | Action diária abrindo Pull Request; renovação automática do token; aviso por e-mail se falhar | 2–3 h |
 | **4. Histórico** | Importar os 337 posts antigos num Pull Request grande, categorizar e marcar o que ignorar | 2–4 h (a maior parte é revisão) |
