@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-07T11:25:43.213Z",
+  "atualizado": "2026-12-07T13:12:39.867Z",
   "itens": [
     {
       "codigo": "DfR-gSVqden",
@@ -27,7 +27,7 @@
       "aba": "decoracao",
       "nomeExibido": "Tratador de pássaros",
       "vinculo": null,
-      "status": "conferir"
+      "status": "pendente"
     },
     {
       "codigo": "DbqUlfHli4o",
@@ -80,7 +80,7 @@
       "aba": "mesas-de-madeira-organica",
       "nomeExibido": "Mesa de Centro",
       "vinculo": null,
-      "status": "conferir"
+      "status": "pendente"
     },
     {
       "codigo": "DayYprxq6nX",
@@ -127,7 +127,7 @@
       "aba": "mesas-de-madeira-organica",
       "nomeExibido": "Mesa Cascata",
       "vinculo": null,
-      "status": "conferir"
+      "status": "pendente"
     },
     {
       "codigo": "DZcpN0bxWss",
@@ -171,7 +171,7 @@
       "aba": "balancos",
       "nomeExibido": "Balanço Rústico com suporte em V e assento concha",
       "vinculo": "balancos-03",
-      "status": "ok"
+      "status": "aprovado"
     },
     {
       "codigo": "DYpmvrpRmp2",
@@ -203,7 +203,7 @@
       "aba": "decoracao",
       "nomeExibido": "Carroça Pomerana",
       "vinculo": null,
-      "status": "conferir"
+      "status": "pendente"
     },
     {
       "codigo": "DYUgD1sKpaO",
@@ -247,7 +247,7 @@
       "aba": "aparadores-e-louceiros",
       "nomeExibido": "Aparador",
       "vinculo": null,
-      "status": "conferir"
+      "status": "pendente"
     },
     {
       "codigo": "DV3hfYFETtI",
@@ -336,7 +336,7 @@
       "aba": "conjuntos-bancos-de-jardim",
       "nomeExibido": "Banco Rei com encosto recortado",
       "vinculo": "conjuntos-bancos-de-jardim-06",
-      "status": "ok"
+      "status": "aprovado"
     },
     {
       "codigo": "DQt6nvZEXCz",
@@ -379,7 +379,7 @@
       "aba": "poltronas-e-cadeiras",
       "nomeExibido": "Poltrona",
       "vinculo": null,
-      "status": "conferir"
+      "status": "pendente"
     },
     {
       "codigo": "DNY8egQxtSk",
@@ -422,7 +422,7 @@
       "aba": "mesas-de-madeira-organica",
       "nomeExibido": "Mesa Cascata",
       "vinculo": null,
-      "status": "conferir"
+      "status": "pendente"
     },
     {
       "codigo": "DLYI433xhfd",
@@ -471,7 +471,7 @@
       "aba": "decoracao",
       "nomeExibido": "Lareira ecológica",
       "vinculo": null,
-      "status": "conferir"
+      "status": "pendente"
     },
     {
       "codigo": "DKUb9nMteUD",
@@ -520,7 +520,7 @@
       "aba": "aparadores-e-louceiros",
       "nomeExibido": "Louceiro Rústico",
       "vinculo": null,
-      "status": "conferir"
+      "status": "pendente"
     }
   ]
 }

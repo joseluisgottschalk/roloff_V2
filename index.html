@@ -150,11 +150,15 @@ footer img{height:44px;width:auto}
 .box__card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,360px);width:min(1100px,100%);height:min(88vh,900px);background:var(--bg2);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .box__fig{margin:0;position:relative;background:#0e0a07;height:100%;min-width:0;min-height:0;overflow:hidden}
 .box__fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.box__info{padding:36px 30px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.box__info{padding:36px 30px;display:flex;flex-direction:column;justify-content:safe center;gap:14px;overflow-y:auto}
 .box__info small{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);font-weight:700}
 .box__info h3{font-size:clamp(26px,2.6vw,34px)}
 .box__info p{margin:0;color:var(--muted);line-height:1.6}
 .box__count{font-size:13px;color:var(--muted)}
+.box__med{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:14px}
+.box__med li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:4px 0}
+.box__med span{color:var(--muted)}
+.box__med[hidden]{display:none}
 .box__acts{display:grid;gap:10px;margin-top:8px}
 .box__x,.box__nav{position:absolute;z-index:3;border:0;border-radius:50%;cursor:pointer;display:grid;place-items:center}
 .box__x{top:12px;right:12px;width:42px;height:42px;background:rgba(0,0,0,.55);color:#fff;font-size:26px;line-height:1}
@@ -236,7 +240,7 @@ footer img{height:44px;width:auto}
     <div class="grid" id="grid" role="tabpanel" aria-labelledby="cat-title"></div>
     <div class="cta" data-reveal>
       <div><b>Gostou de alguma peça?</b><p>Fale com a gente para medidas, acabamentos, prazos e valores.</p></div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn--wa" data-wa="Olá! Vi o site da Roloff Móveis e gostaria de um orçamento." href="https://wa.me/555491767566" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Pedir orçamento no WhatsApp</a><a class="btn btn--ghost" href="tel:+555432983232">Ligar (54) 3298-3232</a></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn--wa" data-wa="Olá! Vi o site da Roloff Móveis e gostaria de um orçamento." href="https://wa.me/555491767566" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Pedir orçamento no WhatsApp</a><a class="btn btn--ghost" data-tel="Ligar {tel}" href="tel:+555432983232">Ligar (54) 3298-3232</a></div>
     </div>
   </div>
 </section>
@@ -246,11 +250,13 @@ footer img{height:44px;width:auto}
     <div class="stack" data-reveal id="stack"></div>
     <div data-reveal>
       <span class="kicker">Quem somos</span>
-      <h2>De uma modesta loja a referência na Serra</h2>
+      <h2 id="q-titulo">De uma modesta loja a referência na Serra</h2>
+      <div id="q-texto">
       <p>A Roloff Móveis é uma empresa familiar que atua em Gramado, na Serra Gaúcha, e se transformou de uma modesta loja de móveis em uma referência de alta qualidade nos produtos oferecidos aos seus clientes.</p>
       <p>Nosso showroom foi pensado para você ver cada peça no lugar para o qual ela foi feita: ao ar livre, totalmente ligado à natureza. São 1.000 m² de área útil, com atendimento ágil, flexível e personalizado.</p>
-      <p class="quote">“Este espaço foi feito para você. Entre e fique à vontade!”</p>
-      <div class="nums"><div><b>1.000 m²</b><span>de showroom</span></div><div><b id="n-pecas">—</b><span>peças no catálogo</span></div><div><b>9h–18h</b><span>todos os dias</span></div></div>
+      </div>
+      <p class="quote" id="q-citacao">“Este espaço foi feito para você. Entre e fique à vontade!”</p>
+      <div class="nums"><div><b id="q-area">1.000 m²</b><span>de showroom</span></div><div><b id="n-pecas">—</b><span>peças no catálogo</span></div><div><b id="q-horario">9h–18h</b><span>todos os dias</span></div></div>
     </div>
   </div>
 </section>
@@ -260,31 +266,31 @@ footer img{height:44px;width:auto}
     <div class="panel" id="localizacao" data-reveal>
       <span class="kicker">Localização</span>
       <h2>Onde estamos</h2>
-      <iframe src="https://maps.google.com/maps?q=Roloff+M%C3%B3veis+RS-235+Linha+Araripe+Gramado+RS&z=13&output=embed" title="Mapa Roloff Móveis" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <iframe id="c-mapa" src="https://maps.google.com/maps?q=Roloff+M%C3%B3veis+RS-235+Linha+Araripe+Gramado+RS&z=13&output=embed" title="Mapa Roloff Móveis" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       <ul>
-        <li><span>Endereço</span><div>Rodovia RS-235, km 25 — Linha Araripe<br>Gramado (RS) · CEP 95670-000 · Caixa Postal 407</div></li>
-        <li><span>Referência</span><div>A 2 km do pedágio da EGR, entre Gramado e Nova Petrópolis</div></li>
-        <li><span>Horário</span><div>Todos os dias, das 9h às 18h</div></li>
+        <li><span>Endereço</span><div><span id="c-endereco" style="all:unset">Rodovia RS-235, km 25 — Linha Araripe</span><br><span id="c-cidade" style="all:unset">Gramado (RS) · CEP 95670-000 · Caixa Postal 407</span></div></li>
+        <li id="c-ref-li"><span>Referência</span><div id="c-ref">A 2 km do pedágio da EGR, entre Gramado e Nova Petrópolis</div></li>
+        <li><span>Horário</span><div id="c-horario">Todos os dias, das 9h às 18h</div></li>
       </ul>
-      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Roloff+M%C3%B3veis+Gramado+RS" target="_blank" rel="noopener">Abrir rota no Maps</a>
+      <a class="btn" id="c-rota" href="https://www.google.com/maps/search/?api=1&query=Roloff+M%C3%B3veis+Gramado+RS" target="_blank" rel="noopener">Abrir rota no Maps</a>
     </div>
     <div class="panel" id="contato" data-reveal>
       <span class="kicker">Contato</span>
       <h2>Fale com a gente</h2>
-      <a class="btn btn--wa wa-big" data-wa="Olá! Vi o site da Roloff Móveis e gostaria de mais informações." href="https://wa.me/555491767566" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Conversar no WhatsApp · (54) 9176-7566</a>
+      <a class="btn btn--wa wa-big" data-wa="Olá! Vi o site da Roloff Móveis e gostaria de mais informações." href="https://wa.me/555491767566" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Conversar no WhatsApp · <span id="c-wa">(54) 9176-7566</span></a>
       <p style="color:var(--muted)">Ou mande sua mensagem por aqui — ela abre direto no WhatsApp:</p>
       <form id="form">
         <div class="two"><input name="nome" placeholder="Seu nome" required aria-label="Seu nome" autocomplete="name"><input name="cidade" placeholder="Sua cidade" aria-label="Sua cidade" autocomplete="address-level2"></div>
         <textarea name="msg" id="msg" placeholder="Conte o que você procura" required aria-label="Mensagem"></textarea>
         <div><button class="btn btn--wa"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Enviar pelo WhatsApp</button></div>
       </form>
-      <p style="color:var(--muted);font-size:14px;margin:18px 0 0">Telefone fixo <a href="tel:+555432983232" style="color:var(--ink);font-weight:700">(54) 3298-3232</a> · <a href="mailto:moveis@roloff.com.br" style="color:var(--ink);font-weight:700">moveis@roloff.com.br</a></p>
-      <div class="soc"><a href="https://www.instagram.com/roloffmoveis" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/moveisroloff/" target="_blank" rel="noopener">Facebook</a></div>
+      <p style="color:var(--muted);font-size:14px;margin:18px 0 0"><span id="c-tel-li">Telefone fixo <a data-tel="{tel}" href="tel:+555432983232" style="color:var(--ink);font-weight:700">(54) 3298-3232</a></span><span id="c-sep"> · </span><a id="c-email" href="mailto:moveis@roloff.com.br" style="color:var(--ink);font-weight:700">moveis@roloff.com.br</a></p>
+      <div class="soc"><a id="c-insta" href="https://www.instagram.com/roloffmoveis" target="_blank" rel="noopener">Instagram</a><a id="c-face" href="https://www.facebook.com/moveisroloff/" target="_blank" rel="noopener">Facebook</a></div>
     </div>
   </div>
 </section>
 
-<footer><div class="wrap"><img src="img/logo.png" alt="Roloff Móveis" width="346" height="84"><span>Rodovia RS-235, km 25 · Gramado (RS)</span><span>Todos os direitos reservados © Roloff Móveis</span></div></footer>
+<footer><div class="wrap"><img src="img/logo.png" alt="Roloff Móveis" width="346" height="84"><span id="f-end">Rodovia RS-235, km 25 · Gramado (RS)</span><span>Todos os direitos reservados © Roloff Móveis</span></div></footer>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></symbol></svg>
 
@@ -303,41 +309,90 @@ footer img{height:44px;width:auto}
       <small id="box-cat"></small>
       <h3 id="box-title"></h3>
       <span class="box__count" id="box-count"></span>
-      <p>Peça disponível no nosso showroom em Gramado. Consulte medidas, acabamentos e prazos.</p>
+      <p id="box-desc">Peça disponível no nosso showroom em Gramado. Consulte medidas, acabamentos e prazos.</p>
+      <ul class="box__med" id="box-med" hidden></ul>
       <div class="box__acts">
         <a class="btn btn--wa" id="box-orc" href="https://wa.me/555491767566" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Orçamento no WhatsApp</a>
-        <a class="btn btn--ghost" href="tel:+555432983232">Ligar</a>
+        <a class="btn btn--ghost" data-tel="Ligar" href="tel:+555432983232">Ligar</a>
+        <a class="btn btn--ghost" id="box-ig" href="#" target="_blank" rel="noopener" hidden>Ver no Instagram</a>
       </div>
     </div>
   </div>
 </div>
 
 <script src="catalogo.js"></script>
+<script src="conteudo.js"></script>
+<script src="instagram.js"></script>
 <script>
-/* ===== Configuração editável =====
-   As abas vêm das pastas de fotos (catalogo.js, gerado por ferramentas/gerar-catalogo.ps1).
-   Aqui só se escolhem textos e fotos de destaque; chaves = id da aba, número = posição da foto (1 = primeira). */
-const TEXTOS = {
+/* ===== Configuração =====
+   As abas vêm das pastas de fotos (catalogo.js, gerado por ferramentas/gerar-catalogo.ps1) e dos produtos do
+   Instagram aprovados no painel (instagram.js). Contato, quem somos e linhas vêm do painel (conteudo.js).
+   Os valores abaixo são só o padrão, usado se conteudo.js não existir. */
+const TEXTOS_PADRAO = {
   'balancos': 'Balanços de madeira maciça, com ou sem pergolado, para jardins e varandas.',
   'conjuntos-bancos-de-jardim': 'Bancos, poltronas e mesas de centro para montar o seu espaço ao ar livre.',
   'conjuntos-mesa-com-bancos': 'Mesas com bancos para refeições ao ar livre, do rústico ao clássico.',
   'espreguicadeira': 'Espreguiçadeiras para relaxar à beira da piscina ou no deck.'
 };
-const CAPAS = { 'balancos': 4, 'conjuntos-bancos-de-jardim': 16, 'conjuntos-mesa-com-bancos': 2, 'espreguicadeira': 1 };
+const CAPAS_PADRAO = { 'balancos': 4, 'conjuntos-bancos-de-jardim': 16, 'conjuntos-mesa-com-bancos': 2, 'espreguicadeira': 1 };
 const HERO = [['balancos', 4], ['conjuntos-bancos-de-jardim', 16], ['conjuntos-mesa-com-bancos', 3]];
 const SOBRE = [['conjuntos-bancos-de-jardim', 11], ['balancos', 1]];
 
-const WHATSAPP = '555491767566';   // +55 54 9176-7566 (só números, com 55 e DDD)
+const SITE = window.SITE || {}, CT = SITE.contato || {}, QS = SITE.quemSomos, LIN = SITE.linhas || [];
+const IG = window.INSTAGRAM || { abas: [], itens: [] };
+const WHATSAPP = CT.whatsapp || '555491767566';   // só números, com 55 e DDD
 
 /* ===== Código ===== */
 const $ = s => document.querySelector(s);
-const wa = msg => `https://wa.me/${WHATSAPP}` + (msg ? `?text=${encodeURIComponent(msg)}` : '');
-document.querySelectorAll('[data-wa]').forEach(a => { a.href = wa(a.dataset.wa); });
-const CATS = window.CATALOGO || [];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const src = (cat, it, grande) => `img/catalogo/${cat}/${grande ? '' : 'thumb/'}${it.id}.jpg`;
-const foto = (catId, n) => { const c = CATS.find(x => x.id === catId); if (!c || !c.itens.length) return null; const it = c.itens[Math.min(n, c.itens.length) - 1] || c.itens[0]; return { c, it }; };
-const curto = (c, it) => { const p = c.nome + ' · '; const t = it.t.startsWith(p) ? it.t.slice(p.length) : it.t; return t.charAt(0).toUpperCase() + t.slice(1); };
+const wa = msg => `https://wa.me/${WHATSAPP}` + (msg ? `?text=${encodeURIComponent(msg)}` : '');
+const foneBR = n => { const d = String(n).replace(/^55/, ''), r = d.slice(2); return `(${d.slice(0, 2)}) ${r.length === 9 ? r.slice(0, 5) + '-' + r.slice(5) : r.slice(0, 4) + '-' + r.slice(4)}`; };
+const txt = (sel, v) => { const el = $(sel); if (el && v != null) el.textContent = v; };
+
+// contato
+document.querySelectorAll('[data-wa]').forEach(a => { a.href = wa(a.dataset.wa); });
+if (SITE.contato) {
+  txt('#c-wa', foneBR(WHATSAPP));
+  const tel = (CT.telefone || '').replace(/\D/g, '');
+  document.querySelectorAll('[data-tel]').forEach(a => { if (!tel) return a.remove(); a.href = `tel:+${tel.startsWith('55') ? tel : '55' + tel}`; if (a.dataset.tel.includes('{tel}')) a.textContent = a.dataset.tel.replace('{tel}', CT.telefone); });
+  if (!tel) { $('#c-tel-li')?.remove(); $('#c-sep').remove(); }
+  if (CT.email) { $('#c-email').href = 'mailto:' + CT.email; txt('#c-email', CT.email); } else { $('#c-email').remove(); $('#c-sep')?.remove(); }
+  txt('#c-endereco', CT.endereco); txt('#c-cidade', CT.cidade); txt('#c-horario', CT.horario); txt('#q-horario', CT.horarioCurto);
+  if (CT.referencia) txt('#c-ref', CT.referencia); else $('#c-ref-li').remove();
+  txt('#f-end', CT.endereco);
+  const q = encodeURIComponent(CT.mapa);
+  $('#c-mapa').src = `https://maps.google.com/maps?q=${q}&z=13&output=embed`;
+  $('#c-rota').href = `https://www.google.com/maps/search/?api=1&query=${q}`;
+  [['#c-insta', CT.instagram], ['#c-face', CT.facebook]].forEach(([s, u]) => { if (u) $(s).href = u; else $(s).remove(); });
+}
+// quem somos
+if (QS) {
+  txt('#q-titulo', QS.titulo);
+  $('#q-texto').innerHTML = QS.texto.split(/\n\s*\n/).map(p => `<p>${esc(p.trim()).replace(/\n/g, '<br>')}</p>`).join('');
+  if (QS.citacao) txt('#q-citacao', `“${QS.citacao.replace(/^["“]|["”]$/g, '')}”`); else $('#q-citacao').remove();
+  txt('#q-area', QS.area);
+}
+
+// catálogo: pastas de fotos + produtos do Instagram aprovados no painel
+const TODAS = (window.CATALOGO || []).map(c => ({ id: c.id, nome: c.nome, itens: c.itens.map(it => ({ ...it })) }));
+for (const p of IG.itens) {
+  if (p.vinculo) { for (const c of TODAS) { const it = c.itens.find(x => x.id === p.vinculo); if (it) it.info = p; } continue; }
+  const fotoP = p.fotos.find(f => f.arquivo); if (!p.aba || !fotoP) continue;
+  let c = TODAS.find(x => x.id === p.aba);
+  if (!c) { c = { id: p.aba, nome: (IG.abas.find(a => a.id === p.aba) || {}).nome || p.aba, itens: [] }; TODAS.push(c); }
+  c.itens.push({ id: p.codigo, t: p.nome, ig: fotoP.arquivo, info: p });
+}
+const linha = id => LIN.find(l => l.id === id);
+const ordem = id => { const i = LIN.findIndex(l => l.id === id); return i < 0 ? 999 : i; };
+const CATS = TODAS.filter(c => c.itens.length && (linha(c.id) || {}).visivel !== false)
+  .map(c => ({ ...c, nome: (linha(c.id) || {}).nome || c.nome }))
+  .sort((a, b) => ordem(a.id) - ordem(b.id));
+const TEXTOS = id => linha(id) ? linha(id).descricao : (TEXTOS_PADRAO[id] || '');
+const CAPA = id => linha(id) ? linha(id).capa : (CAPAS_PADRAO[id] || 1);
+
+const src = (cat, it, grande) => it.ig ? `img/instagram/${grande ? '' : 'thumb/'}${it.ig}` : `img/catalogo/${cat}/${grande ? '' : 'thumb/'}${it.id}.jpg`;
+const foto = (catId, n) => { const c = TODAS.find(x => x.id === catId); if (!c || !c.itens.length) return null; const it = c.itens[Math.min(n, c.itens.length) - 1] || c.itens[0]; return { c, it }; };
+const curto = (c, it) => { if (it.info) return it.info.nome; const orig = TODAS.find(x => x.id === c.id), p = (orig ? orig.nome : c.nome) + ' · '; const t = it.t.startsWith(p) ? it.t.slice(p.length) : it.t; return t.charAt(0).toUpperCase() + t.slice(1); };
 const total = CATS.reduce((n, c) => n + c.itens.length, 0);
 
 // topo
@@ -356,9 +411,9 @@ $('#tabs').innerHTML = [`<button class="tab" role="tab" data-aba="todos">Todos <
   .concat(CATS.map(c => `<button class="tab" role="tab" data-aba="${c.id}">${esc(c.nome)} <small>${c.itens.length}</small></button>`)).join('');
 
 // capas das linhas
-$('#lines').innerHTML = CATS.map(c => { const f = foto(c.id, CAPAS[c.id] || 1); return `<button class="line" data-aba="${c.id}" data-reveal>
+$('#lines').innerHTML = CATS.map(c => { const f = foto(c.id, CAPA(c.id)); return `<button class="line" data-aba="${c.id}" data-reveal>
   <div class="ph"><img src="${src(c.id, f.it)}" alt="" loading="lazy"></div>
-  <div><small>${c.itens.length} ${c.itens.length === 1 ? 'peça' : 'peças'}</small><h3>${esc(c.nome)}</h3><p>${esc(TEXTOS[c.id] || '')}</p><span class="go">Ver todas →</span></div></button>`; }).join('');
+  <div><small>${c.itens.length} ${c.itens.length === 1 ? 'peça' : 'peças'}</small><h3>${esc(c.nome)}</h3><p>${esc(TEXTOS(c.id))}</p><span class="go">Ver todas →</span></div></button>`; }).join('');
 
 // catálogo
 let aba = 'todos', lista = [];
@@ -367,7 +422,7 @@ function render() {
   lista = c ? c.itens.map(it => ({ c, it })) : CATS.flatMap(c => c.itens.map(it => ({ c, it })));
   $('#cat-kicker').textContent = `${lista.length} ${lista.length === 1 ? 'peça' : 'peças'}`;
   $('#cat-title').textContent = c ? c.nome : 'Todos os produtos';
-  $('#cat-desc').textContent = c ? (TEXTOS[c.id] || '') : 'Navegue pelas abas para ver cada linha.';
+  $('#cat-desc').textContent = c ? TEXTOS(c.id) :'Navegue pelas abas para ver cada linha.';
   $('#grid').innerHTML = lista.map(({ c: k, it }, i) => `<button class="item" data-i="${i}">
     <div class="ph"><img src="${src(k.id, it)}" alt="${esc(it.t)}" loading="lazy">${c ? '' : `<em>${esc(k.nome)}</em>`}</div>
     <h3>${esc(curto(k, it))}</h3><span>${esc(k.nome)}</span></button>`).join('');
@@ -391,6 +446,11 @@ function mostra(i) {
   $('#box-img').src = src(c.id, it, true); $('#box-img').alt = it.t;
   $('#box-cat').textContent = c.nome; $('#box-title').textContent = curto(c, it);
   $('#box-count').textContent = `${idx + 1} de ${lista.length}`;
+  const inf = it.info;
+  $('#box-desc').textContent = inf && inf.descricao.length ? inf.descricao.join(' ') : 'Peça disponível no nosso showroom em Gramado. Consulte medidas, acabamentos e prazos.';
+  $('#box-med').innerHTML = inf ? inf.medidas.map(m => `<li><span>${esc(m.rotulo)}</span>${esc(m.valor)}</li>`).join('') : '';
+  $('#box-med').hidden = !(inf && inf.medidas.length);
+  $('#box-ig').hidden = !inf; if (inf) $('#box-ig').href = inf.link;
   $('#box-orc').href = wa(`Olá! Vi no site da Roloff e gostaria de um orçamento para: ${c.nome} — ${curto(c, it)}.\nFoto: ${new URL(src(c.id, it, true), location.href).href}`);
   const multi = lista.length > 1; $('#box-prev').hidden = $('#box-next').hidden = !multi;
 }

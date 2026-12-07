@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel · Roloff Móveis</title>
+<style>
+:root{--bg:#17110d;--bg2:#211913;--card:#2a2019;--ink:#f3e9dc;--muted:#b7a594;--line:#3a2d23;--amber:#e0a458;--ok:#5cc98a;--warn:#e9c25b;--bad:#e3765f;
+  --body:'Segoe UI',system-ui,-apple-system,sans-serif;--head:Georgia,'Times New Roman',serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body)}
+a{color:var(--amber)}
+h1,h2,h3{font-family:var(--head);font-weight:600;margin:0;line-height:1.15}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:8px;padding:10px 16px;background:var(--amber);color:#1b130d;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.btn--sec{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn--ok{background:var(--ok);color:#0d2416}
+.btn--bad{background:transparent;color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
+.btn--sm{padding:6px 11px;font-size:13px}
+label{display:grid;gap:6px;font-size:13px;color:var(--muted)}
+input,select,textarea{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--amber)}
+input:disabled,select:disabled,textarea:disabled{opacity:.6}
+textarea{min-height:110px;resize:vertical}
+input[type=checkbox]{width:auto}
+.msg{padding:10px 14px;border-radius:8px;font-size:14px;margin:0}
+.msg.erro{background:rgba(227,118,95,.14);color:#f3b2a3;border:1px solid rgba(227,118,95,.4)}
+.msg.ok{background:rgba(92,201,138,.12);color:#a7e5c1;border:1px solid rgba(92,201,138,.35)}
+.msg.info{background:var(--bg2);color:var(--muted);border:1px solid var(--line)}
+
+/* login */
+.auth{min-height:100vh;display:grid;place-items:center;padding:20px}
+.auth form{width:min(380px,100%);background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:30px;display:grid;gap:14px}
+.auth img{height:54px;width:auto;margin:0 auto 4px}
+.auth h1{font-size:24px;text-align:center}
+.auth p{margin:0;text-align:center;color:var(--muted);font-size:14px}
+.auth .link{background:none;border:0;color:var(--amber);cursor:pointer;text-decoration:underline;padding:0}
+
+/* estrutura */
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.side{background:var(--bg2);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.side img{height:42px;width:auto;margin:0 6px 18px}
+.side button{display:flex;justify-content:space-between;align-items:center;text-align:left;border:0;background:none;padding:10px 12px;border-radius:8px;cursor:pointer;color:var(--muted);font-weight:500}
+.side button:hover{background:var(--card);color:var(--ink)}
+.side button[aria-current=true]{background:var(--amber);color:#1b130d;font-weight:700}
+.side small{font-size:12px;background:var(--card);color:var(--ink);border-radius:999px;padding:0 8px}
+.side button[aria-current=true] small{background:rgba(0,0,0,.15);color:#1b130d}
+.side .sep{height:1px;background:var(--line);margin:10px 4px}
+.side .eu{margin-top:auto;font-size:13px;color:var(--muted);padding:10px 12px;border-top:1px solid var(--line)}
+.side .eu b{color:var(--ink);display:block}
+.side .eu div{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+main{padding:26px clamp(16px,3vw,40px) 60px;min-width:0}
+.topo{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.topo h1{font-size:30px}
+.topo p{margin:4px 0 0;color:var(--muted)}
+.pend{display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 8px 8px 14px;font-size:14px}
+.pend b{color:var(--warn)}
+.caixa{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:16px;max-width:900px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.acoes{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.so-leitura{margin-bottom:16px}
+.dica{font-size:12px;color:var(--muted)}
+
+/* produtos */
+.filtros{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.filtros button{border:1px solid var(--line);background:var(--bg2);color:var(--muted);border-radius:999px;padding:6px 14px;cursor:pointer}
+.filtros button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.prod{background:var(--bg2);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.prod .foto{aspect-ratio:4/3;background:var(--card);position:relative;display:grid;place-items:center;color:var(--muted);font-size:13px;text-align:center;padding:10px}
+.prod .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.prod .st{position:absolute;left:10px;top:10px;z-index:2;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:rgba(23,17,13,.85)}
+.st.aprovado{color:var(--ok)}.st.pendente{color:var(--warn)}.st.a-categorizar{color:var(--amber)}.st.ignorado{color:var(--bad)}
+.prod .corpo{padding:14px;display:grid;gap:10px;flex:1}
+.prod .meta{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.prod details{font-size:13px;color:var(--muted)}
+.prod details p{white-space:pre-wrap;margin:6px 0 0;max-height:180px;overflow:auto}
+.prod ul{margin:0;padding-left:18px;font-size:13px;color:var(--muted)}
+.prod .acoes{margin-top:auto}
+.vazio{color:var(--muted);padding:30px;text-align:center;border:1px dashed var(--line);border-radius:12px}
+
+/* linhas */
+.linha{display:grid;grid-template-columns:110px 1fr auto;gap:16px;align-items:start;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.linha .capa{width:110px;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:var(--card);border:0;padding:0;cursor:pointer;position:relative}
+.linha .capa img{width:100%;height:100%;object-fit:cover}
+.linha .capa span{position:absolute;inset:auto 0 0;background:rgba(0,0,0,.65);font-size:11px;padding:3px;color:#fff}
+.linha .campos{display:grid;gap:10px}
+.linha .ord{display:grid;gap:6px}
+.fotos-escolha{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.fotos-escolha button{flex:none;width:72px;aspect-ratio:3/4;padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;cursor:pointer;background:var(--card)}
+.fotos-escolha button[aria-pressed=true]{border-color:var(--amber)}
+.fotos-escolha img{width:100%;height:100%;object-fit:cover}
+.lista{display:grid;gap:12px;max-width:900px}
+
+/* tabelas */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--muted);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.tabela{overflow-x:auto;background:var(--bg2);border:1px solid var(--line);border-radius:12px}
+.tag{display:inline-block;font-size:12px;border-radius:999px;padding:1px 9px;background:var(--card)}
+.tag.on{color:var(--ok)}.tag.off{color:var(--bad)}
+
+dialog{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:24px;width:min(420px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog form{display:grid;gap:14px}
+
+@media (max-width:820px){
+  .app{grid-template-columns:1fr}
+  .side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;padding:10px}
+  .side img,.side .sep{display:none}
+  .side .eu{width:100%;margin-top:6px}
+  .g2{grid-template-columns:1fr}
+  .linha{grid-template-columns:80px 1fr}
+  .linha .capa{width:80px}
+  .linha .ord{grid-column:1/-1;display:flex}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== entrar / cadastrar / trocar senha obrigatória ===== -->
+<div class="auth" id="tela-auth" hidden>
+  <form id="f-login" autocomplete="on">
+    <img src="/site/img/logo.png" alt="Roloff Móveis">
+    <h1>Painel do site</h1>
+    <p class="msg erro" id="login-erro" hidden></p>
+    <label>Usuário<input name="usuario" autocomplete="username" required autocapitalize="none"></label>
+    <label>Senha<input name="senha" type="password" autocomplete="current-password" required></label>
+    <button class="btn">Entrar</button>
+    <p>Não tem acesso? <button type="button" class="link" data-ir="cadastro">Criar cadastro</button></p>
+  </form>
+  <form id="f-cadastro" hidden>
+    <img src="/site/img/logo.png" alt="Roloff Móveis">
+    <h1>Criar cadastro</h1>
+    <p>Novos cadastros entram como <b>Usuário</b> (somente leitura). Um administrador libera mais acesso.</p>
+    <p class="msg erro" id="cad-erro" hidden></p>
+    <label>Usuário<input name="usuario" autocomplete="username" required minlength="3" maxlength="32" pattern="[a-zA-Z0-9._\-]+" autocapitalize="none"><span class="dica">Letras sem acento, números, ponto, hífen ou sublinhado.</span></label>
+    <label>Senha<input name="senha" type="password" autocomplete="new-password" required minlength="8"></label>
+    <label>Confirme a senha<input name="confirmacao" type="password" autocomplete="new-password" required minlength="8"></label>
+    <button class="btn">Cadastrar</button>
+    <p><button type="button" class="link" data-ir="login">Voltar para entrar</button></p>
+  </form>
+</div>
+
+<!-- ===== painel ===== -->
+<div class="app" id="tela-app" hidden>
+  <nav class="side" id="menu">
+    <img src="/site/img/logo.png" alt="Roloff Móveis">
+    <button data-tela="produtos">Produtos <small id="n-pend"></small></button>
+    <button data-tela="contato">Contato</button>
+    <button data-tela="quem-somos">Quem somos</button>
+    <button data-tela="linhas">Linhas</button>
+    <button data-tela="publicar">Publicar <small id="n-pub"></small></button>
+    <div class="sep" data-nivel="admin"></div>
+    <button data-tela="usuarios" data-nivel="admin">Usuários</button>
+    <button data-tela="log" data-nivel="admin">Registro de ações</button>
+    <div class="eu"><b id="eu-nome"></b><span id="eu-nivel"></span>
+      <div><button class="btn btn--sec btn--sm" id="b-senha">Minha senha</button><button class="btn btn--sec btn--sm" id="b-sair">Sair</button></div></div>
+  </nav>
+  <main id="conteudo"></main>
+</div>
+
+<dialog id="dlg-senha">
+  <form id="f-senha">
+    <h2 id="senha-titulo">Trocar minha senha</h2>
+    <p class="msg info" id="senha-aviso" hidden>Por segurança, defina uma senha nova antes de continuar.</p>
+    <p class="msg erro" id="senha-erro" hidden></p>
+    <label>Senha atual<input name="atual" type="password" autocomplete="current-password" required></label>
+    <label>Senha nova<input name="nova" type="password" autocomplete="new-password" required minlength="8"></label>
+    <label>Confirme a senha nova<input name="confirmacao" type="password" autocomplete="new-password" required minlength="8"></label>
+    <div class="acoes"><button class="btn">Salvar senha</button><button type="button" class="btn btn--sec" id="senha-cancelar">Cancelar</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg-reset">
+  <form id="f-reset">
+    <h2>Redefinir senha de <span id="reset-nome"></span></h2>
+    <p class="msg erro" id="reset-erro" hidden></p>
+    <label>Senha nova<input name="senha" type="password" autocomplete="new-password" required minlength="8"></label>
+    <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" name="trocar" checked> Pedir para trocar no próximo login</label>
+    <div class="acoes"><button class="btn">Redefinir</button><button type="button" class="btn btn--sec" data-fechar>Cancelar</button></div>
+  </form>
+</dialog>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const NIVEIS = ['usuario', 'lider', 'gerente', 'admin'];
+let EU = null, NOMES_NIVEL = {}, TELA = 'produtos';
+const pode = n => !!EU && NIVEIS.indexOf(EU.nivel) >= NIVEIS.indexOf(n);   // só esconde botões; quem decide é o servidor
+const dataBR = d => d ? new Date(d).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : '—';
+const foneBR = n => { const d = String(n).replace(/^55/, ''); const ddd = d.slice(0, 2), r = d.slice(2); return `(${ddd}) ${r.length === 9 ? r.slice(0, 5) + '-' + r.slice(5) : r.slice(0, 4) + '-' + r.slice(4)}`; };
+
+async function api(metodo, url, corpo) {
+  const r = await fetch(url, { method: metodo, headers: corpo ? { 'Content-Type': 'application/json' } : {}, body: corpo && JSON.stringify(corpo), credentials: 'same-origin' });
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401 && !url.endsWith('/login')) { mostrarAuth('login'); throw new Error(j.erro || 'Sessão expirada.'); }
+  if (r.status === 403 && j.erro?.startsWith('Troque sua senha')) { abrirSenha(true); throw new Error(j.erro); }
+  if (!r.ok) throw new Error(j.erro || `Erro ${r.status}`);
+  return j;
+}
+function aviso(el, texto, tipo = 'erro') { el.textContent = texto; el.className = `msg ${tipo}`; el.hidden = !texto; }
+
+/* ---------- entrar ---------- */
+function mostrarAuth(qual) {
+  $('#tela-app').hidden = true; $('#tela-auth').hidden = false;
+  $('#f-login').hidden = qual !== 'login'; $('#f-cadastro').hidden = qual !== 'cadastro';
+  (qual === 'login' ? $('#f-login') : $('#f-cadastro')).querySelector('input').focus();
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-ir]'); if (b) mostrarAuth(b.dataset.ir); });
+$('#f-login').onsubmit = async e => {
+  e.preventDefault(); const f = e.target; aviso($('#login-erro'), '');
+  try { await api('POST', '/api/login', { usuario: f.usuario.value, senha: f.senha.value }); f.reset(); await iniciar(); }
+  catch (er) { aviso($('#login-erro'), er.message); }
+};
+$('#f-cadastro').onsubmit = async e => {
+  e.preventDefault(); const f = e.target; aviso($('#cad-erro'), '');
+  if (f.senha.value !== f.confirmacao.value) return aviso($('#cad-erro'), 'As senhas não conferem.');
+  try { await api('POST', '/api/cadastro', { usuario: f.usuario.value, senha: f.senha.value, confirmacao: f.confirmacao.value }); f.reset(); await iniciar(); }
+  catch (er) { aviso($('#cad-erro'), er.message); }
+};
+$('#b-sair').onclick = async () => { await api('POST', '/api/logout', {}).catch(() => {}); EU = null; mostrarAuth('login'); };
+
+/* ---------- minha senha ---------- */
+function abrirSenha(obrigatoria) {
+  $('#senha-aviso').hidden = !obrigatoria; $('#senha-cancelar').hidden = !!obrigatoria; aviso($('#senha-erro'), '');
+  const d = $('#dlg-senha'); d.dataset.obrig = obrigatoria ? 1 : ''; if (!d.open) d.showModal();
+}
+$('#dlg-senha').addEventListener('cancel', e => { if (e.target.dataset.obrig) e.preventDefault(); });
+$('#b-senha').onclick = () => abrirSenha(false);
+$('#senha-cancelar').onclick = () => $('#dlg-senha').close();
+$('#f-senha').onsubmit = async e => {
+  e.preventDefault(); const f = e.target;
+  if (f.nova.value !== f.confirmacao.value) return aviso($('#senha-erro'), 'As senhas novas não conferem.');
+  try { const r = await api('POST', '/api/senha', { atual: f.atual.value, nova: f.nova.value, confirmacao: f.confirmacao.value }); EU = r.usuario; f.reset(); $('#dlg-senha').close(); toast('Senha alterada.'); ir(TELA); }
+  catch (er) { aviso($('#senha-erro'), er.message); }
+};
+
+/* ---------- navegação ---------- */
+async function iniciar() {
+  try { const r = await api('GET', '/api/eu'); EU = r.usuario; NOMES_NIVEL = r.niveis; } catch { return mostrarAuth('login'); }
+  $('#tela-auth').hidden = true; $('#tela-app').hidden = false;
+  $('#eu-nome').textContent = EU.usuario; $('#eu-nivel').textContent = NOMES_NIVEL[EU.nivel];
+  document.querySelectorAll('[data-nivel]').forEach(el => { el.hidden = !pode(el.dataset.nivel); });
+  if (EU.trocarSenha) return abrirSenha(true);
+  const pedida = location.pathname === '/admin/usuarios' && pode('admin') ? 'usuarios' : (location.hash.slice(1) || 'produtos');
+  ir(pedida);
+}
+$('#menu').addEventListener('click', e => { const b = e.target.closest('[data-tela]'); if (b) ir(b.dataset.tela); });
+const TELAS = {};
+async function ir(tela) {
+  if (!TELAS[tela] || (tela === 'usuarios' || tela === 'log') && !pode('admin')) tela = 'produtos';
+  TELA = tela; history.replaceState(null, '', '/#' + tela);
+  document.querySelectorAll('[data-tela]').forEach(b => b.setAttribute('aria-current', b.dataset.tela === tela));
+  const velho = $('#conteudo'), main = velho.cloneNode(false); velho.replaceWith(main);   // área nova: sem eventos da tela anterior
+  main.innerHTML = '<p class="msg info">Carregando…</p>';
+  try { await TELAS[tela](main); } catch (er) { main.innerHTML = `<p class="msg erro">${esc(er.message)}</p>`; }
+  atualizarContadores();
+}
+async function atualizarContadores() {
+  try {
+    const [p, pub] = await Promise.all([api('GET', '/api/produtos'), api('GET', '/api/publicacao')]);
+    const n = p.itens.filter(i => i.status === 'pendente' || i.status === 'a-categorizar').length;
+    $('#n-pend').textContent = n || ''; $('#n-pend').hidden = !n;
+    $('#n-pub').textContent = pub.pendentes.length ? '•' : ''; $('#n-pub').hidden = !pub.pendentes.length;
+  } catch {}
+}
+function toast(t, tipo = 'ok') { const el = document.createElement('p'); el.className = `msg ${tipo}`; el.textContent = t; el.style.cssText = 'position:fixed;right:20px;bottom:20px;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.4)'; document.body.append(el); setTimeout(() => el.remove(), 3500); }
+const topo = (titulo, sub) => `<div class="topo"><div><h1>${titulo}</h1>${sub ? `<p>${sub}</p>` : ''}</div></div>`;
+const soLeitura = nivel => pode(nivel) ? '' : `<p class="msg info so-leitura">Somente leitura — esta área exige nível <b>${esc(NOMES_NIVEL[nivel])}</b>. Peça a um administrador.</p>`;
+const dis = nivel => pode(nivel) ? '' : ' disabled';
+
+/* ---------- produtos do Instagram ---------- */
+let filtroProd = 'pendentes';
+const ROTULO = { aprovado: '✓ No site', pendente: 'Aguardando aprovação', 'a-categorizar': 'Sem aba', ignorado: 'Rejeitado' };
+TELAS.produtos = async main => {
+  const [p, cont] = await Promise.all([api('GET', '/api/produtos'), api('GET', '/api/conteudo')]);
+  const grupos = { pendentes: i => i.status === 'pendente' || i.status === 'a-categorizar', aprovados: i => i.status === 'aprovado', rejeitados: i => i.status === 'ignorado', todos: () => true };
+  const nomes = { pendentes: 'Para aprovar', aprovados: 'No site', rejeitados: 'Rejeitados', todos: 'Todos' };
+  const lista = p.itens.filter(grupos[filtroProd]);
+  const optsAba = sel => `<option value="">— escolha a aba —</option>` + p.abas.map(a => `<option value="${a.id}"${a.id === sel ? ' selected' : ''}>${esc(a.nome)}</option>`).join('');
+  const optsVinc = sel => `<option value="">Não — é uma peça nova</option>` + cont.catalogo.map(c => `<optgroup label="${esc(c.nome)}">${c.itens.map(it => `<option value="${it.id}"${it.id === sel ? ' selected' : ''}>${esc(it.t)}</option>`).join('')}</optgroup>`).join('');
+  main.innerHTML = topo('Produtos do Instagram', `Posts importados do @roloffmoveis. Só os aprovados aparecem no site.${p.atualizado ? ` Última importação: ${dataBR(p.atualizado)}.` : ''}`) + soLeitura('lider') +
+    `<div class="filtros">${Object.keys(grupos).map(k => `<button data-f="${k}" aria-pressed="${k === filtroProd}">${nomes[k]} (${p.itens.filter(grupos[k]).length})</button>`).join('')}</div>` +
+    (lista.length ? `<div class="prods">${lista.map(i => {
+      const f = i.fotos.find(x => x.arquivo);
+      const origem = i.origemAba === 'palavra' ? `aba sugerida pela palavra “${esc(i.palavraChave)}”` : i.origemAba === 'hashtag' ? 'aba pela hashtag' : '';
+      return `<article class="prod" data-cod="${esc(i.codigo)}">
+        <div class="foto">${f ? `<img src="/site/img/instagram/thumb/${esc(f.arquivo)}" alt="" loading="lazy">` : `<span>Sem foto baixada ainda${i.tipo === 'VIDEO' ? ' (vídeo)' : ''}.<br>Ela vem na próxima importação.</span>`}<span class="st ${i.status}">${ROTULO[i.status]}</span></div>
+        <div class="corpo">
+          <div class="meta"><span>${dataBR(i.data)} · ${i.fotos.length} ${i.fotos.length === 1 ? 'mídia' : 'mídias'}</span><a href="${esc(i.link)}" target="_blank" rel="noopener">Ver no Instagram ↗</a></div>
+          <label>Nome da peça<input name="nome" value="${esc(i.nomeExibido)}" maxlength="80"${dis('lider')}></label>
+          <label>Aba no site<select name="aba"${dis('lider')}>${optsAba(i.aba)}</select>${origem ? `<span class="dica">${origem}</span>` : ''}</label>
+          <label>Já está no site?<select name="vinculo"${dis('lider')}>${optsVinc(i.vinculo)}</select><span class="dica">Se for a mesma peça de uma foto do site, ela ganha nome, descrição e medidas sem duplicar.</span></label>
+          ${i.medidas.length ? `<ul>${i.medidas.map(m => `<li>${esc(m.rotulo)}: ${esc(m.valor)}</li>`).join('')}</ul>` : ''}
+          <details><summary>Legenda original</summary><p>${esc(i.legenda)}</p></details>
+          <div class="acoes">${pode('lider') ? (i.status === 'aprovado' ? `<button class="btn btn--sec btn--sm" data-acao="aprovar">Salvar alterações</button><button class="btn btn--sec btn--sm" data-acao="pendente">Tirar do site</button>`
+            : i.status === 'ignorado' ? `<button class="btn btn--sec btn--sm" data-acao="pendente">Voltar para aprovação</button>`
+            : `<button class="btn btn--ok btn--sm" data-acao="aprovar">Aprovar</button><button class="btn btn--bad btn--sm" data-acao="rejeitar">Rejeitar</button>`) : ''}</div>
+        </div></article>`; }).join('')}</div>` : `<p class="vazio">Nada aqui.${filtroProd === 'pendentes' ? ' Todos os posts importados já foram revisados.' : ''}</p>`);
+  main.querySelector('.filtros').onclick = e => { const b = e.target.closest('[data-f]'); if (b) { filtroProd = b.dataset.f; ir('produtos'); } };
+  main.querySelector('.prods')?.addEventListener('click', async e => {
+    const b = e.target.closest('[data-acao]'); if (!b) return;
+    const card = b.closest('.prod'), q = n => card.querySelector(`[name=${n}]`).value;
+    b.disabled = true;
+    try { await api('POST', `/api/produtos/${encodeURIComponent(card.dataset.cod)}`, { acao: b.dataset.acao, nome: q('nome'), aba: q('aba'), vinculo: q('vinculo') }); toast({ aprovar: 'Aprovado — publique para ir ao site.', rejeitar: 'Rejeitado.', pendente: 'Voltou para aprovação.' }[b.dataset.acao]); ir('produtos'); }
+    catch (er) { toast(er.message, 'erro'); b.disabled = false; }
+  });
+};
+
+/* ---------- contato ---------- */
+TELAS.contato = async main => {
+  const { site } = await api('GET', '/api/conteudo'); const c = site.contato, d = dis('gerente');
+  const campo = (n, rot, extra = '') => `<label>${rot}<input name="${n}" value="${esc(c[n])}"${extra}${d}></label>`;
+  main.innerHTML = topo('Contato e localização', 'Aparece no topo, nos botões de WhatsApp, em “Onde estamos”, em “Fale com a gente” e no rodapé.') + soLeitura('gerente') +
+    `<form class="caixa" id="f-contato">
+      <div class="g2"><label>WhatsApp (55 + DDD + número)<input name="whatsapp" value="${esc(c.whatsapp)}" inputmode="numeric" required${d}><span class="dica" id="wa-prev"></span></label>${campo('telefone', 'Telefone fixo')}</div>
+      <div class="g2">${campo('email', 'E-mail', ' type="email"')}${campo('horario', 'Horário (texto completo)', ' required')}</div>
+      <div class="g2">${campo('endereco', 'Endereço', ' required')}${campo('cidade', 'Cidade, CEP, caixa postal')}</div>
+      <div class="g2">${campo('referencia', 'Ponto de referência')}${campo('horarioCurto', 'Horário curto (quadro “Quem somos”)')}</div>
+      ${campo('mapa', 'Busca do mapa (o que o Google Maps procura)', ' required')}
+      <div class="g2">${campo('instagram', 'Link do Instagram')}${campo('facebook', 'Link do Facebook')}</div>
+      <p class="msg" id="contato-msg" hidden></p>
+      ${pode('gerente') ? '<div class="acoes"><button class="btn">Salvar contato</button></div>' : ''}
+    </form>`;
+  const f = $('#f-contato'), prev = () => { const n = f.whatsapp.value.replace(/\D/g, ''); $('#wa-prev').textContent = /^55\d{10,11}$/.test(n) ? `No site: ${foneBR(n)}` : 'Formato: 55 + DDD + número, só números'; };
+  f.whatsapp.oninput = prev; prev();
+  f.onsubmit = async e => { e.preventDefault(); try { await api('PUT', '/api/conteudo/contato', Object.fromEntries(new FormData(f))); aviso($('#contato-msg'), 'Salvo. Vá em Publicar para enviar ao site.', 'ok'); atualizarContadores(); } catch (er) { aviso($('#contato-msg'), er.message); } };
+};
+
+/* ---------- quem somos ---------- */
+TELAS['quem-somos'] = async main => {
+  const { site } = await api('GET', '/api/conteudo'); const q = site.quemSomos, d = dis('gerente');
+  main.innerHTML = topo('Quem somos', 'Texto da seção “Quem somos” do site.') + soLeitura('gerente') +
+    `<form class="caixa" id="f-qs">
+      <label>Título<input name="titulo" value="${esc(q.titulo)}" required maxlength="120"${d}></label>
+      <label>Texto<textarea name="texto" rows="9" required maxlength="4000"${d}>${esc(q.texto)}</textarea><span class="dica">Deixe uma linha em branco entre os parágrafos.</span></label>
+      <label>Frase em destaque<input name="citacao" value="${esc(q.citacao)}" maxlength="300"${d}></label>
+      <label>Área do showroom (quadro de números)<input name="area" value="${esc(q.area)}" maxlength="20"${d}></label>
+      <p class="msg" id="qs-msg" hidden></p>
+      ${pode('gerente') ? '<div class="acoes"><button class="btn">Salvar quem somos</button></div>' : ''}
+    </form>`;
+  $('#f-qs').onsubmit = async e => { e.preventDefault(); try { await api('PUT', '/api/conteudo/quem-somos', Object.fromEntries(new FormData(e.target))); aviso($('#qs-msg'), 'Salvo. Vá em Publicar para enviar ao site.', 'ok'); atualizarContadores(); } catch (er) { aviso($('#qs-msg'), er.message); } };
+};
+
+/* ---------- linhas ---------- */
+TELAS.linhas = async main => {
+  const [{ site, catalogo }, prods] = await Promise.all([api('GET', '/api/conteudo'), api('GET', '/api/produtos')]);
+  // junta as linhas salvas com as abas das pastas de fotos e as abas novas do Instagram
+  const linhas = site.linhas.map(l => ({ ...l }));
+  for (const c of catalogo) if (!linhas.some(l => l.id === c.id)) linhas.push({ id: c.id, nome: c.nome, descricao: '', capa: 1, visivel: true });
+  for (const a of prods.abas) if (!linhas.some(l => l.id === a.id)) linhas.push({ id: a.id, nome: a.nome, descricao: '', capa: 1, visivel: true });
+  const fotos = id => catalogo.find(c => c.id === id)?.itens || [];
+  const qtdInsta = id => prods.itens.filter(i => i.status === 'aprovado' && i.aba === id && !i.vinculo && i.fotos.some(f => f.arquivo)).length;
+  const d = dis('gerente');
+  const desenhar = () => {
+    main.innerHTML = topo('Linhas de produtos', 'Abas e capas de “Nossas linhas”. A ordem aqui é a ordem no site.') + soLeitura('gerente') +
+      `<div class="lista">${linhas.map((l, i) => { const fs = fotos(l.id), capa = fs[Math.min(l.capa, fs.length) - 1], n = fs.length + qtdInsta(l.id);
+        return `<div class="linha" data-i="${i}">
+          <button class="capa" data-capa${d} title="Trocar a capa">${capa ? `<img src="/site/img/catalogo/${l.id}/thumb/${capa.id}.jpg" alt="">` : ''}<span>${capa ? 'Trocar capa' : 'Sem fotos'}</span></button>
+          <div class="campos">
+            <div class="g2"><label>Nome<input data-k="nome" value="${esc(l.nome)}" maxlength="80"${d}></label>
+              <label style="align-self:end;flex-direction:row;display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" data-k="visivel"${l.visivel ? ' checked' : ''}${d}> Mostrar no site <span class="dica">(${n} ${n === 1 ? 'peça' : 'peças'}${n ? '' : ' — só aparece quando tiver peças'})</span></label></div>
+            <label>Descrição<textarea data-k="descricao" rows="2" maxlength="300" style="min-height:60px"${d}>${esc(l.descricao)}</textarea></label>
+            <div class="fotos-escolha" data-escolha hidden>${fs.map((it, k) => `<button type="button" data-n="${k + 1}" aria-pressed="${k + 1 === l.capa}"><img src="/site/img/catalogo/${l.id}/thumb/${it.id}.jpg" alt="${esc(it.t)}" loading="lazy"></button>`).join('')}</div>
+          </div>
+          <div class="ord"><button class="btn btn--sec btn--sm" data-mover="-1"${i ? '' : ' disabled'}${d} aria-label="Subir">↑</button><button class="btn btn--sec btn--sm" data-mover="1"${i < linhas.length - 1 ? '' : ' disabled'}${d} aria-label="Descer">↓</button></div>
+        </div>`; }).join('')}
+        <p class="msg" id="lin-msg" hidden></p>
+        ${pode('gerente') ? '<div class="acoes"><button class="btn" id="lin-salvar">Salvar linhas</button></div>' : ''}</div>`;
+  };
+  desenhar();
+  main.addEventListener('input', e => { const el = e.target.closest('[data-k]'); if (!el) return; const l = linhas[+el.closest('.linha').dataset.i]; l[el.dataset.k] = el.type === 'checkbox' ? el.checked : el.value; });
+  main.addEventListener('click', async e => {
+    const lin = e.target.closest('.linha'), i = lin && +lin.dataset.i;
+    if (e.target.closest('[data-capa]')) { const tira = lin.querySelector('[data-escolha]'); tira.hidden = !tira.hidden; return; }
+    const ft = e.target.closest('[data-n]'); if (ft) { linhas[i].capa = +ft.dataset.n; desenhar(); return; }
+    const mv = e.target.closest('[data-mover]'); if (mv) { const j = i + +mv.dataset.mover; [linhas[i], linhas[j]] = [linhas[j], linhas[i]]; desenhar(); return; }
+    if (e.target.id === 'lin-salvar') {
+      try { await api('PUT', '/api/conteudo/linhas', { linhas }); aviso($('#lin-msg'), 'Salvo. Vá em Publicar para enviar ao site.', 'ok'); atualizarContadores(); } catch (er) { aviso($('#lin-msg'), er.message); }
+    }
+  });
+};
+
+/* ---------- publicar ---------- */
+const NOME_ARQ = { 'conteudo/site.json': 'Textos e contato', 'conteudo.js': 'Textos e contato (site)', 'instagram/ajustes.json': 'Decisões dos produtos', 'instagram/posts.json': 'Produtos do Instagram', 'instagram.js': 'Produtos do Instagram (site)' };
+TELAS.publicar = async main => {
+  const p = await api('GET', '/api/publicacao');
+  main.innerHTML = topo('Publicar no site', 'As alterações ficam salvas aqui e só vão para o site quando você publica.') + soLeitura('gerente') +
+    `<div class="caixa">
+      ${p.pendentes.length ? `<p><b>${p.pendentes.length}</b> ${p.pendentes.length === 1 ? 'arquivo alterado' : 'arquivos alterados'} desde a última publicação:</p><ul>${p.pendentes.map(a => `<li>${esc(NOME_ARQ[a] || a)} <span class="dica">${esc(a)}</span></li>`).join('')}</ul>` : '<p class="msg info">Nenhuma alteração esperando publicação.</p>'}
+      <p class="dica">${p.destino === 'github' ? 'Publicação direta no GitHub: o site atualiza em cerca de 1 minuto.' : 'Publicação local: cria um commit no computador do painel. Depois, clique em “Push origin” no GitHub Desktop.'}</p>
+      ${p.ultima ? `<p class="dica">Última publicação: ${dataBR(p.ultima.em)} por ${esc(p.ultima.por)}.</p>` : ''}
+      <p class="msg" id="pub-msg" hidden></p>
+      <div class="acoes"><a class="btn btn--sec" href="/site/index.html" target="_blank">Pré-visualizar o site ↗</a>${pode('gerente') ? `<button class="btn" id="pub"${p.pendentes.length ? '' : ' disabled'}>Publicar agora</button>` : ''}</div>
+    </div>`;
+  const b = $('#pub'); if (b) b.onclick = async () => {
+    b.disabled = true; aviso($('#pub-msg'), 'Publicando…', 'info');
+    try { const r = await api('POST', '/api/publicar', {}); toast(r.ultima.como === 'github' ? 'Publicado! O site atualiza em ~1 minuto.' : 'Commit criado. Envie com “Push origin” no GitHub Desktop.'); ir('publicar'); }
+    catch (er) { aviso($('#pub-msg'), er.message); b.disabled = false; }
+  };
+};
+
+/* ---------- usuários (admin) ---------- */
+TELAS.usuarios = async main => {
+  const { usuarios } = await api('GET', '/api/usuarios');
+  main.innerHTML = topo('Usuários', 'Novos cadastros entram como Usuário. Aqui você muda o nível, redefine senhas e desativa contas.') +
+    `<div class="tabela"><table><thead><tr><th>Usuário</th><th>Nível</th><th>Situação</th><th>Criado em</th><th>Último acesso</th><th></th></tr></thead><tbody>
+    ${usuarios.map(u => `<tr data-id="${u.id}" data-nome="${esc(u.usuario)}"><td><b>${esc(u.usuario)}</b>${u.id === EU.id ? ' <span class="dica">(você)</span>' : ''}${u.trocarSenha ? ' <span class="tag">trocar senha</span>' : ''}</td>
+      <td><select data-nivel-sel aria-label="Nível de ${esc(u.usuario)}">${NIVEIS.map(n => `<option value="${n}"${n === u.nivel ? ' selected' : ''}>${esc(NOMES_NIVEL[n])}</option>`).join('')}</select></td>
+      <td><span class="tag ${u.ativo ? 'on' : 'off'}">${u.ativo ? 'Ativo' : 'Desativado'}</span></td><td>${dataBR(u.criadoEm)}</td><td>${dataBR(u.ultimoAcesso)}</td>
+      <td class="acoes"><button class="btn btn--sec btn--sm" data-reset>Redefinir senha</button><button class="btn btn--sm ${u.ativo ? 'btn--bad' : 'btn--ok'}" data-ativo="${u.ativo ? 0 : 1}">${u.ativo ? 'Desativar' : 'Ativar'}</button></td></tr>`).join('')}
+    </tbody></table></div>
+    <div class="caixa" style="margin-top:20px"><b>O que cada nível pode fazer</b><ul style="margin:0;color:var(--muted)">
+      <li><b>Usuário</b> — vê o painel (somente leitura) e troca a própria senha.</li>
+      <li><b>Líder</b> — tudo do Usuário + aprova, rejeita e categoriza produtos do Instagram.</li>
+      <li><b>Gerente</b> — tudo do Líder + edita contato, quem somos e linhas, e publica no site.</li>
+      <li><b>Administrador</b> — tudo do Gerente + gerencia usuários e vê o registro de ações.</li></ul></div>`;
+  const alterar = async (id, dados) => { try { await api('POST', `/api/usuarios/${id}`, dados); toast('Usuário atualizado.'); } catch (er) { toast(er.message, 'erro'); } ir('usuarios'); };
+  main.addEventListener('change', e => { const s = e.target.closest('[data-nivel-sel]'); if (s) alterar(s.closest('tr').dataset.id, { nivel: s.value }); });
+  main.addEventListener('click', e => {
+    const tr = e.target.closest('tr'); if (!tr) return;
+    const at = e.target.closest('[data-ativo]'); if (at) return alterar(tr.dataset.id, { ativo: at.dataset.ativo === '1' });
+    if (e.target.closest('[data-reset]')) { const d = $('#dlg-reset'); d.dataset.id = tr.dataset.id; $('#reset-nome').textContent = tr.dataset.nome; aviso($('#reset-erro'), ''); $('#f-reset').reset(); d.showModal(); }
+  });
+};
+$('#f-reset').onsubmit = async e => {
+  e.preventDefault(); const f = e.target, d = $('#dlg-reset');
+  try { await api('POST', `/api/usuarios/${d.dataset.id}`, { senha: f.senha.value, trocarSenha: f.trocar.checked }); d.close(); toast('Senha redefinida.'); ir('usuarios'); }
+  catch (er) { aviso($('#reset-erro'), er.message); }
+};
+document.addEventListener('click', e => { if (e.target.closest('[data-fechar]')) e.target.closest('dialog').close(); });
+
+TELAS.log = async main => {
+  const { log } = await api('GET', '/api/log');
+  main.innerHTML = topo('Registro de ações', 'Quem fez o quê no painel (últimas 300 ações).') +
+    `<div class="tabela"><table><thead><tr><th>Quando</th><th>Quem</th><th>Ação</th><th>Sobre</th><th>Detalhe</th></tr></thead><tbody>
+    ${log.map(l => `<tr><td>${dataBR(l.criadoEm)}</td><td>${esc(l.autor)}</td><td>${esc(l.acao)}</td><td>${esc(l.alvo || '')}</td><td class="dica">${esc(l.detalhe || '')}</td></tr>`).join('') || '<tr><td colspan="5">Nada registrado ainda.</td></tr>'}
+    </tbody></table></div>`;
+};
+
+iniciar();
+</script>
+</body>
+</html>

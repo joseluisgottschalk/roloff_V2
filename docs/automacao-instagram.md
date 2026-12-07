@@ -83,6 +83,11 @@ Para redimensionar as fotos, instale o pacote opcional `sharp` (`npm install`). 
 
 **Resultado com a amostra:** dos 12 posts, 9 receberam aba por palavra-chave (a conferir), 2 foram vinculados a peças que já estão no site (Balanço em V → `balancos-03`, Banco Rei → `conjuntos-bancos-de-jardim-06`) e 1 ficou sem aba (Berço Rústico). As medidas foram padronizadas: "0.77cm", no costume da Roloff, vira "77 cm", e "1.18mts" vira "1,18 m".
 
+**Atualização (painel de administração):** a revisão passou para o painel (`npm run admin`, aba Produtos). Os status agora são `aprovado`, `pendente`, `a-categorizar` e `ignorado`. Só posts **aprovados** entram no `instagram.js`: os aprovados no painel, os vinculados a uma foto do site e os que têm a hashtag `#roloff…` da aba. As regras ficam em `ferramentas/instagram-publicar.mjs`, usadas pelo script e pelo painel. O site já lê o `instagram.js`, o que adianta parte da Fase 2:
+- peças vinculadas ganham nome, descrição, medidas e o link "Ver no Instagram";
+- posts aprovados com foto entram na aba deles;
+- abas novas aparecem quando têm peças.
+
 ## O que o cliente precisa fazer (uma vez, ~20 min)
 
 1. **Conta profissional no Instagram:** Configurações → Tipo de conta → Comercial ou Criador de conteúdo. Pelo perfil, provavelmente já é.

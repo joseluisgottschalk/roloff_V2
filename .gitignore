@@ -6,4 +6,6 @@ node_modules/
 Thumbs.db
 desktop.ini
 
-node_modules/
+# painel de administração: usuários (hash de senha), log e configuração local ficam só no servidor
+admin/dados/
+admin/.env

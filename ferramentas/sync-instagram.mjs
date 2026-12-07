@@ -20,13 +20,11 @@
     img/instagram/           fotos (+ thumb/). Com o pacote "sharp" instalado, redimensiona; sem ele, salva como veio.
 */
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { lerLegenda, classificar, codigoDoPost } from './instagram-legenda.mjs';
+import { P, lerJson, gravarJson, aplicarAjustes, montarSite, gravarInstagramJs, STATUS } from './instagram-publicar.mjs';
 
-const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const P = (...p) => path.join(RAIZ, ...p);
 const CAMPOS = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp,children{id,media_type,media_url,thumbnail_url}';
 const TAM_GRANDE = 1600, TAM_MINI = 800;
 
@@ -45,9 +43,6 @@ function lerArgs(argv) {
   }
   return a;
 }
-
-const lerJson = async (f, padrao) => existsSync(f) ? JSON.parse(await readFile(f, 'utf8')) : padrao;
-const gravarJson = (f, dados) => writeFile(f, JSON.stringify(dados, null, 2) + '\n', 'utf8');
 
 /* ---------- fonte dos posts ---------- */
 async function buscarNaApi(token, { limite, desde }) {
@@ -140,42 +135,26 @@ function montarItem(m, config) {
   };
 }
 
-// Decisões manuais (instagram/ajustes.json) e status final — aplicado em toda execução
-function aplicarAjustes(item, ajustes) {
-  const c = item.codigo;
-  item.aba = ajustes.aba?.[c] || item.abaSugerida;
-  item.nomeExibido = ajustes.nome?.[c] || item.nome;
-  item.vinculo = ajustes.vincular?.[c] || null;
-  const ignorado = (ajustes.ignorar || []).includes(c) || item.ignorarPorHashtag;
-  item.status = ignorado ? 'ignorado'
-    : ajustes.aba?.[c] ? 'ok'
-    : item.vinculo ? 'ok'
-    : !item.aba ? 'a-categorizar'
-    : item.origemAba === 'palavra' ? 'conferir'
-    : 'ok';
-  return item;
-}
-
 /* ---------- relatório ---------- */
 function relatorio({ novos, todos, config, fonte, fotosBaixadas, fotosPendentes, erros }) {
   const nomeAba = id => config.abas.find(a => a.id === id)?.nome || id || '—';
-  const linha = i => `| [${i.codigo}](${i.link}) | ${i.nomeExibido} | ${i.vinculo ? `↪ ${i.vinculo}` : nomeAba(i.aba)} | ${{ ok: '✅', conferir: '🔎 conferir', 'a-categorizar': '❓ sem aba', ignorado: '🚫 ignorado' }[i.status]} | ${i.origemAba === 'palavra' ? `palavra "${i.palavraChave}"` : i.origemAba || ''} |`;
+  const linha = i => `| [${i.codigo}](${i.link}) | ${i.nomeExibido} | ${i.vinculo ? `↪ ${i.vinculo}` : nomeAba(i.aba)} | ${STATUS[i.status] || i.status} | ${i.origemAba === 'palavra' ? `palavra "${i.palavraChave}"` : i.origemAba || ''} |`;
   const porStatus = s => todos.filter(i => i.status === s);
   const out = [];
   out.push(`# Instagram → site: ${novos.length} ${novos.length === 1 ? 'post novo' : 'posts novos'}`, '');
   out.push(`Fonte: ${fonte} · ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC`, '');
-  out.push(`- No catálogo: **${todos.filter(i => i.status !== 'ignorado').length}** posts (${porStatus('ok').length} ok, ${porStatus('conferir').length} a conferir, ${porStatus('a-categorizar').length} sem aba)`);
+  out.push(`- No site: **${porStatus('aprovado').length}** posts aprovados · aguardando aprovação no painel: ${porStatus('pendente').length} pendentes, ${porStatus('a-categorizar').length} sem aba`);
   out.push(`- Ignorados: ${porStatus('ignorado').length}`);
   out.push(`- Fotos: ${fotosBaixadas} baixadas${fotosPendentes ? `, **${fotosPendentes} sem foto** (link vazio ou expirado)` : ''}${fotosBaixadas && !sharp ? ' · sem o pacote sharp: fotos salvas sem redimensionar' : ''}`, '');
   if (novos.length) {
     out.push('## Posts novos', '', '| Post | Peça | Aba | Situação | Como a aba foi escolhida |', '|---|---|---|---|---|', ...novos.map(linha), '');
   }
-  const conferir = porStatus('conferir'), semAba = porStatus('a-categorizar');
-  if (conferir.length || semAba.length) {
-    out.push('## O que revisar antes do merge', '');
-    if (conferir.length) out.push(`- **🔎 A conferir (${conferir.length})** — a aba veio de palavra-chave. Se estiver certa, nada a fazer. Se não, corrija em \`instagram/ajustes.json\` → \`"aba": { "CODIGO": "id-da-aba" }\`.`);
-    if (semAba.length) out.push(`- **❓ Sem aba (${semAba.length})** — não aparecem no site até ganharem aba: ${semAba.map(i => `[${i.nomeExibido}](${i.link})`).join(', ')}. Defina em \`"aba"\` ou mande para \`"ignorar"\`.`);
-    out.push('- Peça que já está no site? Use `"vincular": { "CODIGO": "id-da-foto" }` para não duplicar.', '');
+  const pendentes = porStatus('pendente'), semAba = porStatus('a-categorizar');
+  if (pendentes.length || semAba.length) {
+    out.push('## Aguardando aprovação', '');
+    out.push(`- ${pendentes.length + semAba.length} posts só aparecem no site depois de aprovados no **painel de administração** (aba Produtos).`);
+    if (semAba.length) out.push(`- Sem aba: ${semAba.map(i => `[${i.nomeExibido}](${i.link})`).join(', ')}.`);
+    out.push('- Sem o painel: em `instagram/ajustes.json`, `"aprovar": ["CODIGO"]`, `"aba": { "CODIGO": "id-da-aba" }`, `"ignorar": ["CODIGO"]`, `"vincular": { "CODIGO": "id-da-foto" }`.', '');
   }
   if (erros.length) out.push('## Avisos', '', ...erros.map(e => `- ${e}`), '');
   out.push('<details><summary>Abas disponíveis</summary>', '', ...config.abas.map(a => `- \`${a.id}\` — ${a.nome} (hashtag ${a.hashtags.join(', ')})`), '', '</details>', '');
@@ -234,16 +213,7 @@ async function main() {
 
   await gravarJson(P('instagram', 'posts.json'), { atualizado: new Date().toISOString(), itens: todos });
 
-  const site = {
-    atualizado: new Date().toISOString(),
-    abas: config.abas.map(({ id, nome }) => ({ id, nome })),
-    itens: todos.filter(i => i.status !== 'ignorado' && (i.aba || i.vinculo)).map(i => ({
-      codigo: i.codigo, link: i.link, data: i.data, tipo: i.tipo, aba: i.aba, vinculo: i.vinculo,
-      nome: i.nomeExibido, descricao: i.descricao, destaques: i.destaques, medidas: i.medidas,
-      fotos: i.fotos.filter(f => f.arquivo).map(({ arquivo, w, h, video }) => ({ arquivo, w, h, video }))
-    }))
-  };
-  await writeFile(P('instagram.js'), `/* Gerado por ferramentas/sync-instagram.mjs — não edite à mão. */\nwindow.INSTAGRAM = ${JSON.stringify(site)};\n`, 'utf8');
+  await gravarInstagramJs(montarSite(todos, config));
 
   const rel = relatorio({ novos, todos, config, fonte, fotosBaixadas, fotosPendentes, erros });
   await writeFile(P('instagram', 'relatorio.md'), rel, 'utf8');

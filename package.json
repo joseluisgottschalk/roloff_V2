@@ -5,9 +5,14 @@
   "description": "Site Roloff Móveis (Gramado/RS) — versão de teste",
   "scripts": {
     "start": "node servidor.js",
-    "test": "node --test ferramentas/instagram-legenda.test.mjs",
+    "test": "node --test ferramentas/instagram-legenda.test.mjs admin/admin.test.mjs",
+    "admin": "node --env-file-if-exists=admin/.env admin/servidor-admin.mjs",
+    "admin:promover": "node --env-file-if-exists=admin/.env admin/servidor-admin.mjs promover",
     "instagram": "node ferramentas/sync-instagram.mjs",
     "instagram:exemplo": "node ferramentas/sync-instagram.mjs --arquivo instagram/exemplo-api.json"
+  },
+  "engines": {
+    "node": ">=24.7"
   },
   "optionalDependencies": {
     "sharp": "^0.34.0"

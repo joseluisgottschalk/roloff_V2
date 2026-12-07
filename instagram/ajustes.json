@@ -1,5 +1,6 @@
 {
-  "_ajuda": "Decisões manuais, aplicadas a cada sincronização (a chave é o código do post, o trecho final do link: instagram.com/p/CODIGO/). ignorar: posts que não vão para o site. vincular: post que mostra uma peça que já está no site (id da foto em catalogo.js) — a peça ganha nome, descrição e medidas e não aparece duplicada. aba: força a aba do post. nome: troca o nome da peça.",
+  "_ajuda": "Decisões manuais (normalmente feitas pelo painel de administração), aplicadas a cada sincronização. A chave é o código do post, o trecho final do link: instagram.com/p/CODIGO/. aprovar: posts liberados para o site. ignorar: posts rejeitados. vincular: post que mostra uma peça que já está no site (id da foto em catalogo.js) — a peça ganha nome, descrição e medidas e não aparece duplicada. aba: força a aba do post. nome: troca o nome da peça.",
+  "aprovar": [],
   "ignorar": [],
   "vincular": {
     "DZcpN0bxWss": "balancos-03",

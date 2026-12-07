@@ -6,7 +6,7 @@ http.createServer((req, res) => {
   let p = decodeURIComponent(req.url.split('?')[0]);
   if (p.endsWith('/')) p += 'index.html';
   const f = path.join(root, path.normalize(p));
-  if (!f.startsWith(root)) { res.writeHead(403); return res.end(); }
+  if (!f.startsWith(root) || /[\\/](\.|admin[\\/](dados|\.env))/.test(f.slice(root.length))) { res.writeHead(403); return res.end(); }
   fs.readFile(f, (err, data) => {
     if (err) { res.writeHead(404); return res.end('404'); }
     res.writeHead(200, { 'Content-Type': types[path.extname(f).toLowerCase()] || 'application/octet-stream' });
