@@ -22,7 +22,7 @@ import * as C from './conteudo.mjs';
 import { RAIZ } from '../ferramentas/instagram-publicar.mjs';
 
 const PASTA = path.dirname(fileURLToPath(import.meta.url));
-const PORTA = Number(process.env.ADMIN_PORT || 5180);
+const PORTA = Number(process.env.PORT || process.env.ADMIN_PORT || 5180);   // PORT é definido pelo servidor online
 const SEGURO = process.env.ADMIN_COOKIE_INSEGURO !== '1';   // cookie Secure (aceito em localhost e obrigatório em produção com https)
 const COOKIE = 'roloff_sessao';
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml' };
@@ -38,7 +38,8 @@ if (process.argv[2] === 'promover') {
 const json = (res, status, dados, extra = {}) => { res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...extra }); res.end(JSON.stringify(dados)); };
 const lerCookie = req => Object.fromEntries((req.headers.cookie || '').split(';').map(c => c.trim().split('=')).filter(p => p[0]))[COOKIE];
 const cookie = (valor, maxAge) => `${COOKIE}=${valor}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${maxAge}${SEGURO ? '; Secure' : ''}`;
-const ip = req => req.socket.remoteAddress || '';
+// Atrás do proxy do servidor online (TRUST_PROXY=1), o IP real vem no X-Forwarded-For
+const ip = req => (process.env.TRUST_PROXY === '1' && String(req.headers['x-forwarded-for'] || '').split(',')[0].trim()) || req.socket.remoteAddress || '';
 
 async function corpo(req) {
   if (!/^application\/json\b/.test(req.headers['content-type'] || '')) throw new A.Erro(415, 'Envie JSON.');
@@ -97,8 +98,9 @@ const ROTAS = [
     json(res, 200, { item });
   }],
 
-  ['GET', /^\/api\/publicacao$/, 'usuario', async ({ res }) => json(res, 200, { ...(await C.lerPublicacao()), destino: process.env.GITHUB_TOKEN && process.env.GITHUB_REPO ? 'github' : 'local' })],
-  ['POST', /^\/api\/publicar$/, 'gerente', async ({ res, u }) => { const r = await C.publicar(u); await A.registrar(u, { nome: 'site' }, 'publicar', `${r.ultima.arquivos.length} arquivos via ${r.ultima.como}`); json(res, 200, r); }],
+  ['GET', /^\/api\/publicacao$/, 'usuario', async ({ res }) => json(res, 200, await C.lerPublicacao())],
+  ['POST', /^\/api\/publicar$/, 'gerente', async ({ res, u }) => { const r = await C.publicar(u); await A.registrar(u, { nome: 'site' }, 'publicar', `${r.ultima.arquivos.length} arquivos via ${r.ultima.como}${r.aviso ? ' (commit local falhou)' : ''}`); json(res, 200, r); }],
+  ['POST', /^\/api\/descartar$/, 'gerente', async ({ res, u }) => { await C.descartar(); await A.registrar(u, { nome: 'site' }, 'descartar', 'alterações não publicadas'); json(res, 200, { ok: true }); }],
 
   ['GET', /^\/api\/usuarios$/, 'admin', async ({ res }) => json(res, 200, { usuarios: await A.listarUsuarios() })],
   ['POST', /^\/api\/usuarios\/([\w-]+)$/, 'admin', async ({ res, u, b, m }) => {
@@ -125,7 +127,9 @@ async function api(req, res, caminho) {
   await fn({ req, res, u, b, m: caminho.match(re) });
 }
 
-function iniciar() {
+async function iniciar() {
+  const aviso = await A.garantirAdmin();   // antes de aceitar conexões, para o primeiro login não chegar antes do admin existir
+  if (aviso) console.log(aviso);
   http.createServer(async (req, res) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'same-origin');
@@ -135,8 +139,11 @@ function iniciar() {
       if (req.method !== 'GET') throw new A.Erro(405, 'Método não permitido.');
       if (caminho === '/' || caminho === '/admin' || caminho === '/admin/usuarios') return await estatico(res, path.join(PASTA, 'public'), 'index.html');
       // Pré-visualização do site (somente leitura), sem expor dados do painel nem arquivos ocultos
+      if (caminho === '/healthz') { res.writeHead(200, { 'Content-Type': 'text/plain' }); return res.end('ok'); }
       if (caminho.startsWith('/site/')) {
         const rel = caminho.slice(6) || 'index.html';
+        const gerado = await C.previa(rel);   // conteudo.js / instagram.js com os rascunhos ainda não publicados
+        if (gerado !== null) { res.writeHead(200, { 'Content-Type': TIPOS['.js'], 'Cache-Control': 'no-store' }); return res.end(gerado); }
         if (rel.split(/[\\/]/).some(s => s.startsWith('.') || ['admin', 'node_modules', 'originais'].includes(s))) throw new A.Erro(404, 'Não encontrado.');
         return await estatico(res, RAIZ, rel.endsWith('/') ? rel + 'index.html' : rel);
       }
@@ -145,9 +152,5 @@ function iniciar() {
       if (!(e instanceof A.Erro)) console.error(e);
       if (!res.headersSent) json(res, e.status || 500, { erro: e instanceof A.Erro ? e.message : 'Erro interno.' });
     }
-  }).listen(PORTA, async () => {
-    console.log(`Painel Roloff em http://localhost:${PORTA}`);
-    const aviso = await A.garantirAdmin();
-    if (aviso) console.log(aviso);
-  });
+  }).listen(PORTA, () => console.log(`Painel Roloff em http://localhost:${PORTA}`));
 }

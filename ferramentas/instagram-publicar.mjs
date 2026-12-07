@@ -56,8 +56,17 @@ export function montarSite(todos, config) {
   };
 }
 
-export async function gravarInstagramJs(site) {
-  await writeFile(P('instagram.js'), `/* Gerado por ferramentas/instagram-publicar.mjs — não edite à mão. */\nwindow.INSTAGRAM = ${JSON.stringify(site)};\n`, 'utf8');
+export const instagramJs = site => `/* Gerado por ferramentas/instagram-publicar.mjs — não edite à mão. */\nwindow.INSTAGRAM = ${JSON.stringify(site)};\n`;
+export async function gravarInstagramJs(site) { await writeFile(P('instagram.js'), instagramJs(site), 'utf8'); }
+
+// Versão sem gravar nada: recebe o conteúdo de posts.json, ajustes.json e categorias.json e devolve os arquivos gerados
+export function gerarInstagram(estado, ajustes, config) {
+  const itens = (estado.itens || []).map(i => aplicarAjustes(structuredClone(i), ajustes));
+  return {
+    posts: JSON.stringify({ ...estado, itens }, null, 2) + '\n',
+    js: instagramJs(montarSite(itens, config)),
+    itens
+  };
 }
 
 // Relê posts.json + ajustes.json, recalcula status e regrava posts.json e instagram.js

@@ -1,0 +1,36 @@
+# Painel de administração no Render (https://render.com) — "New → Blueprint" e escolha este repositório.
+# Precisa do plano pago (Starter) por causa do disco persistente, onde ficam usuários, registro e rascunhos.
+# O site em si continua no GitHub Pages; o painel publica nele por um commit via API do GitHub.
+services:
+  - type: web
+    name: roloff-painel
+    runtime: node
+    plan: starter
+    region: virginia
+    branch: main
+    autoDeploy: true
+    buildCommand: echo "sem dependências para instalar"
+    startCommand: node admin/servidor-admin.mjs
+    healthCheckPath: /healthz
+    disk:
+      name: dados-painel
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: ADMIN_DADOS
+        value: /var/data
+      - key: TRUST_PROXY
+        value: "1"
+      - key: GITHUB_REPO
+        value: joseluisgottschalk/roloff_V2
+      - key: GITHUB_BRANCH
+        value: main
+      # Segredos: o Render pede os valores na criação; nunca vão para o repositório.
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: ADMIN_USER
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false

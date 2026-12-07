@@ -1,7 +1,7 @@
 /*
   Usuários, senhas, sessões e níveis de acesso do painel.
   Senhas: hash argon2id (node:crypto, Node 24.7+) com salt por usuário — nunca em texto puro.
-  Dados em admin/dados/ (fora do Git): usuarios.json e log-admin.json.
+  Dados em admin/dados/ ou em ADMIN_DADOS (fora do Git): usuarios.json e log-admin.json.
 */
 import { argon2, randomBytes, timingSafeEqual, randomUUID } from 'node:crypto';
 import { readFile, writeFile, mkdir, stat } from 'node:fs/promises';
@@ -9,7 +9,8 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const DADOS = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dados');
+// No servidor online, ADMIN_DADOS aponta para o disco persistente (o resto é apagado a cada nova versão)
+export const DADOS = path.resolve(process.env.ADMIN_DADOS || path.join(path.dirname(fileURLToPath(import.meta.url)), 'dados'));
 const ARQ_USUARIOS = path.join(DADOS, 'usuarios.json');
 const ARQ_LOG = path.join(DADOS, 'log-admin.json');
 

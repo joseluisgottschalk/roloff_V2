@@ -53,8 +53,24 @@ Precisa do Node.js 24.7 ou mais novo (hash de senha argon2id nativo). Login por 
 
 - **Primeiro admin**: `ADMIN_USER`/`ADMIN_PASSWORD` no `admin/.env` (usado só se ainda não houver admin) ou `npm run admin:promover -- <usuario>` para promover alguém já cadastrado. Depois, troque a senha no painel e apague as linhas do `.env`.
 - **Produtos**: só posts **aprovados** vão para o site (exceto os com hashtag `#roloff…` da aba, que o cliente já marcou, e os vinculados a uma foto do site).
-- **Publicar**: com `GITHUB_TOKEN` + `GITHUB_REPO` no `.env`, faz um commit direto no GitHub; sem eles, faz um commit local (`GIT_BIN`) para enviar pelo GitHub Desktop.
-- Usuários (com hash de senha) e o registro ficam em `admin/dados/`, fora do Git. O painel não funciona no GitHub Pages: ele precisa rodar num computador ou servidor com Node.
+- **Rascunho e publicação**: o que se edita fica como rascunho (a pré-visualização do painel já mostra) até alguém com nível Gerente clicar em **Publicar**. Com `GITHUB_TOKEN` + `GITHUB_REPO`, publicar faz um commit direto no GitHub. Sem eles, grava os arquivos e faz um commit local (`GIT_BIN`), que depois é enviado pelo GitHub Desktop.
+- Usuários (com hash de senha), registro e rascunhos ficam em `admin/dados/` (ou em `ADMIN_DADOS`), fora do Git. O painel não funciona no GitHub Pages: ele precisa rodar num servidor com Node.
+
+### Colocar o painel online (Render)
+
+O site continua no GitHub Pages; só o painel vai para o [Render](https://render.com). Custo: plano Starter com disco de 1 GB, cerca de US$ 7,25/mês. O disco é necessário porque o Render apaga o resto a cada nova versão.
+
+1. **Token do GitHub**: GitHub → Settings → Developer settings → *Fine-grained tokens* → *Generate new token*.
+   - *Repository access*: **Only select repositories** → este repositório.
+   - *Permissions → Contents*: **Read and write**.
+   - Validade: 1 ano. Anote quando vence: sem token válido, o botão Publicar dá erro.
+2. **Render**: crie a conta, conecte o GitHub e vá em **New → Blueprint** → escolha este repositório. O `render.yaml` já configura tudo e o Render pede três valores:
+   - `GITHUB_TOKEN`: o token do passo 1;
+   - `ADMIN_USER` e `ADMIN_PASSWORD`: o primeiro administrador.
+3. Abra o endereço `https://roloff-painel.onrender.com` (ou o que o Render mostrar), entre e **troque a senha** em "Minha senha". Depois apague `ADMIN_PASSWORD` em Render → Environment. Os usuários ficam no disco; a variável só é usada enquanto não existe nenhum admin.
+4. (Opcional) Endereço próprio, como `painel.roloff.com.br`: Render → Settings → Custom Domains, e um registro CNAME no DNS do domínio.
+
+A cada publicação (e a cada post importado do Instagram) o Render reinstala o painel sozinho. Rascunhos e usuários continuam no disco.
 
 ## Ver localmente
 
@@ -79,6 +95,7 @@ catalogo.js                abas e fotos (gerado pelo script)
 conteudo/site.json, conteudo.js   contato, quem somos e linhas (gerados pelo painel)
 instagram.js, instagram/   produtos do Instagram (sincronização + aprovações do painel)
 admin/                     painel de administração (servidor Node + tela)
+render.yaml                configuração do painel no Render
 img/catalogo/<aba>/        fotos tratadas (+ thumb/)
 img/logo.png               placa de madeira do logo
 ferramentas/gerar-catalogo.ps1   gera o catálogo a partir das pastas

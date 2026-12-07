@@ -1,26 +1,41 @@
 /*
-  Conteúdo editável do site (conteudo/site.json → conteudo.js) e aprovação de produtos do Instagram
-  (instagram/ajustes.json → instagram/posts.json + instagram.js).
+  Conteúdo editável do site e aprovação de produtos do Instagram.
+
+  As edições ficam em RASCUNHO (dentro de ADMIN_DADOS, que no servidor online é o disco persistente) e só mudam
+  o site ao publicar. Rascunhos guardados: conteudo/site.json e instagram/ajustes.json. Os arquivos derivados
+  (conteudo.js, instagram/posts.json, instagram.js) são gerados na hora: para a pré-visualização e na publicação.
+
+  Publicar:
+    com GITHUB_TOKEN + GITHUB_REPO → um commit direto no GitHub, gerado a partir da versão mais nova do repositório
+                                     (o GitHub Pages atualiza o site; o servidor online reinstala a nova versão)
+    sem token                      → grava os arquivos na pasta do site e faz commit no Git local (GIT_BIN)
 */
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { execFile } from 'node:child_process';
 import path from 'node:path';
-import { P, RAIZ, lerJson, gravarJson, reaplicar } from '../ferramentas/instagram-publicar.mjs';
-import { Erro } from './auth.mjs';
+import { P, RAIZ, lerJson, gravarJson, gerarInstagram } from '../ferramentas/instagram-publicar.mjs';
+import { Erro, DADOS } from './auth.mjs';
 
-const ARQ_SITE = P('conteudo', 'site.json');
-const ARQ_ESTADO = path.join(RAIZ, 'admin', 'dados', 'publicacao.json');
+const RASCUNHO = path.join(DADOS, 'rascunho');
+const ARQ_ESTADO = path.join(DADOS, 'publicacao.json');
+const SITE = 'conteudo/site.json', AJUSTES = 'instagram/ajustes.json';
+const rasc = rel => path.join(RASCUNHO, rel);
+
+const lerFonte = async rel => lerJson(existsSync(rasc(rel)) ? rasc(rel) : P(rel), rel === AJUSTES ? {} : undefined);
+async function gravarRascunho(rel, dados) { await mkdir(path.dirname(rasc(rel)), { recursive: true }); await gravarJson(rasc(rel), dados); }
+export const pendentes = () => [SITE, AJUSTES].filter(rel => existsSync(rasc(rel)));
+export const modoGitHub = () => !!(process.env.GITHUB_TOKEN && process.env.GITHUB_REPO);
 
 /* ---------- catálogo (abas vindas das pastas de fotos) ---------- */
 export async function lerCatalogo() {
   const js = await readFile(P('catalogo.js'), 'utf8');
-  const i = js.indexOf('['), f = js.lastIndexOf(']');
-  return JSON.parse(js.slice(i, f + 1));
+  return JSON.parse(js.slice(js.indexOf('['), js.lastIndexOf(']') + 1));
 }
 
 /* ---------- conteúdo do site ---------- */
-export const lerConteudo = () => lerJson(ARQ_SITE);
+export const lerConteudo = () => lerFonte(SITE);
+export const conteudoJs = site => `/* Gerado pelo painel de administração (admin/) a partir de conteudo/site.json — não edite à mão. */\nwindow.SITE = ${JSON.stringify(site)};\n`;
 
 const texto = (v, max, obrig) => {
   const s = typeof v === 'string' ? v.trim() : '';
@@ -61,25 +76,26 @@ export async function validarLinhas(linhas) {
 export async function salvarConteudo(parte, valor) {
   const site = await lerConteudo();
   site[parte] = valor;
-  await gravarJson(ARQ_SITE, site);
-  await writeFile(P('conteudo.js'), `/* Gerado pelo painel de administração (admin/) a partir de conteudo/site.json — não edite à mão. */\nwindow.SITE = ${JSON.stringify(site)};\n`, 'utf8');
-  await marcarPendente(['conteudo/site.json', 'conteudo.js']);
+  await gravarRascunho(SITE, site);
   return site;
 }
 
 /* ---------- produtos do Instagram ---------- */
-export async function listarProdutos() {
+async function produtosAtuais() {
   const estado = await lerJson(P('instagram', 'posts.json'), { itens: [] });
   const cfg = await lerJson(P('instagram', 'categorias.json'));
-  return { atualizado: estado.atualizado, abas: cfg.abas.map(({ id, nome }) => ({ id, nome })), itens: estado.itens.map(({ legenda, idApi, hashtags, ...i }) => ({ ...i, legenda })) };
+  return { estado, cfg, ger: gerarInstagram(estado, await lerFonte(AJUSTES), cfg) };
+}
+export async function listarProdutos() {
+  const { estado, cfg, ger } = await produtosAtuais();
+  return { atualizado: estado.atualizado, abas: cfg.abas.map(({ id, nome }) => ({ id, nome })), itens: ger.itens.map(({ idApi, hashtags, ...i }) => i) };
 }
 
 export async function decidirProduto(codigo, { acao, aba, nome, vinculo }) {
-  const estado = await lerJson(P('instagram', 'posts.json'), { itens: [] });
-  const item = estado.itens.find(i => i.codigo === codigo);
+  const { cfg, ger } = await produtosAtuais();
+  const item = ger.itens.find(i => i.codigo === codigo);
   if (!item) throw new Erro(404, 'Post não encontrado.');
-  const cfg = await lerJson(P('instagram', 'categorias.json'));
-  const aj = await lerJson(P('instagram', 'ajustes.json'), {});
+  const aj = await lerFonte(AJUSTES);
   for (const k of ['aprovar', 'ignorar']) aj[k] = (aj[k] || []).filter(c => c !== codigo);
   for (const k of ['aba', 'nome', 'vincular']) aj[k] ||= {};
 
@@ -99,67 +115,97 @@ export async function decidirProduto(codigo, { acao, aba, nome, vinculo }) {
     } else delete aj.vincular[codigo];
   }
   if (acao === 'aprovar') {
-    const abaFinal = aj.aba[codigo] || item.abaSugerida;
-    if (!abaFinal && !aj.vincular[codigo]) throw new Erro(400, 'Escolha a aba (ou a peça do site) antes de aprovar.');
+    if (!(aj.aba[codigo] || item.abaSugerida) && !aj.vincular[codigo]) throw new Erro(400, 'Escolha a aba (ou a peça do site) antes de aprovar.');
     aj.aprovar.push(codigo);
   } else if (acao === 'rejeitar') aj.ignorar.push(codigo);
   else if (acao !== 'pendente') throw new Erro(400, 'Ação inválida.');
 
-  await gravarJson(P('instagram', 'ajustes.json'), aj);
-  const todos = await reaplicar();
-  await marcarPendente(['instagram/ajustes.json', 'instagram/posts.json', 'instagram.js']);
-  return todos.find(i => i.codigo === codigo);
+  await gravarRascunho(AJUSTES, aj);
+  return (await produtosAtuais()).ger.itens.find(i => i.codigo === codigo);
+}
+
+/* ---------- pré-visualização (gera os arquivos do site com os rascunhos) ---------- */
+export async function previa(arquivo) {
+  if (arquivo === 'conteudo.js') return conteudoJs(await lerConteudo());
+  if (arquivo === 'instagram.js') return (await produtosAtuais()).ger.js;
+  return null;
 }
 
 /* ---------- publicação ---------- */
-export const lerPublicacao = () => lerJson(ARQ_ESTADO, { pendentes: [], ultima: null });
-async function marcarPendente(arquivos) {
-  const e = await lerPublicacao();
-  e.pendentes = [...new Set([...e.pendentes, ...arquivos])];
-  await mkdir(path.dirname(ARQ_ESTADO), { recursive: true });
-  await gravarJson(ARQ_ESTADO, e);
+export async function lerPublicacao() {
+  const e = await lerJson(ARQ_ESTADO, {});
+  return { pendentes: pendentes(), ultima: e.ultima || null, destino: modoGitHub() ? 'github' : 'local' };
 }
 
-// Com GITHUB_TOKEN + GITHUB_REPO: um commit direto no GitHub (o Pages atualiza em ~1 min).
-// Sem token: commit no Git local (GIT_BIN), e alguém envia com o GitHub Desktop.
+export async function descartar() {
+  await rm(RASCUNHO, { recursive: true, force: true });
+}
+
 export async function publicar(autor) {
-  const e = await lerPublicacao();
-  if (!e.pendentes.length) throw new Erro(400, 'Não há alterações para publicar.');
+  const pend = pendentes();
+  if (!pend.length) throw new Erro(400, 'Não há alterações para publicar.');
   const msg = `Painel: alterações de conteúdo por ${autor.usuario}`;
-  const { GITHUB_TOKEN, GITHUB_REPO, GITHUB_BRANCH = 'main' } = process.env;
-  let como;
-  if (GITHUB_TOKEN && GITHUB_REPO) { await commitGitHub(GITHUB_REPO, GITHUB_BRANCH, GITHUB_TOKEN, e.pendentes, msg); como = 'github'; }
-  else { await commitLocal(e.pendentes, msg); como = 'local'; }
-  const r = { pendentes: [], ultima: { em: new Date().toISOString(), por: autor.usuario, arquivos: e.pendentes, como } };
-  await gravarJson(ARQ_ESTADO, r);
-  return r;
+  const gh = modoGitHub() ? github() : null;
+  // base: versão mais nova no GitHub (pode ter mudado depois que este servidor subiu) ou a pasta local
+  const base = async rel => gh ? (await gh.lerArquivo(rel)) ?? await readFile(P(rel), 'utf8') : readFile(P(rel), 'utf8');
+
+  const arquivos = {};
+  if (pend.includes(SITE)) {
+    const site = await lerConteudo();
+    arquivos[SITE] = JSON.stringify(site, null, 2) + '\n';
+    arquivos['conteudo.js'] = conteudoJs(site);
+  }
+  if (pend.includes(AJUSTES)) {
+    const aj = await lerFonte(AJUSTES);
+    const ger = gerarInstagram(JSON.parse(await base('instagram/posts.json')), aj, JSON.parse(await base('instagram/categorias.json')));
+    arquivos[AJUSTES] = JSON.stringify(aj, null, 2) + '\n';
+    arquivos['instagram/posts.json'] = ger.posts;
+    arquivos['instagram.js'] = ger.js;
+  }
+
+  if (gh) await gh.commit(arquivos, msg);
+  // grava também na pasta do site: a pré-visualização fica certa até a próxima instalação
+  for (const [rel, conteudo] of Object.entries(arquivos)) { await mkdir(path.dirname(P(rel)), { recursive: true }); await writeFile(P(rel), conteudo, 'utf8'); }
+  let aviso = null;
+  if (!gh) { try { await commitLocal(Object.keys(arquivos), msg); } catch (e) { aviso = `Arquivos gravados, mas o commit falhou (${e.message}). Faça o commit pelo GitHub Desktop.`; } }
+
+  await descartar();
+  const ultima = { em: new Date().toISOString(), por: autor.usuario, arquivos: Object.keys(arquivos), como: gh ? 'github' : 'local' };
+  await gravarJson(ARQ_ESTADO, { ultima });
+  return { ultima, aviso };
 }
 
-async function commitGitHub(repo, branch, token, arquivos, msg) {
-  const api = async (metodo, caminho, corpo) => {
-    const r = await fetch(`https://api.github.com/repos/${repo}/${caminho}`, {
+function github() {
+  const { GITHUB_TOKEN: token, GITHUB_REPO: repo, GITHUB_BRANCH: branch = 'main', GITHUB_API: raiz = 'https://api.github.com' } = process.env;
+  const api = async (metodo, caminho, corpo, accept = 'application/vnd.github+json') => {
+    const r = await fetch(`${raiz}/repos/${repo}/${caminho}`, {
       method: metodo, body: corpo && JSON.stringify(corpo),
-      headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'roloff-painel' }
+      headers: { Authorization: `Bearer ${token}`, Accept: accept, 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'roloff-painel', ...(corpo ? { 'Content-Type': 'application/json' } : {}) }
     });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Erro(502, `GitHub respondeu ${r.status}: ${j.message || 'erro'}`);
-    return j;
+    if (r.status === 404 && metodo === 'GET' && caminho.startsWith('contents/')) return null;
+    const t = await r.text();
+    if (!r.ok) { let m = t; try { m = JSON.parse(t).message; } catch {} throw new Erro(502, `GitHub respondeu ${r.status}: ${m || 'erro'}`); }
+    return accept.endsWith('raw+json') ? t : JSON.parse(t || '{}');
   };
-  const ref = await api('GET', `git/ref/heads/${branch}`);
-  const base = await api('GET', `git/commits/${ref.object.sha}`);
-  const tree = [];
-  for (const a of arquivos) {
-    if (!existsSync(P(a))) continue;
-    const blob = await api('POST', 'git/blobs', { content: (await readFile(P(a))).toString('base64'), encoding: 'base64' });
-    tree.push({ path: a, mode: '100644', type: 'blob', sha: blob.sha });
-  }
-  const novaArvore = await api('POST', 'git/trees', { base_tree: base.tree.sha, tree });
-  const commit = await api('POST', 'git/commits', { message: msg, tree: novaArvore.sha, parents: [ref.object.sha] });
-  await api('PATCH', `git/refs/heads/${branch}`, { sha: commit.sha });
+  return {
+    lerArquivo: rel => api('GET', `contents/${rel.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(branch)}`, null, 'application/vnd.github.raw+json'),
+    async commit(arquivos, msg) {
+      const ref = await api('GET', `git/ref/heads/${branch}`);
+      const atual = await api('GET', `git/commits/${ref.object.sha}`);
+      const tree = [];
+      for (const [rel, conteudo] of Object.entries(arquivos)) {
+        const blob = await api('POST', 'git/blobs', { content: Buffer.from(conteudo, 'utf8').toString('base64'), encoding: 'base64' });
+        tree.push({ path: rel, mode: '100644', type: 'blob', sha: blob.sha });
+      }
+      const arvore = await api('POST', 'git/trees', { base_tree: atual.tree.sha, tree });
+      const commit = await api('POST', 'git/commits', { message: msg, tree: arvore.sha, parents: [ref.object.sha] });
+      await api('PATCH', `git/refs/heads/${branch}`, { sha: commit.sha });   // falha se outro commit entrou no meio (sem force)
+    }
+  };
 }
 
 function commitLocal(arquivos, msg) {
   const git = process.env.GIT_BIN || 'git';
-  const rodar = args => new Promise((ok, falha) => execFile(git, args, { cwd: RAIZ }, (e, out, err) => e ? falha(new Erro(500, `Git: ${(err || e.message).trim()}`)) : ok(out)));
+  const rodar = args => new Promise((ok, falha) => execFile(git, args, { cwd: RAIZ }, (e, out, err) => e ? falha(new Error((err || e.message).trim())) : ok(out)));
   return rodar(['add', '--', ...arquivos]).then(() => rodar(['commit', '-m', msg, '--', ...arquivos]));
 }

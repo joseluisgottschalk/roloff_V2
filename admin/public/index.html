@@ -394,15 +394,22 @@ TELAS.publicar = async main => {
   main.innerHTML = topo('Publicar no site', 'As alterações ficam salvas aqui e só vão para o site quando você publica.') + soLeitura('gerente') +
     `<div class="caixa">
       ${p.pendentes.length ? `<p><b>${p.pendentes.length}</b> ${p.pendentes.length === 1 ? 'arquivo alterado' : 'arquivos alterados'} desde a última publicação:</p><ul>${p.pendentes.map(a => `<li>${esc(NOME_ARQ[a] || a)} <span class="dica">${esc(a)}</span></li>`).join('')}</ul>` : '<p class="msg info">Nenhuma alteração esperando publicação.</p>'}
-      <p class="dica">${p.destino === 'github' ? 'Publicação direta no GitHub: o site atualiza em cerca de 1 minuto.' : 'Publicação local: cria um commit no computador do painel. Depois, clique em “Push origin” no GitHub Desktop.'}</p>
+      <p class="dica">${p.destino === 'github' ? 'Publica direto no GitHub: o site atualiza em cerca de 1 minuto, e o painel reinicia sozinho com a nova versão.' : 'Publicação local: cria um commit no computador do painel. Depois, clique em “Push origin” no GitHub Desktop.'}</p>
       ${p.ultima ? `<p class="dica">Última publicação: ${dataBR(p.ultima.em)} por ${esc(p.ultima.por)}.</p>` : ''}
       <p class="msg" id="pub-msg" hidden></p>
-      <div class="acoes"><a class="btn btn--sec" href="/site/index.html" target="_blank">Pré-visualizar o site ↗</a>${pode('gerente') ? `<button class="btn" id="pub"${p.pendentes.length ? '' : ' disabled'}>Publicar agora</button>` : ''}</div>
+      <div class="acoes"><a class="btn btn--sec" href="/site/index.html" target="_blank">Pré-visualizar o site (com as alterações) ↗</a>${pode('gerente') && p.pendentes.length ? `<button class="btn" id="pub">Publicar agora</button><button class="btn btn--bad" id="descartar">Descartar alterações</button>` : ''}</div>
     </div>`;
   const b = $('#pub'); if (b) b.onclick = async () => {
     b.disabled = true; aviso($('#pub-msg'), 'Publicando…', 'info');
-    try { const r = await api('POST', '/api/publicar', {}); toast(r.ultima.como === 'github' ? 'Publicado! O site atualiza em ~1 minuto.' : 'Commit criado. Envie com “Push origin” no GitHub Desktop.'); ir('publicar'); }
-    catch (er) { aviso($('#pub-msg'), er.message); b.disabled = false; }
+    try {
+      const r = await api('POST', '/api/publicar', {});
+      if (r.aviso) toast(r.aviso, 'erro'); else toast(r.ultima.como === 'github' ? 'Publicado! O site atualiza em cerca de 1 minuto.' : 'Commit criado. Envie com “Push origin” no GitHub Desktop.');
+      ir('publicar');
+    } catch (er) { aviso($('#pub-msg'), er.message); b.disabled = false; }
+  };
+  const d = $('#descartar'); if (d) d.onclick = async () => {
+    if (!confirm('Descartar todas as alterações ainda não publicadas? Isso não pode ser desfeito.')) return;
+    try { await api('POST', '/api/descartar', {}); toast('Alterações descartadas.'); ir('publicar'); } catch (er) { aviso($('#pub-msg'), er.message); }
   };
 };
 
