@@ -18,6 +18,11 @@
     "citacao": "Este espaço foi feito para você. Entre e fique à vontade!",
     "area": "1.000 m²"
   },
+  "banner": [
+    { "img": "img/hero/esquerda-balanco-pergolado.jpg", "foco": "53% 50%", "alt": "Balanço com pergolado em madeira maciça" },
+    { "img": "img/catalogo/conjuntos-bancos-de-jardim/conjuntos-bancos-de-jardim-16.jpg", "foco": "50% 50%", "alt": "Conjunto de bancos e mesa de centro de jardim" },
+    { "img": "img/hero/direita-aparador.jpg", "foco": "38% 50%", "alt": "Aparador de madeira com gavetas e portas" }
+  ],
   "ambientes": [
     { "id": "externo", "nome": "Externo", "titulo": "Para áreas externas", "descricao": "Peças robustas em madeira maciça para jardins, varandas e áreas de piscina da Serra." },
     { "id": "interno", "nome": "Interno", "titulo": "Para ambientes internos", "descricao": "Mesas, aparadores e peças em madeira orgânica para dentro de casa." }
