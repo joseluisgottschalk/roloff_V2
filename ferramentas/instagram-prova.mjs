@@ -11,13 +11,17 @@
     2. npm run instagram:prova
 */
 
-const API = 'https://graph.instagram.com';
 const token = (process.env.IG_TOKEN || '').trim();
 
 if (!token) {
   console.error('Sem token. Crie o arquivo instagram/.env com a linha IG_TOKEN=... e rode de novo.');
   process.exit(1);
 }
+
+// Token "IG..." = login do Instagram (graph.instagram.com, conta = me).
+// Token "EAA..." = login unificado/Facebook (graph.facebook.com, conta = IG_USER_ID ou achada pelas Páginas).
+const loginInstagram = token.startsWith('IG');
+const API = loginInstagram ? 'https://graph.instagram.com' : 'https://graph.facebook.com/v21.0';
 
 const esconder = s => String(s).split(token).join('***');
 
@@ -37,11 +41,22 @@ let falhas = 0;
 const conferir = (b, t) => { ok(b, t); if (!b) falhas++; };
 
 try {
-  const eu = await api('me', 'user_id,username,account_type,media_count');
-  console.log(`\nConta: @${eu.username} · tipo ${eu.account_type || '?'} · ${eu.media_count ?? '?'} posts\n`);
+  let conta = 'me';
+  if (!loginInstagram) {
+    conta = (process.env.IG_USER_ID || '').trim();
+    if (!conta) {
+      const paginas = await api('me/accounts', 'name,instagram_business_account{id,username}');
+      const ig = (paginas.data || []).map(p => p.instagram_business_account).find(Boolean);
+      if (!ig) throw new Error('O token não enxerga nenhuma conta do Instagram ligada a uma Página. Ponha IG_USER_ID=... no instagram/.env.');
+      conta = ig.id;
+    }
+  }
+  const eu = await api(conta, loginInstagram ? 'user_id,username,account_type,media_count' : 'id,username,media_count');
+  if (!loginInstagram) eu.account_type = 'BUSINESS'; // pela API do Facebook só existem contas profissionais
+  console.log(`\nConta: @${eu.username} · tipo ${eu.account_type || '?'} · ${eu.media_count ?? '?'} posts · via ${loginInstagram ? 'login do Instagram' : 'login unificado'}\n`);
   conferir(['BUSINESS', 'MEDIA_CREATOR'].includes(eu.account_type), 'conta profissional (Comercial ou Criador)');
 
-  const lista = await api('me/media', 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp,children{id,media_type,media_url,thumbnail_url}');
+  const lista = await api(`${conta}/media`, 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp,children{id,media_type,media_url,thumbnail_url}');
   const posts = lista.data || [];
   conferir(posts.length > 0, `lista de posts (${posts.length} na primeira página${lista.paging?.next ? ', há mais páginas' : ''})`);
 
