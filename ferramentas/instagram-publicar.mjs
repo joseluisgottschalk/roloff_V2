@@ -47,7 +47,7 @@ export function aplicarAjustes(item, ajustes) {
 export function montarSite(todos, config) {
   return {
     atualizado: new Date().toISOString(),
-    abas: config.abas.map(({ id, nome }) => ({ id, nome })),
+    abas: config.abas.map(({ id, nome, ambiente }) => ({ id, nome, ambiente: ambiente || 'externo' })),
     itens: todos.filter(i => i.status === 'aprovado').map(i => ({
       codigo: i.codigo, link: i.link, data: i.data, tipo: i.tipo, aba: i.aba, vinculo: i.vinculo,
       nome: i.nomeExibido, descricao: i.descricao, destaques: i.destaques, medidas: i.medidas,

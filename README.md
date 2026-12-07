@@ -33,7 +33,9 @@ O script redimensiona as fotos (1600 px + miniatura de 800 px), aplica um ajuste
 WhatsApp Image 2026-12-05 at 10.55.57.jpeg = Balanço Pergolado com Floreira
 ```
 
-**Contato, Quem somos e linhas** (nome, descrição, capa, ordem e visibilidade de cada aba) são editados no **painel de administração** e ficam em `conteudo/site.json` → `conteudo.js`. As fotos do topo e do "Quem somos" continuam nas constantes `HERO` e `SOBRE` do `index.html`.
+**Ambientes** (Externo e Interno, com nome, título e descrição): cada linha pertence a um deles. Quando os dois têm peças, o site mostra a escolha Externo/Interno na barra de abas e separa "Nossas linhas" em dois blocos. Com um ambiente só, o site fica como antes.
+
+**Contato, Quem somos, ambientes e linhas** (nome, descrição, capa, ordem, visibilidade e ambiente de cada aba) são editados no **painel de administração** e ficam em `conteudo/site.json` → `conteudo.js`. As fotos do topo e do "Quem somos" continuam nas constantes `HERO` e `SOBRE` do `index.html`.
 
 ## Painel de administração
 

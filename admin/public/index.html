@@ -96,6 +96,8 @@ main{padding:26px clamp(16px,3vw,40px) 60px;min-width:0}
 .fotos-escolha button[aria-pressed=true]{border-color:var(--amber)}
 .fotos-escolha img{width:100%;height:100%;object-fit:cover}
 .lista{display:grid;gap:12px;max-width:900px}
+.amb-caixa{max-width:none;background:transparent}
+.amb-caixa .linha{background:var(--bg)}
 
 /* tabelas */
 table{width:100%;border-collapse:collapse;font-size:14px}
@@ -154,7 +156,7 @@ dialog form{display:grid;gap:14px}
     <button data-tela="produtos">Produtos <small id="n-pend"></small></button>
     <button data-tela="contato">Contato</button>
     <button data-tela="quem-somos">Quem somos</button>
-    <button data-tela="linhas">Linhas</button>
+    <button data-tela="linhas">Ambientes e linhas</button>
     <button data-tela="publicar">Publicar <small id="n-pub"></small></button>
     <div class="sep" data-nivel="admin"></div>
     <button data-tela="usuarios" data-nivel="admin">Usuários</button>
@@ -352,37 +354,53 @@ TELAS['quem-somos'] = async main => {
 TELAS.linhas = async main => {
   const [{ site, catalogo }, prods] = await Promise.all([api('GET', '/api/conteudo'), api('GET', '/api/produtos')]);
   // junta as linhas salvas com as abas das pastas de fotos e as abas novas do Instagram
-  const linhas = site.linhas.map(l => ({ ...l }));
-  for (const c of catalogo) if (!linhas.some(l => l.id === c.id)) linhas.push({ id: c.id, nome: c.nome, descricao: '', capa: 1, visivel: true });
-  for (const a of prods.abas) if (!linhas.some(l => l.id === a.id)) linhas.push({ id: a.id, nome: a.nome, descricao: '', capa: 1, visivel: true });
+  const ambPadrao = id => prods.abas.find(a => a.id === id)?.ambiente || 'externo';
+  const linhas = site.linhas.map(l => ({ ...l, ambiente: l.ambiente || ambPadrao(l.id) }));
+  for (const c of catalogo) if (!linhas.some(l => l.id === c.id)) linhas.push({ id: c.id, nome: c.nome, descricao: '', capa: 1, visivel: true, ambiente: ambPadrao(c.id) });
+  for (const a of prods.abas) if (!linhas.some(l => l.id === a.id)) linhas.push({ id: a.id, nome: a.nome, descricao: '', capa: 1, visivel: true, ambiente: ambPadrao(a.id) });
+  const ambientes = (site.ambientes || [
+    { id: 'externo', nome: 'Externo', titulo: 'Para áreas externas', descricao: '' },
+    { id: 'interno', nome: 'Interno', titulo: 'Para ambientes internos', descricao: '' }]).map(a => ({ ...a }));
   const fotos = id => catalogo.find(c => c.id === id)?.itens || [];
   const qtdInsta = id => prods.itens.filter(i => i.status === 'aprovado' && i.aba === id && !i.vinculo && i.fotos.some(f => f.arquivo)).length;
   const d = dis('gerente');
+  const vizinho = (i, passo) => { for (let j = i + passo; j >= 0 && j < linhas.length; j += passo) if (linhas[j].ambiente === linhas[i].ambiente) return j; return -1; };
+  const cartao = (l, i) => { const fs = fotos(l.id), capa = fs[Math.min(l.capa, fs.length) - 1], n = fs.length + qtdInsta(l.id);
+    return `<div class="linha" data-i="${i}">
+      <button class="capa" data-capa${d} title="Trocar a capa">${capa ? `<img src="/site/img/catalogo/${l.id}/thumb/${capa.id}.jpg" alt="">` : ''}<span>${capa ? 'Trocar capa' : 'Sem fotos'}</span></button>
+      <div class="campos">
+        <div class="g2"><label>Nome<input data-k="nome" value="${esc(l.nome)}" maxlength="80"${d}></label>
+          <label>Ambiente<select data-k="ambiente"${d}>${ambientes.map(a => `<option value="${a.id}"${a.id === l.ambiente ? ' selected' : ''}>${esc(a.nome)}</option>`).join('')}</select></label></div>
+        <label>Descrição<textarea data-k="descricao" rows="2" maxlength="300" style="min-height:60px"${d}>${esc(l.descricao)}</textarea></label>
+        <label style="flex-direction:row;display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" data-k="visivel"${l.visivel ? ' checked' : ''}${d}> Mostrar no site <span class="dica">(${n} ${n === 1 ? 'peça' : 'peças'}${n ? '' : ' — só aparece quando tiver peças'})</span></label>
+        <div class="fotos-escolha" data-escolha hidden>${fs.map((it, k) => `<button type="button" data-n="${k + 1}" aria-pressed="${k + 1 === l.capa}"><img src="/site/img/catalogo/${l.id}/thumb/${it.id}.jpg" alt="${esc(it.t)}" loading="lazy"></button>`).join('')}</div>
+      </div>
+      <div class="ord"><button class="btn btn--sec btn--sm" data-mover="-1"${vizinho(i, -1) < 0 ? ' disabled' : ''}${d} aria-label="Subir">↑</button><button class="btn btn--sec btn--sm" data-mover="1"${vizinho(i, 1) < 0 ? ' disabled' : ''}${d} aria-label="Descer">↓</button></div>
+    </div>`; };
   const desenhar = () => {
-    main.innerHTML = topo('Linhas de produtos', 'Abas e capas de “Nossas linhas”. A ordem aqui é a ordem no site.') + soLeitura('gerente') +
-      `<div class="lista">${linhas.map((l, i) => { const fs = fotos(l.id), capa = fs[Math.min(l.capa, fs.length) - 1], n = fs.length + qtdInsta(l.id);
-        return `<div class="linha" data-i="${i}">
-          <button class="capa" data-capa${d} title="Trocar a capa">${capa ? `<img src="/site/img/catalogo/${l.id}/thumb/${capa.id}.jpg" alt="">` : ''}<span>${capa ? 'Trocar capa' : 'Sem fotos'}</span></button>
-          <div class="campos">
-            <div class="g2"><label>Nome<input data-k="nome" value="${esc(l.nome)}" maxlength="80"${d}></label>
-              <label style="align-self:end;flex-direction:row;display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" data-k="visivel"${l.visivel ? ' checked' : ''}${d}> Mostrar no site <span class="dica">(${n} ${n === 1 ? 'peça' : 'peças'}${n ? '' : ' — só aparece quando tiver peças'})</span></label></div>
-            <label>Descrição<textarea data-k="descricao" rows="2" maxlength="300" style="min-height:60px"${d}>${esc(l.descricao)}</textarea></label>
-            <div class="fotos-escolha" data-escolha hidden>${fs.map((it, k) => `<button type="button" data-n="${k + 1}" aria-pressed="${k + 1 === l.capa}"><img src="/site/img/catalogo/${l.id}/thumb/${it.id}.jpg" alt="${esc(it.t)}" loading="lazy"></button>`).join('')}</div>
-          </div>
-          <div class="ord"><button class="btn btn--sec btn--sm" data-mover="-1"${i ? '' : ' disabled'}${d} aria-label="Subir">↑</button><button class="btn btn--sec btn--sm" data-mover="1"${i < linhas.length - 1 ? '' : ' disabled'}${d} aria-label="Descer">↓</button></div>
-        </div>`; }).join('')}
+    main.innerHTML = topo('Ambientes e linhas', 'As linhas ficam separadas em dois ambientes. A ordem aqui é a ordem no site.') + soLeitura('gerente') +
+      `<div class="lista">${ambientes.map((a, k) => `<section class="caixa amb-caixa" data-amb="${k}">
+          <div class="g2"><label>Nome curto (botão no site)<input data-a="nome" value="${esc(a.nome)}" maxlength="30"${d}></label><label>Título<input data-a="titulo" value="${esc(a.titulo)}" maxlength="80"${d}></label></div>
+          <label>Descrição<input data-a="descricao" value="${esc(a.descricao)}" maxlength="300"${d}></label>
+          <div class="lista">${linhas.map((l, i) => l.ambiente === a.id ? cartao(l, i) : '').join('') || '<p class="vazio">Nenhuma linha neste ambiente. Mude o ambiente de uma linha para trazê-la para cá.</p>'}</div>
+        </section>`).join('')}
         <p class="msg" id="lin-msg" hidden></p>
-        ${pode('gerente') ? '<div class="acoes"><button class="btn" id="lin-salvar">Salvar linhas</button></div>' : ''}</div>`;
+        ${pode('gerente') ? '<div class="acoes"><button class="btn" id="lin-salvar">Salvar ambientes e linhas</button></div>' : ''}</div>`;
   };
   desenhar();
-  main.addEventListener('input', e => { const el = e.target.closest('[data-k]'); if (!el) return; const l = linhas[+el.closest('.linha').dataset.i]; l[el.dataset.k] = el.type === 'checkbox' ? el.checked : el.value; });
+  main.addEventListener('input', e => {
+    const ea = e.target.closest('[data-a]'); if (ea) { ambientes[+ea.closest('[data-amb]').dataset.amb][ea.dataset.a] = ea.value; return; }
+    const el = e.target.closest('[data-k]'); if (!el) return;
+    const l = linhas[+el.closest('.linha').dataset.i]; l[el.dataset.k] = el.type === 'checkbox' ? el.checked : el.value;
+    if (el.dataset.k === 'ambiente') desenhar();   // a linha muda de grupo
+  });
   main.addEventListener('click', async e => {
     const lin = e.target.closest('.linha'), i = lin && +lin.dataset.i;
     if (e.target.closest('[data-capa]')) { const tira = lin.querySelector('[data-escolha]'); tira.hidden = !tira.hidden; return; }
     const ft = e.target.closest('[data-n]'); if (ft) { linhas[i].capa = +ft.dataset.n; desenhar(); return; }
-    const mv = e.target.closest('[data-mover]'); if (mv) { const j = i + +mv.dataset.mover; [linhas[i], linhas[j]] = [linhas[j], linhas[i]]; desenhar(); return; }
+    const mv = e.target.closest('[data-mover]'); if (mv) { const j = vizinho(i, +mv.dataset.mover); if (j >= 0) [linhas[i], linhas[j]] = [linhas[j], linhas[i]]; desenhar(); return; }
     if (e.target.id === 'lin-salvar') {
-      try { await api('PUT', '/api/conteudo/linhas', { linhas }); aviso($('#lin-msg'), 'Salvo. Vá em Publicar para enviar ao site.', 'ok'); atualizarContadores(); } catch (er) { aviso($('#lin-msg'), er.message); }
+      try { await api('PUT', '/api/conteudo/linhas', { linhas, ambientes }); aviso($('#lin-msg'), 'Salvo. Vá em Publicar para enviar ao site.', 'ok'); atualizarContadores(); } catch (er) { aviso($('#lin-msg'), er.message); }
     }
   });
 };

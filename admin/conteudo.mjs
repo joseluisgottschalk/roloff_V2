@@ -69,13 +69,22 @@ export async function validarLinhas(linhas) {
     if (!ids.has(l?.id) || vistos.has(l.id)) throw new Erro(400, 'Linha desconhecida ou repetida.');
     vistos.add(l.id);
     const capa = Number.isInteger(l.capa) && l.capa > 0 ? l.capa : 1;
-    return { id: l.id, nome: texto(l.nome, 80, true), descricao: texto(l.descricao, 300), capa, visivel: l.visivel !== false };
+    if (!AMBIENTES.includes(l.ambiente)) throw new Erro(400, 'Escolha o ambiente (externo ou interno) de cada linha.');
+    return { id: l.id, nome: texto(l.nome, 80, true), descricao: texto(l.descricao, 300), capa, visivel: l.visivel !== false, ambiente: l.ambiente };
+  });
+}
+export const AMBIENTES = ['externo', 'interno'];
+export function validarAmbientes(lista) {
+  if (!Array.isArray(lista) || lista.length !== AMBIENTES.length) throw new Erro(400, 'Lista de ambientes inválida.');
+  return AMBIENTES.map(id => {
+    const a = lista.find(x => x?.id === id) || {};
+    return { id, nome: texto(a.nome, 30, true), titulo: texto(a.titulo, 80, true), descricao: texto(a.descricao, 300) };
   });
 }
 
 export async function salvarConteudo(parte, valor) {
   const site = await lerConteudo();
-  site[parte] = valor;
+  if (parte === null) Object.assign(site, valor); else site[parte] = valor;
   await gravarRascunho(SITE, site);
   return site;
 }
@@ -88,7 +97,7 @@ async function produtosAtuais() {
 }
 export async function listarProdutos() {
   const { estado, cfg, ger } = await produtosAtuais();
-  return { atualizado: estado.atualizado, abas: cfg.abas.map(({ id, nome }) => ({ id, nome })), itens: ger.itens.map(({ idApi, hashtags, ...i }) => i) };
+  return { atualizado: estado.atualizado, abas: cfg.abas.map(({ id, nome, ambiente }) => ({ id, nome, ambiente: ambiente || 'externo' })), itens: ger.itens.map(({ idApi, hashtags, ...i }) => i) };
 }
 
 export async function decidirProduto(codigo, { acao, aba, nome, vinculo }) {

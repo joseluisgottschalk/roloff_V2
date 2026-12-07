@@ -75,8 +75,18 @@ header nav a:not(.btn):hover{opacity:1;color:var(--amber)}
 
 /* ---------- abas (uma por pasta de fotos) ---------- */
 .tabs{position:sticky;top:var(--hdr-h);z-index:40;background:rgba(23,17,13,.97);border-block:1px solid var(--line)}
-.tabs .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;height:var(--tabs-h);align-items:center}
-.tabs .wrap::-webkit-scrollbar{display:none}
+.tabs .wrap{display:flex;gap:12px;height:var(--tabs-h);align-items:center}
+.tabs__list{position:relative;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;align-items:center;height:100%;flex:1;min-width:0}
+.tabs__list::-webkit-scrollbar{display:none}
+.amb{flex:none;display:flex;gap:2px;background:var(--card);border-radius:999px;padding:3px}
+.amb[hidden]{display:none}
+.amb button{border:0;background:none;color:var(--muted);padding:8px 16px;border-radius:999px;font:700 14px var(--body);cursor:pointer;white-space:nowrap}
+.amb button:hover{color:var(--ink)}
+.amb button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.amb-bloco+.amb-bloco{margin-top:48px}
+.amb-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.amb-head h3{font-size:clamp(26px,2.8vw,36px);margin-top:8px}
+.amb-head p{margin:0;color:var(--muted);max-width:52ch}
 .tab{flex:none;display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;color:var(--muted);font:500 15px var(--body);padding:10px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .tab small{font-size:12px;background:var(--card);color:var(--muted);border-radius:999px;padding:1px 8px}
 .tab:hover{color:var(--ink);background:var(--card)}
@@ -184,6 +194,8 @@ footer img{height:44px;width:auto}
 }
 @media (max-width:640px){
   :root{--tabs-h:58px}
+  .tabs .wrap{gap:8px}
+  .amb button{padding:7px 11px;font-size:13px}
   .hero .panes{grid-template-columns:1fr}
   .hero .pane:not(:nth-child(2)){display:none}
   .grid{grid-template-columns:repeat(2,1fr);gap:10px}
@@ -225,12 +237,12 @@ footer img{height:44px;width:auto}
   </div>
 </section>
 
-<nav class="tabs" aria-label="Linhas de produtos"><div class="wrap" id="tabs" role="tablist"></div></nav>
+<nav class="tabs" aria-label="Linhas de produtos"><div class="wrap"><div class="amb" id="amb" role="group" aria-label="Ambiente" hidden></div><div class="tabs__list" id="tabs" role="tablist"></div></div></nav>
 
 <section id="linhas">
   <div class="wrap">
-    <div class="sh" data-reveal><div><span class="kicker">Nossas linhas</span><h2>Feito para viver ao ar livre</h2></div><p>Peças robustas em madeira maciça, pensadas para jardins, varandas e áreas de piscina da Serra.</p></div>
-    <div class="lines" id="lines"></div>
+    <div class="sh" data-reveal><div><span class="kicker">Nossas linhas</span><h2 id="linhas-titulo">Feito para viver ao ar livre</h2></div><p id="linhas-desc">Peças robustas em madeira maciça, pensadas para jardins, varandas e áreas de piscina da Serra.</p></div>
+    <div id="lines"></div>
   </div>
 </section>
 
@@ -385,7 +397,7 @@ for (const p of IG.itens) {
 const linha = id => LIN.find(l => l.id === id);
 const ordem = id => { const i = LIN.findIndex(l => l.id === id); return i < 0 ? 999 : i; };
 const CATS = TODAS.filter(c => c.itens.length && (linha(c.id) || {}).visivel !== false)
-  .map(c => ({ ...c, nome: (linha(c.id) || {}).nome || c.nome }))
+  .map(c => ({ ...c, nome: (linha(c.id) || {}).nome || c.nome, amb: (linha(c.id) || {}).ambiente || (IG.abas.find(a => a.id === c.id) || {}).ambiente || 'externo' }))
   .sort((a, b) => ordem(a.id) - ordem(b.id));
 const TEXTOS = id => linha(id) ? linha(id).descricao : (TEXTOS_PADRAO[id] || '');
 const CAPA = id => linha(id) ? linha(id).capa : (CAPAS_PADRAO[id] || 1);
@@ -406,23 +418,44 @@ $('#panes').innerHTML = HERO.map(([c, n], i) => { const f = foto(c, n); return f
 $('#stack').innerHTML = SOBRE.map(([c, n]) => { const f = foto(c, n); return f ? `<div class="ph"><img src="${src(f.c.id, f.it)}" alt="${esc(f.it.t)}" loading="lazy"></div>` : ''; }).join('');
 $('#n-pecas').textContent = total;
 
-// abas
-$('#tabs').innerHTML = [`<button class="tab" role="tab" data-aba="todos">Todos <small>${total}</small></button>`]
-  .concat(CATS.map(c => `<button class="tab" role="tab" data-aba="${c.id}">${esc(c.nome)} <small>${c.itens.length}</small></button>`)).join('');
+// ambientes (externo / interno): só aparecem como escolha quando os dois têm peças
+const AMB_PADRAO = [{ id: 'externo', nome: 'Externo', titulo: 'Para áreas externas', descricao: '' }, { id: 'interno', nome: 'Interno', titulo: 'Para ambientes internos', descricao: '' }];
+const AMBS = (SITE.ambientes || AMB_PADRAO).filter(a => CATS.some(c => c.amb === a.id));
+const MULTI = AMBS.length > 1;
+let amb = AMBS.length ? AMBS[0].id : null;
+const catsDo = a => MULTI ? CATS.filter(c => c.amb === a) : CATS;
+const conta = cs => cs.reduce((n, c) => n + c.itens.length, 0);
+if (MULTI) {
+  $('#amb').hidden = false;
+  $('#amb').innerHTML = AMBS.map(a => `<button type="button" data-amb="${a.id}">${esc(a.nome)}</button>`).join('');
+  txt('#linhas-titulo', 'Do jardim à sala de estar');
+  txt('#linhas-desc', 'Peças em madeira maciça para áreas externas e para dentro de casa.');
+}
 
-// capas das linhas
-$('#lines').innerHTML = CATS.map(c => { const f = foto(c.id, CAPA(c.id)); return `<button class="line" data-aba="${c.id}" data-reveal>
+// abas do ambiente escolhido
+function renderAbas() {
+  const cs = catsDo(amb);
+  $('#tabs').innerHTML = [`<button class="tab" role="tab" data-aba="todos">Todos <small>${conta(cs)}</small></button>`]
+    .concat(cs.map(c => `<button class="tab" role="tab" data-aba="${c.id}">${esc(c.nome)} <small>${c.itens.length}</small></button>`)).join('');
+  document.querySelectorAll('[data-amb]').forEach(b => b.setAttribute('aria-pressed', b.dataset.amb === amb));
+}
+
+// capas das linhas (agrupadas por ambiente quando há os dois)
+const capas = cs => `<div class="lines">${cs.map(c => { const f = foto(c.id, CAPA(c.id)); return `<button class="line" data-aba="${c.id}" data-reveal>
   <div class="ph"><img src="${src(c.id, f.it)}" alt="" loading="lazy"></div>
-  <div><small>${c.itens.length} ${c.itens.length === 1 ? 'peça' : 'peças'}</small><h3>${esc(c.nome)}</h3><p>${esc(TEXTOS(c.id))}</p><span class="go">Ver todas →</span></div></button>`; }).join('');
+  <div><small>${c.itens.length} ${c.itens.length === 1 ? 'peça' : 'peças'}</small><h3>${esc(c.nome)}</h3><p>${esc(TEXTOS(c.id))}</p><span class="go">Ver todas →</span></div></button>`; }).join('')}</div>`;
+$('#lines').innerHTML = MULTI
+  ? AMBS.map(a => `<div class="amb-bloco"><div class="amb-head" data-reveal><div><span class="kicker">${esc(a.nome)}</span><h3>${esc(a.titulo)}</h3></div>${a.descricao ? `<p>${esc(a.descricao)}</p>` : ''}</div>${capas(catsDo(a.id))}</div>`).join('')
+  : capas(CATS);
 
 // catálogo
 let aba = 'todos', lista = [];
 function render() {
-  const c = CATS.find(x => x.id === aba);
-  lista = c ? c.itens.map(it => ({ c, it })) : CATS.flatMap(c => c.itens.map(it => ({ c, it })));
-  $('#cat-kicker').textContent = `${lista.length} ${lista.length === 1 ? 'peça' : 'peças'}`;
-  $('#cat-title').textContent = c ? c.nome : 'Todos os produtos';
-  $('#cat-desc').textContent = c ? TEXTOS(c.id) :'Navegue pelas abas para ver cada linha.';
+  const c = CATS.find(x => x.id === aba), A = AMBS.find(a => a.id === amb);
+  lista = c ? c.itens.map(it => ({ c, it })) : catsDo(amb).flatMap(c => c.itens.map(it => ({ c, it })));
+  $('#cat-kicker').textContent = `${MULTI ? A.nome + ' · ' : ''}${lista.length} ${lista.length === 1 ? 'peça' : 'peças'}`;
+  $('#cat-title').textContent = c ? c.nome : MULTI ? A.titulo : 'Todos os produtos';
+  $('#cat-desc').textContent = c ? TEXTOS(c.id) : MULTI && A.descricao ? A.descricao : 'Navegue pelas abas para ver cada linha.';
   $('#grid').innerHTML = lista.map(({ c: k, it }, i) => `<button class="item" data-i="${i}">
     <div class="ph"><img src="${src(k.id, it)}" alt="${esc(it.t)}" loading="lazy">${c ? '' : `<em>${esc(k.nome)}</em>`}</div>
     <h3>${esc(curto(k, it))}</h3><span>${esc(k.nome)}</span></button>`).join('');
@@ -430,14 +463,23 @@ function render() {
   const ativa = document.querySelector('.tab[aria-selected="true"]'), barra = $('#tabs');
   if (ativa) barra.scrollTo({ left: ativa.offsetLeft - (barra.clientWidth - ativa.offsetWidth) / 2, behavior: 'smooth' });
 }
-function setAba(id, rolar) {
-  aba = CATS.some(c => c.id === id) ? id : 'todos';
-  history.replaceState(null, '', aba === 'todos' ? location.pathname : '#aba=' + aba);
+function setAba(id, rolar, novoAmb) {
+  const c = CATS.find(x => x.id === id);
+  aba = c ? id : 'todos';
+  const antes = amb;
+  if (c) amb = MULTI ? c.amb : amb;
+  else if (novoAmb && AMBS.some(a => a.id === novoAmb)) amb = novoAmb;
+  if (amb !== antes || !$('#tabs').children.length) renderAbas();
+  history.replaceState(null, '', c ? '#aba=' + aba : MULTI && amb !== AMBS[0].id ? '#amb=' + amb : location.pathname);
   render();
   if (rolar) $('#produtos').scrollIntoView({ behavior: 'smooth' });
 }
-document.addEventListener('click', e => { const b = e.target.closest('[data-aba]'); if (b) setAba(b.dataset.aba, true); });
-const m = location.hash.match(/aba=([\w-]+)/); setAba(m ? m[1] : 'todos', !!m);
+document.addEventListener('click', e => {
+  const am = e.target.closest('[data-amb]'); if (am) return setAba('todos', true, am.dataset.amb);
+  const b = e.target.closest('[data-aba]'); if (b) setAba(b.dataset.aba, true);
+});
+const m = location.hash.match(/aba=([\w-]+)/), ma = location.hash.match(/amb=([\w-]+)/);
+setAba(m ? m[1] : 'todos', !!(m || ma), ma && ma[1]);
 
 // ficha ampliada
 let idx = 0; const box = $('#box');

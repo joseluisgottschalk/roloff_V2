@@ -18,10 +18,14 @@
     "citacao": "Este espaço foi feito para você. Entre e fique à vontade!",
     "area": "1.000 m²"
   },
+  "ambientes": [
+    { "id": "externo", "nome": "Externo", "titulo": "Para áreas externas", "descricao": "Peças robustas em madeira maciça para jardins, varandas e áreas de piscina da Serra." },
+    { "id": "interno", "nome": "Interno", "titulo": "Para ambientes internos", "descricao": "Mesas, aparadores e peças em madeira orgânica para dentro de casa." }
+  ],
   "linhas": [
-    { "id": "balancos", "nome": "Balanços", "descricao": "Balanços de madeira maciça, com ou sem pergolado, para jardins e varandas.", "capa": 4, "visivel": true },
-    { "id": "conjuntos-bancos-de-jardim", "nome": "Conjuntos bancos de jardim", "descricao": "Bancos, poltronas e mesas de centro para montar o seu espaço ao ar livre.", "capa": 16, "visivel": true },
-    { "id": "conjuntos-mesa-com-bancos", "nome": "Conjuntos mesa com bancos", "descricao": "Mesas com bancos para refeições ao ar livre, do rústico ao clássico.", "capa": 2, "visivel": true },
-    { "id": "espreguicadeira", "nome": "Espreguiçadeira", "descricao": "Espreguiçadeiras para relaxar à beira da piscina ou no deck.", "capa": 1, "visivel": true }
+    { "id": "balancos", "nome": "Balanços", "descricao": "Balanços de madeira maciça, com ou sem pergolado, para jardins e varandas.", "capa": 4, "visivel": true, "ambiente": "externo" },
+    { "id": "conjuntos-bancos-de-jardim", "nome": "Conjuntos bancos de jardim", "descricao": "Bancos, poltronas e mesas de centro para montar o seu espaço ao ar livre.", "capa": 16, "visivel": true, "ambiente": "externo" },
+    { "id": "conjuntos-mesa-com-bancos", "nome": "Conjuntos mesa com bancos", "descricao": "Mesas com bancos para refeições ao ar livre, do rústico ao clássico.", "capa": 2, "visivel": true, "ambiente": "externo" },
+    { "id": "espreguicadeira", "nome": "Espreguiçadeira", "descricao": "Espreguiçadeiras para relaxar à beira da piscina ou no deck.", "capa": 1, "visivel": true, "ambiente": "externo" }
   ]
 }

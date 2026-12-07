@@ -89,7 +89,7 @@ const ROTAS = [
   ['GET', /^\/api\/conteudo$/, 'usuario', async ({ res }) => json(res, 200, { site: await C.lerConteudo(), catalogo: await C.lerCatalogo(), publicacao: await C.lerPublicacao() })],
   ['PUT', /^\/api\/conteudo\/contato$/, 'gerente', async ({ res, u, b }) => { const s = await C.salvarConteudo('contato', C.validarContato(b)); await A.registrar(u, { nome: 'contato' }, 'editar', 'contato'); json(res, 200, { site: s }); }],
   ['PUT', /^\/api\/conteudo\/quem-somos$/, 'gerente', async ({ res, u, b }) => { const s = await C.salvarConteudo('quemSomos', C.validarQuemSomos(b)); await A.registrar(u, { nome: 'quem somos' }, 'editar', 'quem somos'); json(res, 200, { site: s }); }],
-  ['PUT', /^\/api\/conteudo\/linhas$/, 'gerente', async ({ res, u, b }) => { const s = await C.salvarConteudo('linhas', await C.validarLinhas(b.linhas)); await A.registrar(u, { nome: 'linhas' }, 'editar', 'linhas'); json(res, 200, { site: s }); }],
+  ['PUT', /^\/api\/conteudo\/linhas$/, 'gerente', async ({ res, u, b }) => { const s = await C.salvarConteudo(null, { linhas: await C.validarLinhas(b.linhas), ambientes: C.validarAmbientes(b.ambientes) }); await A.registrar(u, { nome: 'linhas' }, 'editar', 'linhas'); json(res, 200, { site: s }); }],
 
   ['GET', /^\/api\/produtos$/, 'usuario', async ({ res }) => json(res, 200, await C.listarProdutos())],
   ['POST', /^\/api\/produtos\/([\w-]+)$/, 'lider', async ({ res, u, b, m }) => {

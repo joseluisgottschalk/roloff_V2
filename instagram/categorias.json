@@ -1,22 +1,22 @@
 {
-  "_ajuda": "Cada aba tem: id (igual ao das pastas, quando já existe), nome exibido no site, hashtags que a escolhem com certeza e palavras-chave que sugerem a aba quando o post não tem hashtag (vence a palavra-chave mais longa encontrada no nome da peça). Palavras sem acento e em minúsculas.",
+  "_ajuda": "Cada aba tem: id, ambiente (externo ou interno — padrão; o painel pode mudar) (igual ao das pastas, quando já existe), nome exibido no site, hashtags que a escolhem com certeza e palavras-chave que sugerem a aba quando o post não tem hashtag (vence a palavra-chave mais longa encontrada no nome da peça). Palavras sem acento e em minúsculas.",
   "ignorarHashtags": ["#rolofffora"],
   "abas": [
-    { "id": "balancos", "nome": "Balanços",
+    { "id": "balancos", "nome": "Balanços", "ambiente": "externo",
       "hashtags": ["#roloffbalanco"], "palavras": ["balanco"] },
-    { "id": "conjuntos-bancos-de-jardim", "nome": "Conjuntos bancos de jardim",
+    { "id": "conjuntos-bancos-de-jardim", "nome": "Conjuntos bancos de jardim", "ambiente": "externo",
       "hashtags": ["#roloffjardim"], "palavras": ["banco", "namoradeira", "conjunto de jardim", "poltrona de jardim"] },
-    { "id": "conjuntos-mesa-com-bancos", "nome": "Conjuntos mesa com bancos",
+    { "id": "conjuntos-mesa-com-bancos", "nome": "Conjuntos mesa com bancos", "ambiente": "externo",
       "hashtags": ["#roloffmesacombancos"], "palavras": ["mesa com bancos", "conjunto mesa", "mesa com cadeiras"] },
-    { "id": "espreguicadeira", "nome": "Espreguiçadeira",
+    { "id": "espreguicadeira", "nome": "Espreguiçadeira", "ambiente": "externo",
       "hashtags": ["#roloffespreguicadeira"], "palavras": ["espreguicadeira", "chaise"] },
-    { "id": "mesas-de-madeira-organica", "nome": "Mesas de madeira orgânica",
+    { "id": "mesas-de-madeira-organica", "nome": "Mesas de madeira orgânica", "ambiente": "interno",
       "hashtags": ["#roloffmesaorganica"], "palavras": ["mesa cascata", "mesa de centro", "madeira organica", "borda natural", "mesa"] },
-    { "id": "aparadores-e-louceiros", "nome": "Aparadores e louceiros",
+    { "id": "aparadores-e-louceiros", "nome": "Aparadores e louceiros", "ambiente": "interno",
       "hashtags": ["#roloffaparador"], "palavras": ["aparador", "louceiro", "cristaleira", "buffet", "balcao", "comoda", "rack"] },
-    { "id": "poltronas-e-cadeiras", "nome": "Poltronas e cadeiras",
+    { "id": "poltronas-e-cadeiras", "nome": "Poltronas e cadeiras", "ambiente": "interno",
       "hashtags": ["#roloffpoltrona"], "palavras": ["poltrona", "cadeira", "banqueta", "sofa"] },
-    { "id": "decoracao", "nome": "Decoração",
+    { "id": "decoracao", "nome": "Decoração", "ambiente": "externo",
       "hashtags": ["#roloffdecor"], "palavras": ["lareira", "tratador", "comedouro", "casa de passarinho", "carroca", "decoracao", "floreira", "cachepo"] }
   ]
 }
