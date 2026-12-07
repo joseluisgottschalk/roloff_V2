@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { hashSenha, conferirSenha, temNivel, validarSenha, validarUsuario } from './auth.mjs';
-import { validarContato } from './conteudo.mjs';
+import { validarContato, validarBanner } from './conteudo.mjs';
+import { tratarFotoBanner, carregarSharp } from './imagens.mjs';
 import { aplicarAjustes } from '../ferramentas/instagram-publicar.mjs';
 
 test('senha: hash argon2id confere só com a senha certa e nunca guarda o texto', async () => {
@@ -47,4 +48,30 @@ test('aprovação de produtos', () => {
   assert.equal(aplicarAjustes(post(), { vincular: { A: 'balancos-03' } }).status, 'aprovado');
   const i = aplicarAjustes(post(), { aba: { A: 'decoracao' }, nome: { A: 'Mesa Cascata' } });
   assert.equal(i.aba, 'decoracao'); assert.equal(i.nomeExibido, 'Mesa Cascata');
+});
+
+test('banner: só fotos existentes do site, foco em porcentagem', () => {
+  const ok = { img: 'img/hero/direita-aparador.jpg', foco: '38% 50%', alt: 'x' };
+  assert.equal(validarBanner([ok, ok, ok])[0].foco, '38% 50%');
+  assert.throws(() => validarBanner([ok, ok]), /três/);
+  assert.throws(() => validarBanner([ok, ok, { ...ok, img: '../admin/.env' }]));
+  assert.throws(() => validarBanner([ok, ok, { ...ok, img: 'img/hero/nao-existe.jpg' }]));
+  assert.throws(() => validarBanner([ok, ok, { ...ok, foco: '150% 50%' }]));
+  assert.throws(() => validarBanner([ok, ok, { ...ok, foco: 'left; background:url(x)' }]));
+});
+
+test('foto do banner: rotação, tamanho máximo, JPG e foco sugerido', async t => {
+  const sharp = await carregarSharp();
+  if (!sharp) return t.skip('sharp não instalado');
+  const png = await sharp({ create: { width: 3000, height: 4000, channels: 3, background: '#8a5a2b' } }).png().toBuffer();
+  const r = await tratarFotoBanner(png);
+  assert.match(r.arquivo, /^img\/hero\/banner-[0-9a-f]{10}\.jpg$/);
+  assert.equal(Math.max(r.w, r.h), 1800);
+  assert.equal((await sharp(r.dados).metadata()).format, 'jpeg');
+  assert.match(r.foco, /^\d+(\.\d+)?% \d+(\.\d+)?%$/);
+  assert.equal(r.aviso, null);
+  const pequena = await tratarFotoBanner(await sharp({ create: { width: 600, height: 800, channels: 3, background: '#333' } }).jpeg().toBuffer());
+  assert.equal(pequena.w, 600, 'não amplia');
+  assert.ok(pequena.aviso, 'avisa resolução baixa');
+  await assert.rejects(tratarFotoBanner(Buffer.from('não é imagem')), /imagem válida/);
 });

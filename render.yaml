@@ -9,7 +9,7 @@ services:
     region: virginia
     branch: main
     autoDeploy: true
-    buildCommand: echo "sem dependências para instalar"
+    buildCommand: npm ci --omit=dev   # instala o sharp (tratamento das fotos do banner)
     startCommand: node admin/servidor-admin.mjs
     healthCheckPath: /healthz
     disk:

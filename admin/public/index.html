@@ -106,8 +106,9 @@ main{padding:26px clamp(16px,3vw,40px) 60px;min-width:0}
 .bn-previas{display:flex;gap:10px;align-items:end}
 .bn-previas figure{margin:0;display:grid;gap:4px;font-size:11px;color:var(--muted);text-align:center}
 .bn-quadro{height:190px;border-radius:6px;background:#0e0a07 center/cover no-repeat;box-shadow:inset 0 -60px 50px -20px rgba(23,17,13,.7)}
-.bn-foco{position:relative;display:block;width:100%;cursor:crosshair;border-radius:8px;overflow:hidden;background:#0e0a07;border:0;padding:0}
-.bn-foco img{display:block;width:100%;max-height:300px;object-fit:contain}
+.bn-foco{display:flex;justify-content:center;width:100%;cursor:crosshair;border-radius:8px;overflow:hidden;background:#0e0a07;border:0;padding:0}
+.bn-foco span{position:relative;display:block;line-height:0}
+.bn-foco img{display:block;max-width:100%;max-height:300px;width:auto;height:auto}
 .bn-foco i{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 2px rgba(0,0,0,.6),inset 0 0 0 2px rgba(0,0,0,.6);pointer-events:none}
 .bn-cat{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
 .bn-cat button{flex:none;width:60px;aspect-ratio:3/4;padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;cursor:pointer;background:var(--card)}
@@ -389,7 +390,7 @@ TELAS.banner = async main => {
         return `<section class="bn-slot" data-i="${i}">
           <div><h3>${SLOTS[i].nome}</h3><span class="dica">${SLOTS[i].dica}</span></div>
           <div class="bn-previas">${SLOTS[i].previas.map(([rot, ar]) => `<figure><div class="bn-quadro" style="aspect-ratio:${ar};background-image:url('${url(b.img)}');background-position:${b.foco}"></div>${rot}</figure>`).join('')}</div>
-          <button type="button" class="bn-foco" data-foco${d} aria-label="Clique para escolher o ponto de foco"><img src="${url(b.img)}" alt=""><i style="left:${x};top:${y}"></i></button>
+          <button type="button" class="bn-foco" data-foco${d} aria-label="Clique para escolher o ponto de foco"><span><img src="${url(b.img)}" alt=""><i style="left:${x};top:${y}"></i></span></button>
           <span class="dica">Foco: ${esc(b.foco)} — clique na foto para mudar.</span>
           ${avisos[i] ? `<p class="msg info">${esc(avisos[i])}</p>` : ''}
           <label>Descrição da foto (para leitores de tela e Google)<input data-alt value="${esc(b.alt || '')}" maxlength="150" placeholder="Ex.: Balanço com pergolado em madeira maciça"${d}></label>
@@ -412,8 +413,8 @@ TELAS.banner = async main => {
     try {
       const r = await fetch('/api/banner/foto', { method: 'POST', headers: { 'Content-Type': f.type || 'application/octet-stream' }, body: f, credentials: 'same-origin' });
       const j = await r.json(); if (!r.ok) throw new Error(j.erro || `Erro ${r.status}`);
-      banner[i] = { ...banner[i], img: j.img, foco: j.foco }; avisos[i] = j.aviso || ''; desenhar();
-      toast('Foto tratada. Confira o enquadramento e salve.');
+      banner[i] = { img: j.img, foco: j.foco, alt: '' }; avisos[i] = j.aviso || ''; desenhar();
+      toast('Foto tratada. Confira o enquadramento, escreva a descrição e salve.');
     } catch (er) { toast(er.message, 'erro'); }
   });
   main.addEventListener('click', async e => {
@@ -422,7 +423,7 @@ TELAS.banner = async main => {
     if (fc && !fc.disabled) { const r = fc.querySelector('img').getBoundingClientRect(); const cx = v => Math.max(0, Math.min(100, Math.round(v * 10) / 10));
       banner[i].foco = `${cx((e.clientX - r.left) / r.width * 100)}% ${cx((e.clientY - r.top) / r.height * 100)}%`; desenhar(); return; }
     if (e.target.closest('[data-abrir-cat]')) { abertos[i] = !abertos[i]; desenhar(); return; }
-    const esc_ = e.target.closest('[data-img]'); if (esc_) { banner[i].img = esc_.dataset.img; avisos[i] = ''; abertos[i] = false; await sugerir(i); desenhar(); return; }
+    const esc_ = e.target.closest('[data-img]'); if (esc_) { banner[i].img = esc_.dataset.img; banner[i].alt = esc_.title; avisos[i] = ''; abertos[i] = false; await sugerir(i); desenhar(); return; }
     if (e.target.closest('[data-auto]')) { await sugerir(i); desenhar(); toast('Enquadramento sugerido aplicado.'); }
   });
   main.addEventListener('click', async e => {
