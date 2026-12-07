@@ -31,6 +31,7 @@
     { "id": "balancos", "nome": "Balanços", "descricao": "Balanços de madeira maciça, com ou sem pergolado, para jardins e varandas.", "capa": 4, "visivel": true, "ambiente": "externo" },
     { "id": "conjuntos-bancos-de-jardim", "nome": "Conjuntos bancos de jardim", "descricao": "Bancos, poltronas e mesas de centro para montar o seu espaço ao ar livre.", "capa": 16, "visivel": true, "ambiente": "externo" },
     { "id": "conjuntos-mesa-com-bancos", "nome": "Conjuntos mesa com bancos", "descricao": "Mesas com bancos para refeições ao ar livre, do rústico ao clássico.", "capa": 2, "visivel": true, "ambiente": "externo" },
-    { "id": "espreguicadeira", "nome": "Espreguiçadeira", "descricao": "Espreguiçadeiras para relaxar à beira da piscina ou no deck.", "capa": 1, "visivel": true, "ambiente": "externo" }
+    { "id": "espreguicadeira", "nome": "Espreguiçadeira", "descricao": "Espreguiçadeiras para relaxar à beira da piscina ou no deck.", "capa": 1, "visivel": true, "ambiente": "externo" },
+    { "id": "ambiente-interno", "nome": "Móveis para casa", "descricao": "Aparadores, louceiros, mesas e caixas de lenha em madeira maciça para dentro de casa.", "capa": 1, "visivel": true, "ambiente": "interno" }
   ]
 }

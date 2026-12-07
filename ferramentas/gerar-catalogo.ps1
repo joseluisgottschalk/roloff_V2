@@ -12,7 +12,8 @@
 
   Para dar nome às peças, crie dentro da pasta um arquivo nomes.txt com uma linha
   por foto, no formato:   nome-do-arquivo.jpeg = Nome da peça
-  Fotos sem linha no nomes.txt recebem "<Nome da pasta> · modelo 01", "· modelo 02"...
+  Sem nomes.txt, o nome do arquivo vira o nome da peça (ex.: "Aparador Luis XV.jpeg"), a menos que seja
+  um nome automático (WhatsApp Image..., IMG_..., DSC...): aí a peça recebe "<Nome da pasta> · modelo 01"...
 #>
 param(
   [string]$Origem = (Join-Path $PSScriptRoot '..\..\Roloff_Imagens'),
@@ -119,7 +120,10 @@ foreach ($pasta in $pastas) {
       [RoloffImg]::Orienta($im)
       $g = [RoloffImg]::Reduz($im, $Grande); [RoloffImg]::Melhora($g, 1.05, 0.30); [RoloffImg]::Salva($g, (Join-Path $dir "$id.jpg"), 82)
       $t = [RoloffImg]::Reduz($g, $Miniatura); [RoloffImg]::Salva($t, (Join-Path $dirT "$id.jpg"), 80)
-      $titulo = if ($nomes[$f.Name]) { $nomes[$f.Name] } else { '{0} · modelo {1:00}' -f $pasta.Name, $i }
+      # nome da peça: nomes.txt > nome do arquivo (se não for nome automático de câmera/WhatsApp) > "Pasta · modelo NN"
+      $base = [IO.Path]::GetFileNameWithoutExtension($f.Name).Trim()
+      $automatico = $base -match '^(WhatsApp Image|IMG|DSC|PXL|DCIM|Screenshot|Captura|Foto|Image|\d)'
+      $titulo = if ($nomes[$f.Name]) { $nomes[$f.Name] } elseif (-not $automatico) { $base } else { '{0} · modelo {1:00}' -f $pasta.Name, $i }
       $itens += [ordered]@{ id = $id; t = $titulo; w = $g.Width; h = $g.Height }
       $g.Dispose(); $t.Dispose()
     } finally { $im.Dispose() }
