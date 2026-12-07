@@ -254,7 +254,7 @@ footer img{height:44px;width:auto}
     <div class="grid" id="grid" role="tabpanel" aria-labelledby="cat-title"></div>
     <div class="cta" data-reveal>
       <div><b>Gostou de alguma peça?</b><p>Fale com a gente para medidas, acabamentos, prazos e valores.</p></div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn--wa" data-wa="Olá! Vi o site da Roloff Móveis e gostaria de um orçamento." href="https://wa.me/555491767566" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Pedir orçamento no WhatsApp</a><a class="btn btn--ghost" data-tel="Ligar {tel}" href="tel:+555432983232">Ligar (54) 3298-3232</a></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn--wa" data-wa="Olá! Vi o site da Roloff Móveis e gostaria de um orçamento." href="https://wa.me/555491767566" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Pedir orçamento no WhatsApp</a><a class="btn btn--ghost" data-tel="Ligar {tel}" href="#" hidden>Ligar</a></div>
     </div>
   </div>
 </section>
@@ -298,7 +298,7 @@ footer img{height:44px;width:auto}
         <textarea name="msg" id="msg" placeholder="Conte o que você procura" required aria-label="Mensagem"></textarea>
         <div><button class="btn btn--wa"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Enviar pelo WhatsApp</button></div>
       </form>
-      <p style="color:var(--muted);font-size:14px;margin:18px 0 0"><span id="c-tel-li">Telefone fixo <a data-tel="{tel}" href="tel:+555432983232" style="color:var(--ink);font-weight:700">(54) 3298-3232</a></span><span id="c-sep"> · </span><a id="c-email" href="mailto:moveis@roloff.com.br" style="color:var(--ink);font-weight:700">moveis@roloff.com.br</a></p>
+      <p style="color:var(--muted);font-size:14px;margin:18px 0 0"><span id="c-tel-li" hidden>Telefone fixo <a data-tel="{tel}" href="#" style="color:var(--ink);font-weight:700"></a></span><span id="c-sep" hidden> · </span><a id="c-email" href="mailto:moveis@roloff.com.br" style="color:var(--ink);font-weight:700">moveis@roloff.com.br</a></p>
       <div class="soc"><a id="c-insta" href="https://www.instagram.com/roloffmoveis" target="_blank" rel="noopener">Instagram</a><a id="c-face" href="https://www.facebook.com/moveisroloff/" target="_blank" rel="noopener">Facebook</a></div>
     </div>
   </div>
@@ -327,7 +327,7 @@ footer img{height:44px;width:auto}
       <ul class="box__med" id="box-med" hidden></ul>
       <div class="box__acts">
         <a class="btn btn--wa" id="box-orc" href="https://wa.me/555491767566" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Orçamento no WhatsApp</a>
-        <a class="btn btn--ghost" data-tel="Ligar" href="tel:+555432983232">Ligar</a>
+        <a class="btn btn--ghost" data-tel="Ligar" href="#" hidden>Ligar</a>
         <a class="btn btn--ghost" id="box-ig" href="#" target="_blank" rel="noopener" hidden>Ver no Instagram</a>
       </div>
     </div>
@@ -372,8 +372,9 @@ document.querySelectorAll('[data-wa]').forEach(a => { a.href = wa(a.dataset.wa);
 if (SITE.contato) {
   txt('#c-wa', foneBR(WHATSAPP));
   const tel = (CT.telefone || '').replace(/\D/g, '');
-  document.querySelectorAll('[data-tel]').forEach(a => { if (!tel) return a.remove(); a.href = `tel:+${tel.startsWith('55') ? tel : '55' + tel}`; if (a.dataset.tel.includes('{tel}')) a.textContent = a.dataset.tel.replace('{tel}', CT.telefone); });
-  if (!tel) { $('#c-tel-li')?.remove(); $('#c-sep').remove(); }
+  // telefone fixo é opcional: só aparece se estiver preenchido no painel
+  document.querySelectorAll('[data-tel]').forEach(a => { if (!tel) return a.remove(); a.href = `tel:+${tel.startsWith('55') ? tel : '55' + tel}`; a.textContent = a.dataset.tel.replace('{tel}', CT.telefone); a.hidden = false; });
+  if (!tel) $('#c-tel-li')?.remove(); else { $('#c-tel-li').hidden = false; if (CT.email) $('#c-sep').hidden = false; }
   if (CT.email) { $('#c-email').href = 'mailto:' + CT.email; txt('#c-email', CT.email); } else { $('#c-email').remove(); $('#c-sep')?.remove(); }
   txt('#c-endereco', CT.endereco); txt('#c-cidade', CT.cidade); txt('#c-horario', CT.horario); txt('#q-horario', CT.horarioCurto);
   if (CT.referencia) txt('#c-ref', CT.referencia); else $('#c-ref-li').remove();

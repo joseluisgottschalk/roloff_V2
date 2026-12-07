@@ -339,7 +339,7 @@ TELAS.contato = async main => {
   const campo = (n, rot, extra = '') => `<label>${rot}<input name="${n}" value="${esc(c[n])}"${extra}${d}></label>`;
   main.innerHTML = topo('Contato e localização', 'Aparece no topo, nos botões de WhatsApp, em “Onde estamos”, em “Fale com a gente” e no rodapé.') + soLeitura('gerente') +
     `<form class="caixa" id="f-contato">
-      <div class="g2"><label>WhatsApp (55 + DDD + número)<input name="whatsapp" value="${esc(c.whatsapp)}" inputmode="numeric" required${d}><span class="dica" id="wa-prev"></span></label>${campo('telefone', 'Telefone fixo')}</div>
+      <div class="g2"><label>WhatsApp (55 + DDD + número)<input name="whatsapp" value="${esc(c.whatsapp)}" inputmode="numeric" required${d}><span class="dica" id="wa-prev"></span></label>${campo('telefone', 'Telefone fixo (opcional — vazio não aparece no site)')}</div>
       <div class="g2">${campo('email', 'E-mail', ' type="email"')}${campo('horario', 'Horário (texto completo)', ' required')}</div>
       <div class="g2">${campo('endereco', 'Endereço', ' required')}${campo('cidade', 'Cidade, CEP, caixa postal')}</div>
       <div class="g2">${campo('referencia', 'Ponto de referência')}${campo('horarioCurto', 'Horário curto (quadro “Quem somos”)')}</div>
