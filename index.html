@@ -84,6 +84,8 @@ header nav a:not(.btn):hover{opacity:1;color:var(--amber)}
 .amb button:hover{color:var(--ink)}
 .amb button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .amb-bloco+.amb-bloco{margin-top:48px}
+.amb-vazio{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--bg2);border:1px dashed var(--line);border-radius:12px;padding:24px 28px}
+.amb-vazio p{margin:0;color:var(--muted);max-width:52ch}
 .amb-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .amb-head h3{font-size:clamp(26px,2.8vw,36px);margin-top:8px}
 .amb-head p{margin:0;color:var(--muted);max-width:52ch}
@@ -425,7 +427,9 @@ $('#n-pecas').textContent = total;
 
 // ambientes (externo / interno): só aparecem como escolha quando os dois têm peças
 const AMB_PADRAO = [{ id: 'externo', nome: 'Externo', titulo: 'Para áreas externas', descricao: '' }, { id: 'interno', nome: 'Interno', titulo: 'Para ambientes internos', descricao: '' }];
-const AMBS = (SITE.ambientes || AMB_PADRAO).filter(a => CATS.some(c => c.amb === a.id));
+// os dois ambientes aparecem sempre; um ambiente ainda sem peças mostra um aviso de "em breve"
+const AMBS = SITE.ambientes || AMB_PADRAO;
+const vazio = a => `<div class="amb-vazio"><p>Em breve novas peças ${esc(a.titulo.charAt(0).toLowerCase() + a.titulo.slice(1))}. Enquanto isso, fale com a gente.</p><a class="btn btn--wa" href="${wa(`Olá! Vi o site da Roloff e gostaria de saber sobre peças ${a.titulo.charAt(0).toLowerCase() + a.titulo.slice(1)}.`)}" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Perguntar no WhatsApp</a></div>`;
 const MULTI = AMBS.length > 1;
 let amb = AMBS.length ? AMBS[0].id : null;
 const catsDo = a => MULTI ? CATS.filter(c => c.amb === a) : CATS;
@@ -440,7 +444,7 @@ if (MULTI) {
 // abas do ambiente escolhido
 function renderAbas() {
   const cs = catsDo(amb);
-  $('#tabs').innerHTML = [`<button class="tab" role="tab" data-aba="todos">Todos <small>${conta(cs)}</small></button>`]
+  $('#tabs').innerHTML = !cs.length ? '' : [`<button class="tab" role="tab" data-aba="todos">Todos <small>${conta(cs)}</small></button>`]
     .concat(cs.map(c => `<button class="tab" role="tab" data-aba="${c.id}">${esc(c.nome)} <small>${c.itens.length}</small></button>`)).join('');
   document.querySelectorAll('[data-amb]').forEach(b => b.setAttribute('aria-pressed', b.dataset.amb === amb));
 }
@@ -450,7 +454,7 @@ const capas = cs => `<div class="lines">${cs.map(c => { const f = foto(c.id, CAP
   <div class="ph"><img src="${src(c.id, f.it)}" alt="" loading="lazy"></div>
   <div><small>${c.itens.length} ${c.itens.length === 1 ? 'peça' : 'peças'}</small><h3>${esc(c.nome)}</h3><p>${esc(TEXTOS(c.id))}</p><span class="go">Ver todas →</span></div></button>`; }).join('')}</div>`;
 $('#lines').innerHTML = MULTI
-  ? AMBS.map(a => `<div class="amb-bloco"><div class="amb-head" data-reveal><div><span class="kicker">${esc(a.nome)}</span><h3>${esc(a.titulo)}</h3></div>${a.descricao ? `<p>${esc(a.descricao)}</p>` : ''}</div>${capas(catsDo(a.id))}</div>`).join('')
+  ? AMBS.map(a => `<div class="amb-bloco"><div class="amb-head" data-reveal><div><span class="kicker">${esc(a.nome)}</span><h3>${esc(a.titulo)}</h3></div>${a.descricao ? `<p>${esc(a.descricao)}</p>` : ''}</div>${catsDo(a.id).length ? capas(catsDo(a.id)) : vazio(a)}</div>`).join('')
   : capas(CATS);
 
 // catálogo
@@ -463,7 +467,7 @@ function render() {
   $('#cat-desc').textContent = c ? TEXTOS(c.id) : MULTI && A.descricao ? A.descricao : 'Navegue pelas abas para ver cada linha.';
   $('#grid').innerHTML = lista.map(({ c: k, it }, i) => `<button class="item" data-i="${i}">
     <div class="ph"><img src="${src(k.id, it)}" alt="${esc(it.t)}" loading="lazy">${c ? '' : `<em>${esc(k.nome)}</em>`}</div>
-    <h3>${esc(curto(k, it))}</h3><span>${esc(k.nome)}</span></button>`).join('');
+    <h3>${esc(curto(k, it))}</h3><span>${esc(k.nome)}</span></button>`).join('') || (A ? vazio(A) : '');
   document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.aba === aba));
   const ativa = document.querySelector('.tab[aria-selected="true"]'), barra = $('#tabs');
   if (ativa) barra.scrollTo({ left: ativa.offsetLeft - (barra.clientWidth - ativa.offsetWidth) / 2, behavior: 'smooth' });
