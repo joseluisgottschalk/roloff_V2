@@ -1,4 +1,4 @@
-# Instagram → site, todo dia às 6h (Brasília) ou pelo botão "Run workflow".
+﻿# Instagram → site, todo dia às 6h (Brasília) ou pelo botão "Run workflow".
 #
 # 1. confere a validade do token; se faltarem menos de 10 dias (ou se ele não valer mais), abre um aviso em Issues
 # 2. busca os posts novos, baixa as fotos e grava direto na main
@@ -30,9 +30,9 @@ jobs:
       IG_USER_ID: ${{ secrets.IG_USER_ID }}
       META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
@@ -70,7 +70,11 @@ jobs:
 
       - name: Buscar posts novos
         # só os 25 mais recentes: os antigos já estão em posts.json (o histórico completo é a Fase 4)
-        run: node ferramentas/sync-instagram.mjs --limite 25
+        run: |
+          node ferramentas/sync-instagram.mjs --limite 25 2> erro.txt || {
+            { echo "### ✘ A busca de posts falhou"; echo '```'; cat erro.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            cat erro.txt; exit 1
+          }
 
       - name: Gravar na main
         run: |
@@ -85,5 +89,5 @@ jobs:
           git push
 
       - name: Resumo
-        if: always()
+        if: success()
         run: cat instagram/relatorio.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true

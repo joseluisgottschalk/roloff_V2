@@ -47,8 +47,9 @@ function lerArgs(argv) {
 /* ---------- fonte dos posts ---------- */
 async function buscarNaApi(token, { limite, desde }) {
   // Token "IG..." = login do Instagram; "EAA..." = login do Facebook/portfólio, que precisa do IG_USER_ID.
-  const conta = token.startsWith('IG') ? 'https://graph.instagram.com/me' : `https://graph.facebook.com/v21.0/${process.env.IG_USER_ID || ''}`;
-  if (!token.startsWith('IG') && !process.env.IG_USER_ID) throw new Error('Token do Facebook (EAA...) precisa de IG_USER_ID no instagram/.env.');
+  const igId = (process.env.IG_USER_ID || '').trim();
+  const conta = token.startsWith('IG') ? 'https://graph.instagram.com/me' : `https://graph.facebook.com/v21.0/${igId}`;
+  if (!token.startsWith('IG') && !/^\d+$/.test(igId)) throw new Error(`Token do Facebook (EAA...) precisa de IG_USER_ID só com números (no instagram/.env ou no secret do GitHub); recebido: ${igId ? `${igId.length} caracteres` : 'vazio'}.`);
   let url = `${conta}/media?fields=${encodeURIComponent(CAMPOS)}&limit=50&access_token=${encodeURIComponent(token)}`;
   const posts = [];
   while (url && posts.length < limite) {
@@ -172,7 +173,7 @@ async function main() {
   const config = await lerJson(P('instagram', 'categorias.json'));
   const ajustes = await lerJson(P('instagram', 'ajustes.json'), {});
   const estado = await lerJson(P('instagram', 'posts.json'), { itens: [] });
-  const token = process.env.IG_TOKEN;
+  const token = (process.env.IG_TOKEN || '').trim();
 
   let fonte, posts;
   if (args.arquivo) { fonte = `arquivo ${args.arquivo}`; posts = await buscarNoArquivo(args.arquivo, args); }
