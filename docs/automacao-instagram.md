@@ -109,8 +109,10 @@ Como ficou montado:
 - App **Roloff Site** (ID `2038557403504556`) no portfólio empresarial **Roloff Móveis** (ID `2100916263954104`).
 - O Instagram @roloffmoveis (ID `17841400848314282`) pertence ao portfólio do cliente, **Móveis & Decor**, e foi compartilhado com o Roloff Móveis como parceiro, com **acesso parcial (Conteúdo)**. @roloffmoveis também é Testador do Instagram no app.
 - A configuração "login unificado" do app só gera token de usuário do sistema (que não vence) se o portfólio tiver **controle total** do Instagram. Por isso a prova usou um **token de usuário do Graph API Explorer** com `instagram_basic`, `pages_show_list` e `business_management`, mais `IG_USER_ID=17841400848314282` no `instagram/.env`.
-- Esse token vence em 1–2 h. **Pendente para a Fase 3:** um acesso permanente. Opções: (a) o cliente dar controle total ao Roloff Móveis e gerar o token de usuário do sistema; (b) trocar o token do Explorer por um de 60 dias e renovar automaticamente.
-- A configuração "API do Instagram (login unificado)", criada a partir do modelo, tem permissões a mais (anúncios, mensagens, publicação). Pode ser apagada se ficarmos na opção (b).
+- **Decisão (08/12/2026): token de 60 dias**, sem pedir controle total ao cliente. `npm run instagram:token` troca o token do Explorer por um de 60 dias e grava no `instagram/.env`. Precisa de `META_APP_SECRET` no mesmo arquivo. `-- --status` mostra a validade e sai com código 2 se faltarem menos de 10 dias.
+- **Teste de renovação:** trocar de novo um token de 60 dias devolve outro com o **mesmo vencimento** (não estende). Além disso, o "acesso aos dados" vence em 90 dias e só volta com um novo login. Na prática, **a cada ~60 dias** alguém gera um token novo no Graph API Explorer (app Roloff Site; permissões `instagram_basic`, `pages_show_list`, `business_management`), cola no `.env` e roda `npm run instagram:token`. Na Fase 3, a Action avisa com 10 dias de antecedência e o token vai para o secret do GitHub.
+- Primeiro token de 60 dias: vence em **06/02/2027**.
+- A configuração "API do Instagram (login unificado)", criada a partir do modelo, tem permissões a mais (anúncios, mensagens, publicação) e não é usada. Pode ser apagada.
 
 ## Fases
 
