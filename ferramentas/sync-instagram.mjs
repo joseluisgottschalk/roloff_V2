@@ -46,7 +46,10 @@ function lerArgs(argv) {
 
 /* ---------- fonte dos posts ---------- */
 async function buscarNaApi(token, { limite, desde }) {
-  let url = `https://graph.instagram.com/me/media?fields=${encodeURIComponent(CAMPOS)}&limit=50&access_token=${encodeURIComponent(token)}`;
+  // Token "IG..." = login do Instagram; "EAA..." = login do Facebook/portfólio, que precisa do IG_USER_ID.
+  const conta = token.startsWith('IG') ? 'https://graph.instagram.com/me' : `https://graph.facebook.com/v21.0/${process.env.IG_USER_ID || ''}`;
+  if (!token.startsWith('IG') && !process.env.IG_USER_ID) throw new Error('Token do Facebook (EAA...) precisa de IG_USER_ID no instagram/.env.');
+  let url = `${conta}/media?fields=${encodeURIComponent(CAMPOS)}&limit=50&access_token=${encodeURIComponent(token)}`;
   const posts = [];
   while (url && posts.length < limite) {
     const r = await fetch(url);
