@@ -88,6 +88,16 @@ Para redimensionar as fotos, instale o pacote opcional `sharp` (`npm install`). 
 - posts aprovados com foto entram na aba deles;
 - abas novas aparecem quando têm peças.
 
+### Fase 2 — feita em 08/12/2026
+
+- Primeira sincronização real: `npm run instagram -- --limite 25`. Os 25 posts mais recentes estão em `instagram/posts.json`, com 34 fotos em `img/instagram/` (cerca de 14 MB). Os 12 posts da amostra foram relidos da API (`--reprocessar`), porque um carrossel da amostra tinha uma foto a menos.
+- Situação: 2 aprovados (os vinculados), 20 pendentes com aba sugerida e 3 sem aba (Berço Rústico, "Conj", Caixa de lenha rústica). **Só entram no site depois de aprovados no painel** (aba Produtos).
+- A ficha da peça agora tem:
+  - **galeria para carrosséis**, com miniaturas sobre a foto. As setas, o teclado e o deslize passam pelas fotos da peça e depois vão para a próxima peça. O contador mostra "foto 2 de 3".
+  - o botão **"Ver vídeo no Instagram"** nos reels e "Ver no Instagram" nos outros posts.
+  - o pedido de orçamento no WhatsApp com o link da foto que está na tela.
+- Testado no navegador com um `instagram.js` temporário (todos os posts com aba aprovados), no computador e no celular. O arquivo foi restaurado depois.
+
 ## O que o cliente precisa fazer (uma vez, ~20 min)
 
 1. **Conta profissional no Instagram:** Configurações → Tipo de conta → Comercial ou Criador de conteúdo. Pelo perfil, provavelmente já é.
@@ -120,7 +130,7 @@ Como ficou montado:
 |---|---|---|
 | **0. Prova** | App criado, token gerado, uma consulta real à API mostrando posts, legendas e links das imagens | 1–2 h + o cliente aceitar o convite |
 | **1. Sincronização** ✅ | Script que gera `posts.json` e as fotos, rodando manualmente; categorias por hashtag e palavra-chave | feito em 07/12/2026 |
-| **2. Site** | Abas juntando as pastas e o Instagram; ficha com descrição, medidas, galeria e link | 3–4 h |
+| **2. Site** ✅ | Abas juntando as pastas e o Instagram; ficha com descrição, medidas, galeria e link | feito em 08/12/2026 |
 | **3. Automação** | Action diária abrindo Pull Request; renovação automática do token; aviso por e-mail se falhar | 2–3 h |
 | **4. Histórico** | Importar os 337 posts antigos num Pull Request grande, categorizar e marcar o que ignorar | 2–4 h (a maior parte é revisão) |
 

@@ -178,6 +178,11 @@ footer img{height:44px;width:auto}
 .box__nav[hidden]{display:none}
 .box__prev{left:12px}
 .box__next{right:12px}
+.box__fotos{position:absolute;z-index:3;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:6px;max-width:calc(100% - 24px);overflow-x:auto;padding:4px;background:rgba(0,0,0,.45);border-radius:10px}
+.box__fotos[hidden]{display:none}
+.box__fotos button{flex:none;width:52px;height:52px;padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;cursor:pointer;background:none;opacity:.7}
+.box__fotos button[aria-current="true"]{border-color:var(--amber);opacity:1}
+.box__fotos img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* ---------- responsivo ---------- */
 @media (max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
@@ -318,6 +323,7 @@ footer img{height:44px;width:auto}
       <button class="box__nav box__prev" id="box-prev" aria-label="Foto anterior">‹</button>
       <button class="box__nav box__next" id="box-next" aria-label="Próxima foto">›</button>
       <button class="box__x" data-close aria-label="Fechar">×</button>
+      <div class="box__fotos" id="box-fotos" hidden></div>
     </figure>
     <div class="box__info">
       <small id="box-cat"></small>
@@ -492,29 +498,43 @@ const m = location.hash.match(/aba=([\w-]+)/), ma = location.hash.match(/amb=([\
 setAba(m ? m[1] : 'todos', !!(m || ma), ma && ma[1]);
 
 // ficha ampliada
-let idx = 0; const box = $('#box');
-function mostra(i) {
+// peça do Instagram com carrossel vira galeria: setas e deslize passam pelas fotos da peça e depois para a próxima peça
+let idx = 0, fi = 0, fotos = []; const box = $('#box');
+const fotosDe = (c, it) => it.ig && it.info ? it.info.fotos.map(f => f.arquivo) : null;
+function mostraFoto(j) {
+  const { c, it } = lista[idx]; fi = j;
+  const grande = fotos.length ? `img/instagram/${fotos[fi]}` : src(c.id, it, true);
+  $('#box-img').src = grande; $('#box-img').alt = it.t;
+  $('#box-count').textContent = `${idx + 1} de ${lista.length}${fotos.length > 1 ? ` · foto ${fi + 1} de ${fotos.length}` : ''}`;
+  document.querySelectorAll('#box-fotos button').forEach((b, k) => b.setAttribute('aria-current', k === fi));
+  $('#box-orc').href = wa(`Olá! Vi no site da Roloff e gostaria de um orçamento para: ${c.nome} — ${curto(c, it)}.\nFoto: ${new URL(grande, location.href).href}`);
+}
+function mostra(i, ultima) {
   idx = (i + lista.length) % lista.length; const { c, it } = lista[idx];
-  $('#box-img').src = src(c.id, it, true); $('#box-img').alt = it.t;
+  fotos = fotosDe(c, it) || [];
+  $('#box-fotos').innerHTML = fotos.map((f, k) => `<button type="button" data-foto="${k}" aria-label="Foto ${k + 1}"><img src="img/instagram/thumb/${esc(f)}" alt=""></button>`).join('');
+  $('#box-fotos').hidden = fotos.length < 2;
   $('#box-cat').textContent = c.nome; $('#box-title').textContent = curto(c, it);
-  $('#box-count').textContent = `${idx + 1} de ${lista.length}`;
   const inf = it.info;
   $('#box-desc').textContent = inf && inf.descricao.length ? inf.descricao.join(' ') : 'Peça disponível no nosso showroom em Gramado. Consulte medidas, acabamentos e prazos.';
   $('#box-med').innerHTML = inf ? inf.medidas.map(m => `<li><span>${esc(m.rotulo)}</span>${esc(m.valor)}</li>`).join('') : '';
   $('#box-med').hidden = !(inf && inf.medidas.length);
-  $('#box-ig').hidden = !inf; if (inf) $('#box-ig').href = inf.link;
-  $('#box-orc').href = wa(`Olá! Vi no site da Roloff e gostaria de um orçamento para: ${c.nome} — ${curto(c, it)}.\nFoto: ${new URL(src(c.id, it, true), location.href).href}`);
-  const multi = lista.length > 1; $('#box-prev').hidden = $('#box-next').hidden = !multi;
+  $('#box-ig').hidden = !inf;
+  if (inf) { $('#box-ig').href = inf.link; $('#box-ig').textContent = inf.tipo === 'VIDEO' ? 'Ver vídeo no Instagram' : 'Ver no Instagram'; }
+  mostraFoto(ultima && fotos.length ? fotos.length - 1 : 0);
+  const multi = lista.length > 1 || fotos.length > 1; $('#box-prev').hidden = $('#box-next').hidden = !multi;
 }
+const passa = d => { const j = fi + d; if (j >= 0 && j < fotos.length) mostraFoto(j); else mostra(idx + d, d < 0); };
+$('#box-fotos').addEventListener('click', e => { const b = e.target.closest('[data-foto]'); if (b) mostraFoto(+b.dataset.foto); });
 function abre(i) { mostra(i); box.classList.add('on'); document.documentElement.style.overflow = 'hidden'; $('#box-next').focus({ preventScroll: true }); }
 function fecha() { box.classList.remove('on'); document.documentElement.style.overflow = ''; }
 $('#grid').addEventListener('click', e => { const b = e.target.closest('.item'); if (b) abre(+b.dataset.i); });
 box.addEventListener('click', e => { if (e.target.closest('[data-close]')) fecha(); });
-$('#box-prev').onclick = () => mostra(idx - 1); $('#box-next').onclick = () => mostra(idx + 1);
-document.addEventListener('keydown', e => { if (!box.classList.contains('on')) return; if (e.key === 'Escape') fecha(); if (e.key === 'ArrowLeft') mostra(idx - 1); if (e.key === 'ArrowRight') mostra(idx + 1); });
+$('#box-prev').onclick = () => passa(-1); $('#box-next').onclick = () => passa(1);
+document.addEventListener('keydown', e => { if (!box.classList.contains('on')) return; if (e.key === 'Escape') fecha(); if (e.key === 'ArrowLeft') passa(-1); if (e.key === 'ArrowRight') passa(1); });
 let x0 = null; const fig = $('.box__fig');
 fig.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-fig.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) mostra(idx + (dx < 0 ? 1 : -1)); x0 = null; });
+fig.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) passa(dx < 0 ? 1 : -1); x0 = null; });
 
 // formulário: monta a mensagem e abre no WhatsApp
 $('#form').addEventListener('submit', e => { e.preventDefault(); const f = e.target;

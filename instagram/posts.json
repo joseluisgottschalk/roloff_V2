@@ -1,11 +1,11 @@
 {
-  "atualizado": "2026-12-07T13:12:39.867Z",
+  "atualizado": "2026-12-08T17:43:16.371Z",
   "itens": [
     {
       "codigo": "DfR-gSVqden",
-      "idApi": "exemplo-01",
+      "idApi": "17893629180621384",
       "link": "https://www.instagram.com/reel/DfR-gSVqden/",
-      "data": "2026-11-03T12:00:00+0000",
+      "data": "2026-11-03T13:23:38+0000",
       "tipo": "VIDEO",
       "nome": "Tratador de pássaros",
       "descricao": [],
@@ -19,9 +19,11 @@
       "legenda": "Tratador de pássaros 🐦 🪹",
       "fotos": [
         {
-          "arquivo": null,
+          "arquivo": "DfR-gSVqden-1.jpg",
           "video": true,
-          "ordem": 1
+          "ordem": 1,
+          "w": 720,
+          "h": 1280
         }
       ],
       "aba": "decoracao",
@@ -31,9 +33,9 @@
     },
     {
       "codigo": "DbqUlfHli4o",
-      "idApi": "exemplo-02",
+      "idApi": "17900615352514948",
       "link": "https://www.instagram.com/p/DbqUlfHli4o/",
-      "data": "2026-08-05T12:00:00+0000",
+      "data": "2026-08-05T14:10:19+0000",
       "tipo": "CAROUSEL_ALBUM",
       "nome": "Mesa de Centro",
       "descricao": [
@@ -67,14 +69,25 @@
       "legenda": "Mesa de Centro projetada maciça com madeira orgânica de Pinheiro Alemão. 🌲 \n\n- Borda Natural \n- Base flutuante \n- Acabamento em poliuretano \n\nMedidas 📐 \nLargura: 1.18mts \nProf maior: 0.77cm \nAlt: 0.36cm \n\nProjeto exclusivo e único.",
       "fotos": [
         {
-          "arquivo": null,
+          "arquivo": "DbqUlfHli4o-1.jpg",
           "video": false,
-          "ordem": 1
+          "ordem": 1,
+          "w": 1200,
+          "h": 1600
         },
         {
-          "arquivo": null,
+          "arquivo": "DbqUlfHli4o-2.jpg",
           "video": false,
-          "ordem": 2
+          "ordem": 2,
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "arquivo": "DbqUlfHli4o-3.jpg",
+          "video": false,
+          "ordem": 3,
+          "w": 1200,
+          "h": 1600
         }
       ],
       "aba": "mesas-de-madeira-organica",
@@ -84,9 +97,9 @@
     },
     {
       "codigo": "DayYprxq6nX",
-      "idApi": "exemplo-03",
+      "idApi": "18115070548791759",
       "link": "https://www.instagram.com/reel/DayYprxq6nX/",
-      "data": "2026-07-14T12:00:00+0000",
+      "data": "2026-07-14T20:55:13+0000",
       "tipo": "VIDEO",
       "nome": "Mesa Cascata",
       "descricao": [
@@ -119,9 +132,11 @@
       "legenda": "Mesa Cascata maciça em madeira de Pequi, acabamento em poliuretano. \n\nMedidas\nComprimento: 4.50mts \nLargura do tampo: 1.23mts \nLargura da base (bolacha): 1.35mts\nAltura: 0.80cm",
       "fotos": [
         {
-          "arquivo": null,
+          "arquivo": "DayYprxq6nX-1.jpg",
           "video": true,
-          "ordem": 1
+          "ordem": 1,
+          "w": 720,
+          "h": 1280
         }
       ],
       "aba": "mesas-de-madeira-organica",
@@ -131,9 +146,9 @@
     },
     {
       "codigo": "DZcpN0bxWss",
-      "idApi": "exemplo-04",
+      "idApi": "18049105490534403",
       "link": "https://www.instagram.com/p/DZcpN0bxWss/",
-      "data": "2026-06-11T12:00:00+0000",
+      "data": "2026-06-11T14:29:30+0000",
       "tipo": "IMAGE",
       "nome": "Balanço Rústico com suporte em V e assento concha",
       "descricao": [
@@ -163,9 +178,11 @@
       "legenda": "Balanço Rústico com suporte em V e assento concha, oferecendo design anatômico e conforto. \n\nProjetado maciço em madeira de garapeira e acabamento todo em Stein. Feito para sofrer intempérie.\n\nMedidas:\nLargura 2.30mts \nProfundidade 1.06mts\nAltura 1.97mts",
       "fotos": [
         {
-          "arquivo": null,
+          "arquivo": "DZcpN0bxWss-1.jpg",
           "video": false,
-          "ordem": 1
+          "ordem": 1,
+          "w": 1200,
+          "h": 1600
         }
       ],
       "aba": "balancos",
@@ -175,9 +192,9 @@
     },
     {
       "codigo": "DYpmvrpRmp2",
-      "idApi": "exemplo-05",
+      "idApi": "17857488402641409",
       "link": "https://www.instagram.com/reel/DYpmvrpRmp2/",
-      "data": "2026-05-22T12:00:00+0000",
+      "data": "2026-05-22T18:09:07+0000",
       "tipo": "VIDEO",
       "nome": "Carroça Pomerana",
       "descricao": [
@@ -195,9 +212,11 @@
       "legenda": "A Carroça Pomerana é símbolo da sobrevivência e do modo de vida dos Pomeranos, tanto na antiga Pomerânia quanto nas colônias aqui no sul do Brasil.\n\nAinda conseguimos algumas unidades praticamente 100% originais e em pleno funcionamento, porém hoje direcionadas para decoração de ambientes e eventos. \n\nVocê teria uma dessas para decorar seu ambiente?",
       "fotos": [
         {
-          "arquivo": null,
+          "arquivo": "DYpmvrpRmp2-1.jpg",
           "video": true,
-          "ordem": 1
+          "ordem": 1,
+          "w": 640,
+          "h": 1136
         }
       ],
       "aba": "decoracao",
@@ -207,9 +226,9 @@
     },
     {
       "codigo": "DYUgD1sKpaO",
-      "idApi": "exemplo-06",
+      "idApi": "18097026196896538",
       "link": "https://www.instagram.com/p/DYUgD1sKpaO/",
-      "data": "2026-05-14T12:00:00+0000",
+      "data": "2026-05-14T13:19:16+0000",
       "tipo": "IMAGE",
       "nome": "Aparador",
       "descricao": [
@@ -239,9 +258,11 @@
       "legenda": "Aparador projetado em madeira maciça com linha de 3 gavetas, sobre base e pés com recorte taça. \nAcabamento em poliuretano.\n\nMedidas\nComprimento: 1.50mts\nProfundidade: 0.45cm\nAltura: 0.80cm\n\nTambém projetamos sob medida 📐",
       "fotos": [
         {
-          "arquivo": null,
+          "arquivo": "DYUgD1sKpaO-1.jpg",
           "video": false,
-          "ordem": 1
+          "ordem": 1,
+          "w": 1200,
+          "h": 1600
         }
       ],
       "aba": "aparadores-e-louceiros",
@@ -251,9 +272,9 @@
     },
     {
       "codigo": "DV3hfYFETtI",
-      "idApi": "exemplo-07",
+      "idApi": "18121938442524798",
       "link": "https://www.instagram.com/p/DV3hfYFETtI/",
-      "data": "2026-03-14T12:00:00+0000",
+      "data": "2026-03-14T14:13:52+0000",
       "tipo": "IMAGE",
       "nome": "Berço Rústico",
       "descricao": [],
@@ -285,9 +306,11 @@
       "legenda": "Berço Rústico \n\n- Colchão sob medida com capa impermeável \n- Projetado maciço com madeira de Tauari \n- Base abaulada, projetada para balançar\n- Acabamento em Poliuretano \n \nMedidas: \n\nLargura: 78cm \nComprimento: 0.95cm \nAltura: 0.82cm",
       "fotos": [
         {
-          "arquivo": null,
+          "arquivo": "DV3hfYFETtI-1.jpg",
           "video": false,
-          "ordem": 1
+          "ordem": 1,
+          "w": 1200,
+          "h": 1600
         }
       ],
       "aba": null,
@@ -297,9 +320,9 @@
     },
     {
       "codigo": "DU9A0SmkfMa",
-      "idApi": "exemplo-08",
+      "idApi": "18011936174672210",
       "link": "https://www.instagram.com/p/DU9A0SmkfMa/",
-      "data": "2026-02-19T12:00:00+0000",
+      "data": "2026-02-19T20:49:44+0000",
       "tipo": "IMAGE",
       "nome": "Banco Rei com encosto recortado",
       "descricao": [
@@ -328,9 +351,11 @@
       "legenda": "Banco Rei com encosto recortado.\n\nProjetado maciço em madeira de garapeira com acabamento em Stein, total para intempérie.\n\nMedidas: \nLarg: 1.70mts \nProf: 0.66cm \nAlt: 0.95cm",
       "fotos": [
         {
-          "arquivo": null,
+          "arquivo": "DU9A0SmkfMa-1.jpg",
           "video": false,
-          "ordem": 1
+          "ordem": 1,
+          "w": 1440,
+          "h": 1440
         }
       ],
       "aba": "conjuntos-bancos-de-jardim",
@@ -340,9 +365,9 @@
     },
     {
       "codigo": "DQt6nvZEXCz",
-      "idApi": "exemplo-09",
+      "idApi": "18000249566684325",
       "link": "https://www.instagram.com/p/DQt6nvZEXCz/",
-      "data": "2025-11-06T12:00:00+0000",
+      "data": "2025-11-06T13:55:04+0000",
       "tipo": "IMAGE",
       "nome": "Poltrona",
       "descricao": [
@@ -371,9 +396,11 @@
       "legenda": "Poltrona com madeira maciça de Angelim revestida com Palha de Palmeira Real trançada. \n\nLargura: 0.67cm\nProfundidade: 0.52cm\nAltura: 0.79cm",
       "fotos": [
         {
-          "arquivo": null,
+          "arquivo": "DQt6nvZEXCz-1.jpg",
           "video": false,
-          "ordem": 1
+          "ordem": 1,
+          "w": 1200,
+          "h": 1600
         }
       ],
       "aba": "poltronas-e-cadeiras",
@@ -383,9 +410,9 @@
     },
     {
       "codigo": "DNY8egQxtSk",
-      "idApi": "exemplo-10",
+      "idApi": "17880612741376497",
       "link": "https://www.instagram.com/reel/DNY8egQxtSk/",
-      "data": "2025-08-15T12:00:00+0000",
+      "data": "2025-08-15T21:37:46+0000",
       "tipo": "VIDEO",
       "nome": "Mesa Cascata",
       "descricao": [
@@ -414,9 +441,11 @@
       "legenda": "Mesa Cascata maciça em madeira de Pequiá, projeto exclusivo e único. \nAcabamento em poliuretano! \n\nComprimento total: 3.50mts \nLargura do tampo: 1.20mts \nBorda: 0.11cm",
       "fotos": [
         {
-          "arquivo": null,
+          "arquivo": "DNY8egQxtSk-1.jpg",
           "video": true,
-          "ordem": 1
+          "ordem": 1,
+          "w": 720,
+          "h": 1280
         }
       ],
       "aba": "mesas-de-madeira-organica",
@@ -426,9 +455,9 @@
     },
     {
       "codigo": "DLYI433xhfd",
-      "idApi": "exemplo-11",
+      "idApi": "17923498761093785",
       "link": "https://www.instagram.com/p/DLYI433xhfd/",
-      "data": "2025-06-26T12:00:00+0000",
+      "data": "2025-06-26T20:19:28+0000",
       "tipo": "CAROUSEL_ALBUM",
       "nome": "Lareira ecológica",
       "descricao": [
@@ -458,14 +487,18 @@
       "legenda": "Lareira ecológica \n\nProjeto maciço com madeira de Angico (demolição) com rodízios flutuantes.\n\nQueimador duplo em aço inoxidável, revestido com lã de fibra de rocha, dando maior segurança e autonomia a queima.\n\nComprimento: 1.70mts\nLargura: 0.33cm \nAltura: 0.22cm",
       "fotos": [
         {
-          "arquivo": null,
+          "arquivo": "DLYI433xhfd-1.jpg",
           "video": false,
-          "ordem": 1
+          "ordem": 1,
+          "w": 1200,
+          "h": 1600
         },
         {
-          "arquivo": null,
+          "arquivo": "DLYI433xhfd-2.jpg",
           "video": false,
-          "ordem": 2
+          "ordem": 2,
+          "w": 1200,
+          "h": 1600
         }
       ],
       "aba": "decoracao",
@@ -475,9 +508,9 @@
     },
     {
       "codigo": "DKUb9nMteUD",
-      "idApi": "exemplo-12",
+      "idApi": "17931982238932774",
       "link": "https://www.instagram.com/p/DKUb9nMteUD/",
-      "data": "2025-05-31T12:00:00+0000",
+      "data": "2025-05-31T13:17:47+0000",
       "tipo": "IMAGE",
       "nome": "Louceiro Rústico",
       "descricao": [
@@ -512,15 +545,631 @@
       "legenda": "Louceiro Rústico projetado maciço com madeira reciclada/demolição. Acabamento em poliuretano. \n\nBase com apoio de 2 gavetas, 2 portas com prateleira no centro. \nParte superior com apoio central, 2 portas de vidro e prateleira interna. \n\nMedidas\n\nLargura do móvel: 1.05mts \nLargura do chapéu: 1.12mts \nProfundidade: 0.51cm \nAltura: 1.87mts \n\nTambém atendemos sob encomenda 📐",
       "fotos": [
         {
-          "arquivo": null,
+          "arquivo": "DKUb9nMteUD-1.jpg",
           "video": false,
-          "ordem": 1
+          "ordem": 1,
+          "w": 1200,
+          "h": 1600
         }
       ],
       "aba": "aparadores-e-louceiros",
       "nomeExibido": "Louceiro Rústico",
       "vinculo": null,
       "status": "pendente"
+    },
+    {
+      "codigo": "DIoZekLsM6t",
+      "idApi": "17906995209131501",
+      "link": "https://www.instagram.com/p/DIoZekLsM6t/",
+      "data": "2025-04-19T14:18:06+0000",
+      "tipo": "CAROUSEL_ALBUM",
+      "nome": "Mesa",
+      "descricao": [
+        "Mesa projetada com madeira de demolição Patinada pelo tempo",
+        "2.20x1.00mts",
+        "Também atendemos sob encomenda"
+      ],
+      "destaques": [
+        "Bordas e centro da mesa com madeira maciça de Cabreúva",
+        "Base e Pés em madeira maciça de Tauari com recorte taça",
+        "Apoio de 1 Gaveta com base telescópica",
+        "Acabamento em Poliuretano"
+      ],
+      "medidas": [],
+      "hashtags": [],
+      "abaSugerida": "mesas-de-madeira-organica",
+      "origemAba": "palavra",
+      "palavraChave": "mesa",
+      "ignorarPorHashtag": false,
+      "legenda": "Mesa projetada com madeira de demolição Patinada pelo tempo \n\n- Bordas e centro da mesa com madeira maciça de Cabreúva \n- Base e Pés em madeira maciça de Tauari com recorte taça \n- Apoio de 1 Gaveta com base telescópica \n- Acabamento em Poliuretano \n\nMedidas\n2.20x1.00mts \n\nTambém atendemos sob encomenda 📐",
+      "fotos": [
+        {
+          "arquivo": "DIoZekLsM6t-1.jpg",
+          "video": false,
+          "ordem": 1,
+          "w": 1280,
+          "h": 1600
+        },
+        {
+          "arquivo": "DIoZekLsM6t-2.jpg",
+          "video": false,
+          "ordem": 2,
+          "w": 1280,
+          "h": 1600
+        }
+      ],
+      "aba": "mesas-de-madeira-organica",
+      "nomeExibido": "Mesa",
+      "vinculo": null,
+      "status": "pendente"
+    },
+    {
+      "codigo": "DG04nifxfwE",
+      "idApi": "17977283312816920",
+      "link": "https://www.instagram.com/p/DG04nifxfwE/",
+      "data": "2025-03-05T17:38:18+0000",
+      "tipo": "CAROUSEL_ALBUM",
+      "nome": "Mesa de Centro Rústica",
+      "descricao": [
+        "Mesa de Centro Rústica maciça em madeira de Pinheiro Alemão com acabamento em poliuretano e rodízios para facilitar a locomoção."
+      ],
+      "destaques": [],
+      "medidas": [
+        {
+          "rotulo": "Diâmetro maior",
+          "valor": "95 cm"
+        },
+        {
+          "rotulo": "Altura",
+          "valor": "34 cm"
+        }
+      ],
+      "hashtags": [],
+      "abaSugerida": "mesas-de-madeira-organica",
+      "origemAba": "palavra",
+      "palavraChave": "mesa de centro",
+      "ignorarPorHashtag": false,
+      "legenda": "Mesa de Centro Rústica maciça em madeira de Pinheiro Alemão com acabamento em poliuretano e rodízios para facilitar a locomoção. \n\nMedidas: \n\nDiâmetro maior: 0.95cm\nAltura: 0.34cm",
+      "fotos": [
+        {
+          "arquivo": "DG04nifxfwE-1.jpg",
+          "video": false,
+          "ordem": 1,
+          "w": 1280,
+          "h": 1600
+        },
+        {
+          "arquivo": "DG04nifxfwE-2.jpg",
+          "video": false,
+          "ordem": 2,
+          "w": 1280,
+          "h": 1600
+        }
+      ],
+      "aba": "mesas-de-madeira-organica",
+      "nomeExibido": "Mesa de Centro Rústica",
+      "vinculo": null,
+      "status": "pendente"
+    },
+    {
+      "codigo": "DE2SudPxHJe",
+      "idApi": "18022870766356875",
+      "link": "https://www.instagram.com/p/DE2SudPxHJe/",
+      "data": "2025-01-15T13:42:53+0000",
+      "tipo": "IMAGE",
+      "nome": "Banco Francês com laterais em alumínio",
+      "descricao": [
+        "Banco Francês com laterais em alumínio, não necessitando manutenção.",
+        "Assento em madeira maciça com acabamento de Stein.",
+        "Sendo um banco total para intempérie."
+      ],
+      "destaques": [],
+      "medidas": [
+        {
+          "rotulo": "Comprimento",
+          "valor": "1,24 m"
+        },
+        {
+          "rotulo": "Profundidade",
+          "valor": "60 cm"
+        },
+        {
+          "rotulo": "Altura",
+          "valor": "80 cm"
+        }
+      ],
+      "hashtags": [],
+      "abaSugerida": "conjuntos-bancos-de-jardim",
+      "origemAba": "palavra",
+      "palavraChave": "banco",
+      "ignorarPorHashtag": false,
+      "legenda": "Banco Francês com laterais em alumínio, não necessitando manutenção. \n\nAssento em madeira maciça com acabamento de Stein. \n\nSendo um banco total para intempérie. \n\nMedidas: \nComp: 1.24mts \nProf: 0.60cm \nAlt: 0.80cm",
+      "fotos": [
+        {
+          "arquivo": "DE2SudPxHJe-1.jpg",
+          "video": false,
+          "ordem": 1,
+          "w": 1280,
+          "h": 1600
+        }
+      ],
+      "aba": "conjuntos-bancos-de-jardim",
+      "nomeExibido": "Banco Francês com laterais em alumínio",
+      "vinculo": null,
+      "status": "pendente"
+    },
+    {
+      "codigo": "DDZe6M2RNE4",
+      "idApi": "18480708277000003",
+      "link": "https://www.instagram.com/p/DDZe6M2RNE4/",
+      "data": "2024-12-10T12:39:59+0000",
+      "tipo": "IMAGE",
+      "nome": "Banco Puff",
+      "descricao": [
+        "Banco Puff em madeira de Pinheiro Alemão, projeto maciço com polimento manual e acabamento em poliuretano.",
+        "Assento com desenho anatômico proporcionando conforto."
+      ],
+      "destaques": [],
+      "medidas": [
+        {
+          "rotulo": "Diâmetro central",
+          "valor": "45 cm"
+        },
+        {
+          "rotulo": "Diâmetro assento",
+          "valor": "30 cm"
+        },
+        {
+          "rotulo": "Altura",
+          "valor": "45 cm"
+        }
+      ],
+      "hashtags": [],
+      "abaSugerida": "conjuntos-bancos-de-jardim",
+      "origemAba": "palavra",
+      "palavraChave": "banco",
+      "ignorarPorHashtag": false,
+      "legenda": "Banco Puff em madeira de Pinheiro Alemão, projeto maciço com polimento manual e acabamento em poliuretano. \n\nAssento com desenho anatômico proporcionando conforto.\n\nMedidas:\n\nDiâmetro central: 0.45cm \nDiâmetro assento: 0.30cm\nAltura: 0.45cm",
+      "fotos": [
+        {
+          "arquivo": "DDZe6M2RNE4-1.jpg",
+          "video": false,
+          "ordem": 1,
+          "w": 1280,
+          "h": 1600
+        }
+      ],
+      "aba": "conjuntos-bancos-de-jardim",
+      "nomeExibido": "Banco Puff",
+      "vinculo": null,
+      "status": "pendente"
+    },
+    {
+      "codigo": "DBwKA3lR5hT",
+      "idApi": "18067658446637211",
+      "link": "https://www.instagram.com/reel/DBwKA3lR5hT/",
+      "data": "2024-10-30T15:02:26+0000",
+      "tipo": "VIDEO",
+      "nome": "Balanço Rústico com estrutura de Pérgola",
+      "descricao": [
+        "Projetado todo maciço em garapeira e acabamento em Stein total para intempérie.",
+        "Detalhes com arabescos em madeira, apliques com pintura black automotiva, janela e floreira nas laterais e encosto do banco com recorte em uma tábua única.",
+        "Projeto único e exclusivo! Venha nos visitar e vê-lo pessoalmente! :)"
+      ],
+      "destaques": [],
+      "medidas": [],
+      "hashtags": [],
+      "abaSugerida": "balancos",
+      "origemAba": "palavra",
+      "palavraChave": "balanco",
+      "ignorarPorHashtag": false,
+      "legenda": "Balanço Rústico com estrutura de Pérgola. \n\nProjetado todo maciço em garapeira e acabamento em Stein total para intempérie. \n\nDetalhes com arabescos em madeira, apliques com pintura black automotiva, janela e floreira nas laterais e encosto do banco com recorte em uma tábua única. \n\nProjeto único e exclusivo! Venha nos visitar e vê-lo pessoalmente! :)",
+      "fotos": [
+        {
+          "arquivo": "DBwKA3lR5hT-1.jpg",
+          "video": true,
+          "ordem": 1,
+          "w": 900,
+          "h": 1600
+        }
+      ],
+      "aba": "balancos",
+      "nomeExibido": "Balanço Rústico com estrutura de Pérgola",
+      "vinculo": null,
+      "status": "pendente"
+    },
+    {
+      "codigo": "DAvnyihR2ax",
+      "idApi": "17849629842308074",
+      "link": "https://www.instagram.com/p/DAvnyihR2ax/",
+      "data": "2024-10-05T13:26:41+0000",
+      "tipo": "CAROUSEL_ALBUM",
+      "nome": "Balcão de apoio rústico com 3 portas e 3 gavetas",
+      "descricao": [
+        "Projetado em madeira maciça de cabreúva e louro, acabamento em poliuretano.",
+        "Projeto pronta entrega, além de também atendermos sob encomenda"
+      ],
+      "destaques": [],
+      "medidas": [
+        {
+          "rotulo": "Largura",
+          "valor": "1,55 m"
+        },
+        {
+          "rotulo": "Profundidade",
+          "valor": "53 cm"
+        },
+        {
+          "rotulo": "Altura",
+          "valor": "90 cm"
+        }
+      ],
+      "hashtags": [],
+      "abaSugerida": "aparadores-e-louceiros",
+      "origemAba": "palavra",
+      "palavraChave": "balcao",
+      "ignorarPorHashtag": false,
+      "legenda": "Balcão de apoio rústico com 3 portas e 3 gavetas.\nProjetado em madeira maciça de cabreúva e louro, acabamento em poliuretano. \n\nMedidas:\nLargura: 1.55mts \nProfundidade: 0.53cm \nAltura: 0.90cm \n\nProjeto pronta entrega, além de também atendermos sob encomenda 📐",
+      "fotos": [
+        {
+          "arquivo": "DAvnyihR2ax-1.jpg",
+          "video": false,
+          "ordem": 1,
+          "w": 1280,
+          "h": 1600
+        },
+        {
+          "arquivo": "DAvnyihR2ax-2.jpg",
+          "video": false,
+          "ordem": 2,
+          "w": 1280,
+          "h": 1600
+        }
+      ],
+      "aba": "aparadores-e-louceiros",
+      "nomeExibido": "Balcão de apoio rústico com 3 portas e 3 gavetas",
+      "vinculo": null,
+      "status": "pendente"
+    },
+    {
+      "codigo": "C_f3un7OV7V",
+      "idApi": "17897794890052133",
+      "link": "https://www.instagram.com/p/C_f3un7OV7V/",
+      "data": "2024-09-04T14:06:43+0000",
+      "tipo": "IMAGE",
+      "nome": "Mesa Retangular Rústica",
+      "descricao": [
+        "Mesa Retangular Rústica em madeira de Cabreúva e Timbaúva, projetada com 2 bancos lateral, cada banco indicado para 3 pessoas.",
+        "Pôde-se usar poltronas ou banquetas na cabeceira, proporcionando mais 2 lugares."
+      ],
+      "destaques": [],
+      "medidas": [
+        {
+          "rotulo": "Comprimento",
+          "valor": "1,60 m"
+        },
+        {
+          "rotulo": "Largura",
+          "valor": "91 cm"
+        },
+        {
+          "rotulo": "Altura",
+          "valor": "79 cm"
+        }
+      ],
+      "hashtags": [],
+      "abaSugerida": "mesas-de-madeira-organica",
+      "origemAba": "palavra",
+      "palavraChave": "mesa",
+      "ignorarPorHashtag": false,
+      "legenda": "Mesa Retangular Rústica em madeira de Cabreúva e Timbaúva, projetada com 2 bancos lateral, cada banco indicado para 3 pessoas.\n\nPôde-se usar poltronas ou banquetas na cabeceira, proporcionando mais 2 lugares. \n\nMedidas:\n\nComprimento: 1.60mts \nLargura: 0.91cm \nAltura: 0.79cm",
+      "fotos": [
+        {
+          "arquivo": "C_f3un7OV7V-1.jpg",
+          "video": false,
+          "ordem": 1,
+          "w": 1280,
+          "h": 1600
+        }
+      ],
+      "aba": "mesas-de-madeira-organica",
+      "nomeExibido": "Mesa Retangular Rústica",
+      "vinculo": null,
+      "status": "pendente"
+    },
+    {
+      "codigo": "C-sTMquukyb",
+      "idApi": "17915632919969680",
+      "link": "https://www.instagram.com/p/C-sTMquukyb/",
+      "data": "2024-08-15T13:26:15+0000",
+      "tipo": "IMAGE",
+      "nome": "Banco Rústico",
+      "descricao": [
+        "Banco Rústico projetado maciço com pés em Angico de demolição e restante todo em garapeira, acabamento em Stein, total para intempérie."
+      ],
+      "destaques": [],
+      "medidas": [
+        {
+          "rotulo": "Largura",
+          "valor": "1,60 m"
+        },
+        {
+          "rotulo": "Profundidade",
+          "valor": "70 cm"
+        },
+        {
+          "rotulo": "Altura",
+          "valor": "95 cm"
+        }
+      ],
+      "hashtags": [],
+      "abaSugerida": "conjuntos-bancos-de-jardim",
+      "origemAba": "palavra",
+      "palavraChave": "banco",
+      "ignorarPorHashtag": false,
+      "legenda": "Banco Rústico projetado maciço com pés em Angico de demolição e restante todo em garapeira, acabamento em Stein, total para intempérie. \n\nLargura: 1.60mts\nProf: 0.70cm \nAlt: 0.95cm",
+      "fotos": [
+        {
+          "arquivo": "C-sTMquukyb-1.jpg",
+          "video": false,
+          "ordem": 1,
+          "w": 1280,
+          "h": 1600
+        }
+      ],
+      "aba": "conjuntos-bancos-de-jardim",
+      "nomeExibido": "Banco Rústico",
+      "vinculo": null,
+      "status": "pendente"
+    },
+    {
+      "codigo": "C97hvvhuk2E",
+      "idApi": "18085218160433795",
+      "link": "https://www.instagram.com/p/C97hvvhuk2E/",
+      "data": "2024-07-27T14:50:35+0000",
+      "tipo": "CAROUSEL_ALBUM",
+      "nome": "Conj",
+      "descricao": [
+        "Conj. Cadeirão projetado em garapeira e acabamento em Stein, total intempérie. Móvel com conforto e anatomia, conforme design da segunda imagem :)",
+        "Composto de 2 cadeirões individual, 1 cadeirão duplo e mesa de centro.",
+        "Cadeirão individual",
+        "Cadeirão duplo",
+        "Mesa de Centro",
+        "Atendemos sob medida ;)"
+      ],
+      "destaques": [],
+      "medidas": [
+        {
+          "rotulo": "Largura",
+          "valor": "62 cm"
+        },
+        {
+          "rotulo": "Profundidade",
+          "valor": "85 cm"
+        },
+        {
+          "rotulo": "Altura",
+          "valor": "1,05 m"
+        },
+        {
+          "rotulo": "Largura",
+          "valor": "1,20 m"
+        },
+        {
+          "rotulo": "Profundidade",
+          "valor": "85 cm"
+        },
+        {
+          "rotulo": "Altura",
+          "valor": "1,05 m"
+        },
+        {
+          "rotulo": "Comprimento",
+          "valor": "90 cm"
+        },
+        {
+          "rotulo": "Largura",
+          "valor": "60 cm"
+        },
+        {
+          "rotulo": "Altura",
+          "valor": "43 cm"
+        }
+      ],
+      "hashtags": [],
+      "abaSugerida": null,
+      "origemAba": null,
+      "palavraChave": null,
+      "ignorarPorHashtag": false,
+      "legenda": "Conj. Cadeirão projetado em garapeira e acabamento em Stein, total intempérie. Móvel com conforto e anatomia, conforme design da segunda imagem :)\n\nComposto de 2 cadeirões individual, 1 cadeirão duplo e mesa de centro. \n\nMedidas:\n\nCadeirão individual \nLargura: 0.62cm\nProfundidade: 0.85cm\nAltura: 1.05mts \n\nCadeirão duplo \nLargura: 1.20mts\nProfundidade: 0.85cm\nAltura: 1.05mts \n\nMesa de Centro \nComprimento: 0.90cm\nLargura: 0.60cm\nAltura: 0.43cm \n\nAtendemos sob medida ;)",
+      "fotos": [
+        {
+          "arquivo": "C97hvvhuk2E-1.jpg",
+          "video": false,
+          "ordem": 1,
+          "w": 1280,
+          "h": 1600
+        },
+        {
+          "arquivo": "C97hvvhuk2E-2.jpg",
+          "video": false,
+          "ordem": 2,
+          "w": 1280,
+          "h": 1600
+        }
+      ],
+      "aba": null,
+      "nomeExibido": "Conj",
+      "vinculo": null,
+      "status": "a-categorizar"
+    },
+    {
+      "codigo": "C9knkxAO23l",
+      "idApi": "17974377506685513",
+      "link": "https://www.instagram.com/reel/C9knkxAO23l/",
+      "data": "2024-07-18T17:24:59+0000",
+      "tipo": "VIDEO",
+      "nome": "Balanço Rústico",
+      "descricao": [
+        "Balanço Rústico projetado maciço em madeira de Garapeira e acabamento em Stein, sendo total para intempérie.",
+        "Assento anatômico com detalhe/recorte no encosto em uma peça única. Laterais com apoio para floreira",
+        "Peça pronta entrega, indicada para um espaço 2.50x1.20mts"
+      ],
+      "destaques": [],
+      "medidas": [],
+      "hashtags": [],
+      "abaSugerida": "balancos",
+      "origemAba": "palavra",
+      "palavraChave": "balanco",
+      "ignorarPorHashtag": false,
+      "legenda": "Balanço Rústico projetado maciço em madeira de Garapeira e acabamento em Stein, sendo total para intempérie. \n\nAssento anatômico com detalhe/recorte no encosto em uma peça única. \nLaterais com apoio para floreira 🌺 \n\nPeça pronta entrega, indicada para um espaço 2.50x1.20mts",
+      "fotos": [
+        {
+          "arquivo": "C9knkxAO23l-1.jpg",
+          "video": true,
+          "ordem": 1,
+          "w": 900,
+          "h": 1600
+        }
+      ],
+      "aba": "balancos",
+      "nomeExibido": "Balanço Rústico",
+      "vinculo": null,
+      "status": "pendente"
+    },
+    {
+      "codigo": "C8zV7BUMeiW",
+      "idApi": "18448487452042520",
+      "link": "https://www.instagram.com/p/C8zV7BUMeiW/",
+      "data": "2024-06-29T14:01:57+0000",
+      "tipo": "CAROUSEL_ALBUM",
+      "nome": "Casa de pássaros ou tratador",
+      "descricao": [
+        "Projetado em garapeira com pedestal e pés todo em madeira própria para intempérie.",
+        "Estrutura superior fechada para ninhos e base inferior para apoio de alimentação",
+        "E aí, você gostou?"
+      ],
+      "destaques": [],
+      "medidas": [],
+      "hashtags": [],
+      "abaSugerida": "decoracao",
+      "origemAba": "palavra",
+      "palavraChave": "tratador",
+      "ignorarPorHashtag": false,
+      "legenda": "Casa de pássaros ou tratador! \n\nProjetado em garapeira com pedestal e pés todo em madeira própria para intempérie. \n\n Estrutura superior fechada para ninhos e base inferior para apoio de alimentação 🐦 \n\nE aí, você gostou?",
+      "fotos": [
+        {
+          "arquivo": "C8zV7BUMeiW-1.jpg",
+          "video": false,
+          "ordem": 1,
+          "w": 1280,
+          "h": 1600
+        },
+        {
+          "arquivo": "C8zV7BUMeiW-2.jpg",
+          "video": false,
+          "ordem": 2,
+          "w": 1280,
+          "h": 1600
+        }
+      ],
+      "aba": "decoracao",
+      "nomeExibido": "Casa de pássaros ou tratador",
+      "vinculo": null,
+      "status": "pendente"
+    },
+    {
+      "codigo": "C8crJaRu1Jq",
+      "idApi": "17959538636782496",
+      "link": "https://www.instagram.com/p/C8crJaRu1Jq/",
+      "data": "2024-06-20T18:44:53+0000",
+      "tipo": "IMAGE",
+      "nome": "Aparador rústico",
+      "descricao": [
+        "Aparador rústico projetado maciço em madeira de cabreúva com acabamento em poliuretano, tampo superior recortado, apoio de 5 gavetas e um tampo inferior.",
+        "Projeto com as medidas:",
+        "Também atendemos sob encomenda :)"
+      ],
+      "destaques": [],
+      "medidas": [
+        {
+          "rotulo": "Largura",
+          "valor": "1,50 m"
+        },
+        {
+          "rotulo": "Profundidade",
+          "valor": "45 cm"
+        },
+        {
+          "rotulo": "Altura",
+          "valor": "80 cm"
+        }
+      ],
+      "hashtags": [],
+      "abaSugerida": "aparadores-e-louceiros",
+      "origemAba": "palavra",
+      "palavraChave": "aparador",
+      "ignorarPorHashtag": false,
+      "legenda": "Aparador rústico projetado maciço em madeira de cabreúva com acabamento em poliuretano, tampo superior recortado, apoio de 5 gavetas e um tampo inferior. \n\nProjeto com as medidas:\n\nLarg: 1.50mts \nProf: 0.45cm \nAlt: 0.80cm \n\nTambém atendemos sob encomenda :)",
+      "fotos": [
+        {
+          "arquivo": "C8crJaRu1Jq-1.jpg",
+          "video": false,
+          "ordem": 1,
+          "w": 1280,
+          "h": 1600
+        }
+      ],
+      "aba": "aparadores-e-louceiros",
+      "nomeExibido": "Aparador rústico",
+      "vinculo": null,
+      "status": "pendente"
+    },
+    {
+      "codigo": "C7XTqWqpBL5",
+      "idApi": "17981077361680042",
+      "link": "https://www.instagram.com/p/C7XTqWqpBL5/",
+      "data": "2024-05-24T20:12:04+0000",
+      "tipo": "IMAGE",
+      "nome": "Caixa de lenha rústica",
+      "descricao": [
+        "Caixa de lenha rústica maciça com madeira de canafistula e encosto em aplique quadriculado. Acabamento em poliuretano",
+        "Projeto pronta entrega, além de também atender sob encomenda."
+      ],
+      "destaques": [],
+      "medidas": [
+        {
+          "rotulo": "Comprimento",
+          "valor": "1,20 m"
+        },
+        {
+          "rotulo": "Profundidade",
+          "valor": "57 cm"
+        },
+        {
+          "rotulo": "Altura",
+          "valor": "90 cm"
+        }
+      ],
+      "hashtags": [],
+      "abaSugerida": null,
+      "origemAba": null,
+      "palavraChave": null,
+      "ignorarPorHashtag": false,
+      "legenda": "Caixa de lenha rústica maciça com madeira de canafistula e encosto em aplique quadriculado. \nAcabamento em poliuretano \n\nComp: 1.20mts \nProf: 0.57cm\nAlt: 0.90cm \n\nProjeto pronta entrega, além de também atender sob encomenda. 📦",
+      "fotos": [
+        {
+          "arquivo": "C7XTqWqpBL5-1.jpg",
+          "video": false,
+          "ordem": 1,
+          "w": 1280,
+          "h": 1600
+        }
+      ],
+      "aba": null,
+      "nomeExibido": "Caixa de lenha rústica",
+      "vinculo": null,
+      "status": "a-categorizar"
     }
   ]
 }
