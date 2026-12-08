@@ -1,4 +1,4 @@
-﻿# Instagram → site, todo dia às 6h (Brasília) ou pelo botão "Run workflow".
+# Instagram → site, todo dia às 6h (Brasília) ou pelo botão "Run workflow".
 #
 # 1. confere a validade do token; se faltarem menos de 10 dias (ou se ele não valer mais), abre um aviso em Issues
 # 2. busca os posts novos, baixa as fotos e grava direto na main
