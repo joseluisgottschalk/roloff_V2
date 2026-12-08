@@ -155,7 +155,7 @@ Como ficou montado:
 | **0. Prova** | App criado, token gerado, uma consulta real à API mostrando posts, legendas e links das imagens | 1–2 h + o cliente aceitar o convite |
 | **1. Sincronização** ✅ | Script que gera `posts.json` e as fotos, rodando manualmente; categorias por hashtag e palavra-chave | feito em 07/12/2026 |
 | **2. Site** ✅ | Abas juntando as pastas e o Instagram; ficha com descrição, medidas, galeria e link | feito em 08/12/2026 |
-| **3. Automação** ✅ | Action diária gravando os posts novos (pendentes até aprovação no painel); aviso em issue quando o token estiver para vencer | feito em 08/12/2026; falta cadastrar os secrets |
+| **3. Automação** ✅ | Action diária gravando os posts novos (pendentes até aprovação no painel); aviso em issue quando o token estiver para vencer | feito e testado no GitHub em 08/12/2026 |
 | **4. Histórico** | Importar os 337 posts antigos num Pull Request grande, categorizar e marcar o que ignorar | 2–4 h (a maior parte é revisão) |
 
 ## Riscos e cuidados
