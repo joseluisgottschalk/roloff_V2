@@ -275,7 +275,7 @@ footer img{height:44px;width:auto}
       <p>Nosso showroom foi pensado para você ver cada peça no lugar para o qual ela foi feita: ao ar livre, totalmente ligado à natureza. São 1.000 m² de área útil, com atendimento ágil, flexível e personalizado.</p>
       </div>
       <p class="quote" id="q-citacao">“Este espaço foi feito para você. Entre e fique à vontade!”</p>
-      <div class="nums"><div><b id="q-area">1.000 m²</b><span>de showroom</span></div><div><b id="n-pecas">—</b><span>peças no catálogo</span></div><div><b id="q-horario">9h–18h</b><span>todos os dias</span></div></div>
+      <div class="nums"><div><b id="q-area">1.000 m²</b><span>de showroom</span></div><div><b id="n-pecas">—</b><span>peças no catálogo</span></div><div><b id="q-horario">9h–18h</b><span>seg. a sáb. · dom. 12h–18h</span></div></div>
     </div>
   </div>
 </section>
@@ -289,7 +289,7 @@ footer img{height:44px;width:auto}
       <ul>
         <li><span>Endereço</span><div><span id="c-endereco" style="all:unset">Rodovia RS-235, km 25 — Linha Araripe</span><br><span id="c-cidade" style="all:unset">Gramado (RS) · CEP 95670-000 · Caixa Postal 407</span></div></li>
         <li id="c-ref-li"><span>Referência</span><div id="c-ref">A 2 km do pedágio da EGR, entre Gramado e Nova Petrópolis</div></li>
-        <li><span>Horário</span><div id="c-horario">Todos os dias, das 9h às 18h</div></li>
+        <li><span>Horário</span><div id="c-horario">Segunda a sábado (inclusive feriados), das 9h às 18h · Domingo, das 12h às 18h</div></li>
       </ul>
       <a class="btn" id="c-rota" href="https://www.google.com/maps/search/?api=1&query=Roloff+M%C3%B3veis+Gramado+RS" target="_blank" rel="noopener">Abrir rota no Maps</a>
     </div>
@@ -382,7 +382,8 @@ if (SITE.contato) {
   document.querySelectorAll('[data-tel]').forEach(a => { if (!tel) return a.remove(); a.href = `tel:+${tel.startsWith('55') ? tel : '55' + tel}`; a.textContent = a.dataset.tel.replace('{tel}', CT.telefone); a.hidden = false; });
   if (!tel) $('#c-tel-li')?.remove(); else { $('#c-tel-li').hidden = false; if (CT.email) $('#c-sep').hidden = false; }
   if (CT.email) { $('#c-email').href = 'mailto:' + CT.email; txt('#c-email', CT.email); } else { $('#c-email').remove(); $('#c-sep')?.remove(); }
-  txt('#c-endereco', CT.endereco); txt('#c-cidade', CT.cidade); txt('#c-horario', CT.horario); txt('#q-horario', CT.horarioCurto);
+  txt('#c-endereco', CT.endereco); txt('#c-cidade', CT.cidade); if (CT.horario) $('#c-horario').innerHTML = esc(CT.horario).split(' · ').join('<br>');   // " · " separa as linhas (ex.: dias úteis · domingo)
+  txt('#q-horario', CT.horarioCurto);
   if (CT.referencia) txt('#c-ref', CT.referencia); else $('#c-ref-li').remove();
   txt('#f-end', CT.endereco);
   const q = encodeURIComponent(CT.mapa);
