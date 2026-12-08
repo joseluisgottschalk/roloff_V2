@@ -101,12 +101,16 @@ Para redimensionar as fotos, instale o pacote opcional `sharp` (`npm install`). 
 3. Gerar o token no painel do app e guardar em **GitHub → Settings → Secrets** como `IG_TOKEN`. O token **nunca** vai para o site nem para o código.
 4. Criar um token do GitHub de escopo mínimo (só "Secrets: write" neste repositório) como `GH_PAT`, para a Action renovar o `IG_TOKEN` sozinha.
 
-### Andamento da Fase 0 (07/12/2026)
+### Fase 0 — aprovada em 08/12/2026
 
-- ✅ App **Roloff Site** criado no Meta for Developers (ID `2038557403504556`), caso de uso "Gerenciar mensagens e conteúdo no Instagram", sem portfólio empresarial.
-- ✅ @roloffmoveis convidado como **Testador do Instagram** (pendente até ser aceito no Instagram: Configurações → Apps e sites → Convites de testador).
-- ⏳ A tela que gera o token (configuração da API com login do Instagram) agora **exige um portfólio empresarial** (Meta Business Suite) ligado ao app. Falta criar ou escolher o portfólio da Roloff. A primeira tentativa (portfólio "Roloff Móveis") foi recusada porque a conta do Facebook era nova demais; a Meta pede para tentar de novo depois de uma hora.
-- ✅ Script de prova pronto: `npm run instagram:prova`, com o token em `instagram/.env` (fora do git).
+Resultado de `npm run instagram:prova`: conta @roloffmoveis (Comercial, 337 posts); 25 posts por página, todos com legenda e imagem utilizável (`media_url` nas fotos e carrosséis, capa nos reels); fotos internas dos carrosséis; download de imagem ok (720x1280).
+
+Como ficou montado:
+- App **Roloff Site** (ID `2038557403504556`) no portfólio empresarial **Roloff Móveis** (ID `2100916263954104`).
+- O Instagram @roloffmoveis (ID `17841400848314282`) pertence ao portfólio do cliente, **Móveis & Decor**, e foi compartilhado com o Roloff Móveis como parceiro, com **acesso parcial (Conteúdo)**. @roloffmoveis também é Testador do Instagram no app.
+- A configuração "login unificado" do app só gera token de usuário do sistema (que não vence) se o portfólio tiver **controle total** do Instagram. Por isso a prova usou um **token de usuário do Graph API Explorer** com `instagram_basic`, `pages_show_list` e `business_management`, mais `IG_USER_ID=17841400848314282` no `instagram/.env`.
+- Esse token vence em 1–2 h. **Pendente para a Fase 3:** um acesso permanente. Opções: (a) o cliente dar controle total ao Roloff Móveis e gerar o token de usuário do sistema; (b) trocar o token do Explorer por um de 60 dias e renovar automaticamente.
+- A configuração "API do Instagram (login unificado)", criada a partir do modelo, tem permissões a mais (anúncios, mensagens, publicação). Pode ser apagada se ficarmos na opção (b).
 
 ## Fases
 
