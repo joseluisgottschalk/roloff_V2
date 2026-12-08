@@ -98,6 +98,30 @@ Para redimensionar as fotos, instale o pacote opcional `sharp` (`npm install`). 
   - o pedido de orçamento no WhatsApp com o link da foto que está na tela.
 - Testado no navegador com um `instagram.js` temporário (todos os posts com aba aprovados), no computador e no celular. O arquivo foi restaurado depois.
 
+### Fase 3 — automação (08/12/2026)
+
+`.github/workflows/instagram.yml` roda **todo dia às 6h** (Brasília), ou quando alguém clica em **Actions → Instagram → Run workflow**:
+1. Confere a validade do token (`instagram-token.mjs --status`). Se faltarem menos de 10 dias, ou se o token não valer mais, abre (ou comenta) a issue **"Token do Instagram: renovar"** com o passo a passo. O GitHub avisa por e-mail.
+2. Busca os 25 posts mais recentes, baixa as fotos dos novos e **grava direto na main** (commit "Instagram → site: N posts novos"). Sem post novo, não faz commit.
+3. O resumo da execução aparece na própria página da Action.
+
+**Mudança em relação ao plano original: sem Pull Request.** A revisão passou para o painel. Posts novos entram como **pendentes** e só aparecem no site depois de aprovados lá (aba Produtos). O painel publica a partir da versão mais nova da main, então vê os posts que a Action trouxe. A exceção são os posts com a hashtag `#roloff…` da aba, que entram no site direto.
+
+**Secrets necessários** (GitHub → Settings → Secrets and variables → Actions → New repository secret), com os valores do `instagram/.env`:
+
+| Secret | Valor |
+|---|---|
+| `IG_TOKEN` | o token de 60 dias (linha `IG_TOKEN=` do `.env`) |
+| `IG_USER_ID` | `17841400848314282` |
+| `META_APP_SECRET` | a chave secreta do app (linha `META_APP_SECRET=`) |
+
+**Renovar o token (a cada ~60 dias, quando a issue abrir):**
+1. Graph API Explorer → app Roloff Site → permissões `instagram_basic`, `pages_show_list`, `business_management` → Generate Access Token.
+2. Colar no `instagram/.env` e rodar `npm run instagram:token`.
+3. Atualizar o secret `IG_TOKEN` no GitHub com a linha nova e fechar a issue.
+
+**Atenção:** o GitHub desliga agendamentos de repositórios sem nenhum commit por 60 dias. Os commits dos posts novos e do painel mantêm o agendamento ativo. Se ele for desligado, aparece um botão "Enable workflow" na aba Actions.
+
 ## O que o cliente precisa fazer (uma vez, ~20 min)
 
 1. **Conta profissional no Instagram:** Configurações → Tipo de conta → Comercial ou Criador de conteúdo. Pelo perfil, provavelmente já é.
@@ -131,12 +155,12 @@ Como ficou montado:
 | **0. Prova** | App criado, token gerado, uma consulta real à API mostrando posts, legendas e links das imagens | 1–2 h + o cliente aceitar o convite |
 | **1. Sincronização** ✅ | Script que gera `posts.json` e as fotos, rodando manualmente; categorias por hashtag e palavra-chave | feito em 07/12/2026 |
 | **2. Site** ✅ | Abas juntando as pastas e o Instagram; ficha com descrição, medidas, galeria e link | feito em 08/12/2026 |
-| **3. Automação** | Action diária abrindo Pull Request; renovação automática do token; aviso por e-mail se falhar | 2–3 h |
+| **3. Automação** ✅ | Action diária gravando os posts novos (pendentes até aprovação no painel); aviso em issue quando o token estiver para vencer | feito em 08/12/2026; falta cadastrar os secrets |
 | **4. Histórico** | Importar os 337 posts antigos num Pull Request grande, categorizar e marcar o que ignorar | 2–4 h (a maior parte é revisão) |
 
 ## Riscos e cuidados
 
-- **Token expira em 60 dias** sem renovação. A Action renova toda semana e, se falhar, o GitHub manda e-mail. Na pior das hipóteses, o site fica sem posts novos; nada quebra.
+- **Token expira em 60 dias** e não se renova sozinho (testado em 08/12/2026). A Action abre uma issue 10 dias antes. Se ninguém renovar, o site fica sem posts novos; nada quebra.
 - **Os links das imagens do Instagram expiram.** Por isso as fotos são baixadas para o repositório, e o site nunca depende do Instagram para mostrar fotos.
 - **Campo `media_url` da API:** a documentação atual da Meta é ambígua sobre ele estar disponível para a própria conta. **A Fase 0 existe para confirmar isso antes de escrever o resto.** Alternativa, se faltar: usar a `thumbnail_url` ou a Business Discovery API.
 - **Qualidade:** o Instagram entrega no máximo cerca de 1440 px, e a capa de reel é menor. É suficiente para o catálogo, mas a primeira tela continua melhor com fotos originais.

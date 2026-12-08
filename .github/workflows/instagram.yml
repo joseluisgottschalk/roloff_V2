@@ -1,0 +1,89 @@
+# Instagram → site, todo dia às 6h (Brasília) ou pelo botão "Run workflow".
+#
+# 1. confere a validade do token; se faltarem menos de 10 dias (ou se ele não valer mais), abre um aviso em Issues
+# 2. busca os posts novos, baixa as fotos e grava direto na main
+#    Posts novos entram como PENDENTES: só aparecem no site depois de aprovados no painel (aba Produtos).
+#    A exceção são os posts com a hashtag #roloff… da aba, que entram direto (regra de instagram-publicar.mjs).
+#
+# Secrets (Settings → Secrets and variables → Actions): IG_TOKEN, IG_USER_ID, META_APP_SECRET.
+name: Instagram
+
+on:
+  schedule:
+    - cron: '0 9 * * *'   # 9h UTC = 6h em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar (sharp, para tratar as fotos)
+        run: npm ci --no-audit --no-fund
+
+      - name: Validade do token
+        id: token
+        continue-on-error: true
+        run: node ferramentas/instagram-token.mjs --status | tee token.txt
+
+      - name: Avisar que o token precisa ser renovado
+        if: steps.token.outcome != 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          titulo="Token do Instagram: renovar"
+          {
+            echo "A verificação diária encontrou um problema com o token do Instagram:"
+            echo
+            echo '```'
+            cat token.txt 2>/dev/null || true
+            echo '```'
+            echo
+            echo "**Como renovar (2 minutos):**"
+            echo "1. Graph API Explorer (developers.facebook.com/tools/explorer) → app **Roloff Site** → permissões instagram_basic, pages_show_list, business_management → Generate Access Token."
+            echo "2. No computador: cole o token em roloff/instagram/.env (linha IG_TOKEN=) e rode \`npm run instagram:token\`."
+            echo "3. Copie a linha IG_TOKEN nova para o GitHub: Settings → Secrets and variables → Actions → IG_TOKEN → Update."
+            echo
+            echo "Detalhes em docs/automacao-instagram.md. Feche esta issue depois de renovar."
+          } > aviso.md
+          num=$(gh issue list --state open --search "in:title \"$titulo\"" --json number --jq '.[0].number')
+          if [ -n "$num" ]; then gh issue comment "$num" --body-file aviso.md; else gh issue create --title "$titulo" --body-file aviso.md; fi
+
+      - name: Buscar posts novos
+        # só os 25 mais recentes: os antigos já estão em posts.json (o histórico completo é a Fase 4)
+        run: node ferramentas/sync-instagram.mjs --limite 25
+
+      - name: Gravar na main
+        run: |
+          # a sincronização sempre regrava a data de "atualizado"; só vale commit se mudou post ou foto
+          if git diff --quiet -I '"atualizado"' -- instagram/posts.json && [ -z "$(git status --porcelain -- img/instagram)" ]; then
+            echo "Nada novo."; exit 0
+          fi
+          git add instagram/posts.json instagram/relatorio.md instagram.js img/instagram
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "$(head -n 1 instagram/relatorio.md | sed 's/^# //')"
+          git push
+
+      - name: Resumo
+        if: always()
+        run: cat instagram/relatorio.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
