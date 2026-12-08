@@ -25,6 +25,9 @@ jobs:
   sincronizar:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash   # bash explícito liga o pipefail: o "| tee" do token não esconde mais a falha
     env:
       IG_TOKEN: ${{ secrets.IG_TOKEN }}
       IG_USER_ID: ${{ secrets.IG_USER_ID }}
